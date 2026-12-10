@@ -1,6 +1,7 @@
 import { ShieldCheck, Lock, FileClock, Search, Fingerprint, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { navigate } from '@/lib/router';
 import { useAuth } from '@/context/AuthContext';
+import { accessController } from '@/lib/accessControl';
 
 const FEATURES = [
   {
@@ -34,7 +35,8 @@ const LIMITATIONS = [
 ];
 
 export function LandingPage() {
-  const { session } = useAuth();
+  const { session, role } = useAuth();
+  const homeRoute = accessController.getHomeRoute(session?.user.email, role);
 
   return (
     <div className="min-h-screen">
@@ -47,14 +49,14 @@ export function LandingPage() {
             <div>
               <div className="text-sm font-semibold text-ink-100 leading-tight">Zero-Knowledge Forensic Vault</div>
               <div className="text-[10px] font-mono uppercase tracking-wider text-ink-500 leading-tight">
-                Aavishkar Research Prototype
+                Zero-Knowledge Custody
               </div>
             </div>
           </div>
           <div className="flex items-center gap-2">
             {session ? (
-              <button onClick={() => navigate({ name: 'dashboard' })} className="btn-primary">
-                Open Dashboard <ArrowRight className="w-4 h-4" />
+              <button onClick={() => navigate({ name: homeRoute })} className="btn-primary">
+                Open Vault <ArrowRight className="w-4 h-4" />
               </button>
             ) : (
               <>
@@ -154,7 +156,7 @@ export function LandingPage() {
 
       <footer className="border-t border-ink-800/60 mt-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-sm text-ink-500 flex flex-col sm:flex-row justify-between gap-4">
-          <span>Zero-Knowledge Forensic Vault — Aavishkar Research Project</span>
+          <span>Zero-Knowledge Forensic Vault</span>
           <span className="font-mono text-xs">Web Crypto API · Supabase · React</span>
         </div>
       </footer>
