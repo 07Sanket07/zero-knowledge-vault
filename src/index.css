@@ -79,3 +79,9 @@
     @apply inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-mono font-medium;
   }
 }
+
+/* Ensure inputs with leading icons never overlap text */
+input.input.pl-10,
+input.input.pl-11 {
+  padding-left: 2.75rem !important;
+}

@@ -50,13 +50,13 @@ export function LoginPage() {
               <div>
                 <label className="label" htmlFor="email">Email</label>
                 <div className="relative">
-                  <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-500" />
+                  <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-500" />
                   <input
                     id="email"
                     type="email"
                     autoComplete="email"
                     required
-                    className="input pl-10"
+                    className="input pl-11"
                     placeholder="you@example.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
@@ -66,13 +66,13 @@ export function LoginPage() {
               <div>
                 <label className="label" htmlFor="password">Password</label>
                 <div className="relative">
-                  <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-500" />
+                  <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-500" />
                   <input
                     id="password"
                     type="password"
                     autoComplete="current-password"
                     required
-                    className="input pl-10"
+                    className="input pl-11"
                     placeholder="••••••••"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}

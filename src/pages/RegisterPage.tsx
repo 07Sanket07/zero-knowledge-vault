@@ -61,12 +61,12 @@ export function RegisterPage() {
               <div>
                 <label className="label" htmlFor="displayName">Display name</label>
                 <div className="relative">
-                  <UserIcon className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-500" />
+                  <UserIcon className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-500" />
                   <input
                     id="displayName"
                     type="text"
                     required
-                    className="input pl-10"
+                    className="input pl-11"
                     placeholder="Your name"
                     value={displayName}
                     onChange={(e) => setDisplayName(e.target.value)}
@@ -76,13 +76,13 @@ export function RegisterPage() {
               <div>
                 <label className="label" htmlFor="email">Email</label>
                 <div className="relative">
-                  <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-500" />
+                  <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-500" />
                   <input
                     id="email"
                     type="email"
                     autoComplete="email"
                     required
-                    className="input pl-10"
+                    className="input pl-11"
                     placeholder="you@example.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
@@ -92,13 +92,13 @@ export function RegisterPage() {
               <div>
                 <label className="label" htmlFor="password">Password</label>
                 <div className="relative">
-                  <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-500" />
+                  <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-500" />
                   <input
                     id="password"
                     type="password"
                     autoComplete="new-password"
                     required
-                    className="input pl-10"
+                    className="input pl-11"
                     placeholder="At least 10 characters"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
@@ -108,13 +108,13 @@ export function RegisterPage() {
               <div>
                 <label className="label" htmlFor="confirm">Confirm password</label>
                 <div className="relative">
-                  <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-500" />
+                  <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-500" />
                   <input
                     id="confirm"
                     type="password"
                     autoComplete="new-password"
                     required
-                    className="input pl-10"
+                    className="input pl-11"
                     placeholder="Repeat password"
                     value={confirm}
                     onChange={(e) => setConfirm(e.target.value)}
