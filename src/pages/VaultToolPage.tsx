@@ -174,7 +174,7 @@ export function VaultToolPage() {
       )}
 
       <iframe
-        src="/zk-vault/index.html?v=5"
+        src="/zk-vault/index.html?v=6"
         title="Zero-Knowledge Encrypt & Decrypt Vault"
         className="w-full border-0"
         style={{ height: 'calc(100vh - 148px)' }}
