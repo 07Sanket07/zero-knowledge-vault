@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { AuthProvider, useAuth } from '@/context/AuthContext';
 import { ToastProvider } from '@/context/ToastContext';
 import { useRoute, navigate } from '@/lib/router';
@@ -14,7 +15,6 @@ import { VerifyPage } from '@/pages/VerifyPage';
 import { InvestigatorPage } from '@/pages/InvestigatorPage';
 import { AuditPage } from '@/pages/AuditPage';
 import { ProfilePage } from '@/pages/ProfilePage';
-import { useEffect } from 'react';
 
 const PROTECTED = new Set([
   'dashboard',
@@ -32,7 +32,7 @@ function Router() {
   const { session, role, loading } = useAuth();
   const route = useRoute();
   const isAdmin = accessController.isAdmin(session?.user.email, role);
-  const isStaff = accessController.isStaff(session?.user.email, role);
+  const isStaff = accessController.isForensicStaff(session?.user.email, role);
   const homeRoute = accessController.getHomeRoute(session?.user.email, role);
 
   useEffect(() => {
@@ -71,7 +71,7 @@ function Router() {
       page = isAdmin ? <DashboardPage /> : isStaff ? <InvestigatorPage /> : <VaultToolPage />;
       break;
     case 'upload':
-      page = !isForensicStaff ? <VaultToolPage /> : (isAdmin ? <DashboardPage /> : <InvestigatorPage />);
+      page = !isStaff ? <VaultToolPage /> : isAdmin ? <DashboardPage /> : <InvestigatorPage />;
       break;
     case 'evidence':
       page = isStaff ? <EvidenceDetailPage /> : <VaultToolPage />;
