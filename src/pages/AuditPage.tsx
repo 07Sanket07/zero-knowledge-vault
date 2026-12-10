@@ -1,0 +1,157 @@
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { FileClock, ChevronRight, Link2, ShieldAlert } from 'lucide-react';
+import { supabase } from '@/lib/supabase';
+import { navigate } from '@/lib/router';
+import { useAuth } from '@/context/AuthContext';
+import { Badge, EmptyState, ErrorBanner, LoadingScreen } from '@/components/ui';
+import { eventTypeLabel } from '@/pages/EvidenceDetailPage';
+import { formatDateTime, shortHash } from '@/lib/format';
+import type { AuditEvent, VaultRecord } from '@/types';
+
+export function AuditPage() {
+  const { session } = useAuth();
+  const [events, setEvents] = useState<AuditEvent[] | null>(null);
+  const [records, setRecords] = useState<Record<string, VaultRecord>>({});
+  const [error, setError] = useState<string | null>(null);
+  const [filter, setFilter] = useState('all');
+
+  const load = useCallback(async () => {
+    if (!session) return;
+    const evRes = await supabase
+      .from('audit_events')
+      .select('*')
+      .order('server_timestamp', { ascending: false })
+      .limit(200);
+    if (evRes.error) {
+      setError(evRes.error.message);
+      setEvents([]);
+      return;
+    }
+    const evs = (evRes.data ?? []) as AuditEvent[];
+    setEvents(evs);
+
+    const evidenceIds = [...new Set(evs.map((e) => e.evidence_id).filter((x): x is string => !!x))];
+    if (evidenceIds.length > 0) {
+      const recRes = await supabase
+        .from('vault_records')
+        .select('id, evidence_id, original_filename')
+        .in('evidence_id', evidenceIds);
+      if (!recRes.error && recRes.data) {
+        const map: Record<string, VaultRecord> = {};
+        for (const r of recRes.data as VaultRecord[]) map[r.evidence_id] = r;
+        setRecords(map);
+      }
+    }
+  }, [session]);
+
+  useEffect(() => {
+    load();
+  }, [load]);
+
+  const filtered = useMemo(() => {
+    if (!events) return [];
+    if (filter === 'all') return events;
+    return events.filter((e) => e.evidence_id !== null);
+  }, [events, filter]);
+
+  if (!session) return <LoadingScreen />;
+  if (events === null) return <LoadingScreen message="Loading audit trail…" />;
+
+  return (
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <h1 className="text-2xl font-semibold text-ink-100 mb-1">Audit trail</h1>
+      <p className="text-sm text-ink-500 mb-8">
+        Chain-of-custody events for evidence you own or are authorized to investigate. Each event
+        is hash-linked to the one before it.
+      </p>
+
+      {error && <div className="mb-6"><ErrorBanner message={error} /></div>}
+
+      <div className="flex items-center gap-2 mb-6">
+        {[
+          { key: 'all', label: 'All events' },
+          { key: 'evidence', label: 'Evidence only' },
+        ].map((t) => (
+          <button
+            key={t.key}
+            onClick={() => setFilter(t.key)}
+            className={`px-3 py-1.5 rounded-lg text-sm transition-colors ${
+              filter === t.key
+                ? 'bg-ink-800 text-ink-100 border border-ink-700'
+                : 'text-ink-400 hover:text-ink-200 border border-transparent'
+            }`}
+          >
+            {t.label}
+          </button>
+        ))}
+      </div>
+
+      {filtered.length === 0 ? (
+        <div className="card p-12">
+          <EmptyState
+            icon={<FileClock className="w-6 h-6" />}
+            title="No audit events yet"
+            description="Events are recorded as evidence is uploaded, accessed, and verified. Upload evidence to start the trail."
+            action={
+              <button className="btn-primary" onClick={() => navigate({ name: 'upload' })}>
+                Upload evidence
+              </button>
+            }
+          />
+        </div>
+      ) : (
+        <div className="card overflow-hidden">
+          <div className="divide-y divide-ink-800">
+            {filtered.map((ev) => {
+              const rec = ev.evidence_id ? records[ev.evidence_id] : undefined;
+              const broken =
+                ev.prev_event_hash === null && ev.event_type !== 'evidence_received' && ev.evidence_id !== null && events.some(
+                  (o) => o.evidence_id === ev.evidence_id && o.server_timestamp < ev.server_timestamp
+                );
+              return (
+                <button
+                  key={ev.id}
+                  onClick={() =>
+                    rec && navigate({ name: 'evidence', id: rec.id })
+                  }
+                  className="w-full flex items-center gap-4 px-4 py-4 hover:bg-ink-800/40 transition-colors text-left disabled:cursor-default"
+                  disabled={!rec}
+                >
+                  <div className="w-10 h-10 rounded-lg bg-ink-800 border border-ink-700 flex items-center justify-center text-ink-400 flex-shrink-0">
+                    <FileClock className="w-5 h-5" />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <span className="text-sm font-medium text-ink-100">
+                        {eventTypeLabel(ev.event_type)}
+                      </span>
+                      {broken && (
+                        <Badge variant="danger">
+                          <ShieldAlert className="w-3 h-3" /> chain gap
+                        </Badge>
+                      )}
+                      {ev.evidence_id ? (
+                        <span className="text-xs font-mono text-ink-500">{ev.evidence_id}</span>
+                      ) : (
+                        <Badge variant="neutral">account event</Badge>
+                      )}
+                    </div>
+                    <div className="text-xs text-ink-500 mt-1 flex flex-wrap gap-x-3 gap-y-0.5">
+                      <span>{formatDateTime(ev.server_timestamp)}</span>
+                      {rec && <span>{rec.original_filename}</span>}
+                      <span className="font-mono flex items-center gap-1">
+                        <Link2 className="w-3 h-3" />
+                        {shortHash(ev.event_hash, 12, 8)}
+                      </span>
+                    </div>
+                  </div>
+                  {rec && <ChevronRight className="w-4 h-4 text-ink-600 flex-shrink-0" />}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

@@ -1,0 +1,364 @@
+import { useCallback, useEffect, useState } from 'react';
+import {
+  ArrowLeft,
+  Download,
+  ShieldCheck,
+  FileLock2,
+  Clock,
+  Globe,
+  Fingerprint,
+} from 'lucide-react';
+import { supabase, SUPABASE_URL, SUPABASE_ANON_KEY } from '@/lib/supabase';
+import { navigate, useRoute } from '@/lib/router';
+import { useAuth } from '@/context/AuthContext';
+import { useToast } from '@/context/ToastContext';
+import { Badge, ErrorBanner, LoadingScreen, EmptyState } from '@/components/ui';
+import { StatusBadge } from '@/pages/DashboardPage';
+import { formatBytes, formatDateTime, shortHash } from '@/lib/format';
+import type { AuditEvent, VaultRecord } from '@/types';
+
+export function EvidenceDetailPage() {
+  const route = useRoute();
+  const { session } = useAuth();
+  const { notify } = useToast();
+  const id = route.name === 'evidence' ? route.id : '';
+
+  const [record, setRecord] = useState<VaultRecord | null>(null);
+  const [events, setEvents] = useState<AuditEvent[]>([]);
+  const [error, setError] = useState<string | null>(null);
+  const [downloading, setDownloading] = useState(false);
+
+  const load = useCallback(async () => {
+    if (!session || !id) return;
+    const [recRes, evRes] = await Promise.all([
+      supabase.from('vault_records').select('*').eq('id', id).maybeSingle(),
+      supabase
+        .from('audit_events')
+        .select('*')
+        .eq('evidence_id', id)
+        .order('server_timestamp', { ascending: false }),
+    ]);
+    if (recRes.error) {
+      setError(recRes.error.message);
+      setRecord(null);
+      return;
+    }
+    if (!recRes.data) {
+      setError('This evidence record does not exist or you are not authorized to view it.');
+      setRecord(null);
+      return;
+    }
+    setRecord(recRes.data as VaultRecord);
+    setEvents((evRes.data ?? []) as AuditEvent[]);
+  }, [session, id]);
+
+  useEffect(() => {
+    load();
+  }, [load]);
+
+  const handleDownload = async () => {
+    if (!record || !session) return;
+    setDownloading(true);
+    try {
+      if (record.storage_path?.startsWith('local-client/')) {
+        const certificate = {
+          certificate_type: 'Zero-Knowledge Forensic Evidence Receipt',
+          exported_at: new Date().toISOString(),
+          exported_by: session.user.email,
+          evidence_id: record.evidence_id,
+          status: record.status,
+          file_metadata: {
+            original_filename: record.original_filename,
+            file_size_bytes: record.file_size,
+            declared_media_type: record.declared_media_type,
+            storage_model: 'local-client (zero-knowledge; ciphertext retained on client device)',
+          },
+          cryptographic_integrity: {
+            encryption_algorithm: record.encryption_algorithm,
+            format_version: record.format_version,
+            original_sha256: record.original_sha256,
+            encrypted_sha256: record.encrypted_sha256,
+            encryption_params: record.encryption_params,
+          },
+          capture_context: {
+            device_timestamp: record.device_timestamp,
+            server_receipt_timestamp: record.server_receipt_timestamp,
+            client_ip: record.client_ip,
+            gps_lat: record.gps_lat,
+            gps_lng: record.gps_lng,
+            gps_accuracy: record.gps_accuracy,
+            gps_status: record.gps_status,
+          },
+          chain_of_custody: events ?? [],
+        };
+
+        const blob = new Blob([JSON.stringify(certificate, null, 2)], {
+          type: 'application/json',
+        });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${record.evidence_id}-forensic-certificate.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+
+        await supabase.from('audit_events').insert({
+          evidence_id: record.evidence_id,
+          actor_id: session.user.id,
+          event_type: 'accessed',
+          event_details: {
+            action: 'forensic_certificate_exported',
+            exported_by: session.user.email,
+          },
+        });
+
+        notify('success', 'Downloaded Forensic Evidence Certificate (JSON). Ciphertext remains local-only.');
+        load();
+        return;
+      }
+
+      const fnUrl = `${SUPABASE_URL}/functions/v1/evidence-access`;
+      const res = await fetch(fnUrl, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${session.accessToken}`,
+          apikey: SUPABASE_ANON_KEY,
+        },
+        body: JSON.stringify({ record_id: record.id, action: 'access' }),
+      });
+      const body = (await res.json()) as { signed_url?: string; error?: string };
+      if (!res.ok || !body.signed_url) {
+        throw new Error(body.error ?? 'Could not get a download link.');
+      }
+      const fileRes = await fetch(body.signed_url);
+      if (!fileRes.ok) throw new Error('The download link expired. Try again.');
+      const blob = await fileRes.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${record.original_filename}.encrypted`;
+      a.click();
+      URL.revokeObjectURL(url);
+      notify('success', 'Encrypted file downloaded. Verification can check its integrity.');
+      load();
+    } catch (err) {
+      notify('error', err instanceof Error ? err.message : 'Download failed.');
+    } finally {
+      setDownloading(false);
+    }
+  };
+
+  if (error && !record) {
+    return (
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <BackButton />
+        <div className="card p-12">
+          <EmptyState
+            icon={<FileLock2 className="w-6 h-6" />}
+            title="Evidence unavailable"
+            description={error}
+          />
+        </div>
+      </div>
+    );
+  }
+
+  if (!record) return <LoadingScreen message="Loading evidence…" />;
+
+  return (
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <BackButton />
+
+      <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-6">
+        <div className="flex items-start gap-4">
+          <div className="w-12 h-12 rounded-lg bg-ink-800 border border-ink-700 flex items-center justify-center text-primary-400 flex-shrink-0">
+            <FileLock2 className="w-6 h-6" />
+          </div>
+          <div>
+            <h1 className="text-2xl font-semibold text-ink-100 break-all">
+              {record.original_filename}
+            </h1>
+            <div className="flex items-center gap-3 mt-1.5">
+              <StatusBadge status={record.status} />
+              <span className="text-xs font-mono text-ink-500">{record.evidence_id}</span>
+            </div>
+          </div>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <button
+            className="btn-secondary"
+            onClick={() => navigate({ name: 'verify', id: record.id })}
+          >
+            <ShieldCheck className="w-4 h-4" /> Verify
+          </button>
+          <button className="btn-primary" onClick={handleDownload} disabled={downloading}>
+            <Download className="w-4 h-4" /> {downloading ? 'Preparing…' : 'Download'}
+          </button>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <Section title="File">
+          <Row label="Filename" value={record.original_filename} mono />
+          <Row label="Size" value={formatBytes(record.file_size)} />
+          <Row label="Media type" value={record.declared_media_type} mono />
+          <Row label="Encryption" value={record.encryption_algorithm} mono />
+          <Row label="Format version" value={`v${record.format_version}`} />
+        </Section>
+
+        <Section title="Integrity">
+          <Row
+            label="Original SHA-256"
+            value={record.original_sha256}
+            mono
+            hint={shortHash(record.original_sha256)}
+          />
+          <Row
+            label="Encrypted SHA-256"
+            value={record.encrypted_sha256}
+            mono
+            hint={shortHash(record.encrypted_sha256)}
+          />
+        </Section>
+
+        <Section title="Timestamps">
+          <Row
+            label="Server receipt"
+            value={formatDateTime(record.server_receipt_timestamp)}
+            icon={<Clock className="w-3.5 h-3.5" />}
+          />
+          <Row label="Device timestamp" value={formatDateTime(record.device_timestamp)} />
+          <Row label="Record created" value={formatDateTime(record.created_at)} />
+        </Section>
+
+        <Section title="Capture context">
+          <Row
+            label="Client IP (observed)"
+            value={record.client_ip ?? 'Not recorded'}
+            icon={<Globe className="w-3.5 h-3.5" />}
+          />
+          <Row
+            label="GPS position"
+            value={
+              record.gps_lat != null && record.gps_lng != null
+                ? `${record.gps_lat.toFixed(6)}, ${record.gps_lng.toFixed(6)}${
+                    record.gps_accuracy ? ` (±${record.gps_accuracy.toFixed(0)} m)` : ''
+                  }`
+                : 'Not recorded'
+            }
+          />
+          <Row label="GPS status" value={record.gps_status ?? '—'} />
+        </Section>
+      </div>
+
+      <Section title="Chain of custody" className="mt-8">
+        {events.length === 0 ? (
+          <p className="text-sm text-ink-500 py-6">No events recorded for this evidence yet.</p>
+        ) : (
+          <ol className="relative border-l border-ink-800 ml-3 space-y-6 py-2">
+            {events.map((ev) => (
+              <li key={ev.id} className="ml-6">
+                <span className="absolute -left-[7px] mt-1.5 w-3.5 h-3.5 rounded-full border-2 border-ink-950 bg-primary-500" />
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-sm font-medium text-ink-100">
+                    {eventTypeLabel(ev.event_type)}
+                  </span>
+                  <span className="text-xs text-ink-500">{formatDateTime(ev.server_timestamp)}</span>
+                  {ev.signature_valid === false && (
+                    <Badge variant="danger">signature invalid</Badge>
+                  )}
+                </div>
+                {Object.keys(ev.event_details).length > 0 && (
+                  <p className="text-xs text-ink-500 mt-1 font-mono break-all">
+                    {JSON.stringify(ev.event_details)}
+                  </p>
+                )}
+                <p className="text-[10px] text-ink-600 mt-1 font-mono flex items-center gap-1">
+                  <Fingerprint className="w-3 h-3" /> {shortHash(ev.event_hash, 16, 12)}
+                </p>
+              </li>
+            ))}
+          </ol>
+        )}
+      </Section>
+    </div>
+  );
+}
+
+function BackButton() {
+  return (
+    <button
+      onClick={() => navigate({ name: 'dashboard' })}
+      className="flex items-center gap-1.5 text-sm text-ink-400 hover:text-ink-200 transition-colors mb-4"
+    >
+      <ArrowLeft className="w-4 h-4" /> Back to vault
+    </button>
+  );
+}
+
+function Section({
+  title,
+  children,
+  className = '',
+}: {
+  title: string;
+  children: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <div className={className}>
+      <span className="section-title block mb-3">{title}</span>
+      <div className="card divide-y divide-ink-800">{children}</div>
+    </div>
+  );
+}
+
+function Row({
+  label,
+  value,
+  mono = false,
+  hint,
+  icon,
+}: {
+  label: string;
+  value: string;
+  mono?: boolean;
+  hint?: string;
+  icon?: React.ReactNode;
+}) {
+  return (
+    <div className="flex items-start justify-between gap-4 px-4 py-3">
+      <span className="text-xs text-ink-500 flex items-center gap-1.5 flex-shrink-0 pt-0.5">
+        {icon}
+        {label}
+      </span>
+      <span
+        className={`text-sm text-ink-200 text-right break-all ${mono ? 'font-mono text-xs' : ''}`}
+        title={mono ? value : undefined}
+      >
+        {hint ?? value}
+      </span>
+    </div>
+  );
+}
+
+export function eventTypeLabel(t: string): string {
+  const map: Record<string, string> = {
+    evidence_received: 'Evidence received',
+    encryption_completed: 'Encryption completed',
+    file_uploaded: 'File uploaded',
+    hash_verified: 'Hash verified',
+    evidence_accessed: 'Evidence accessed',
+    decryption_performed: 'Decrypted',
+    export_performed: 'Exported',
+    report_generated: 'Report generated',
+    access_denied: 'Access denied',
+    verification_failed: 'Verification failed',
+    assignment_granted: 'Investigator access granted',
+    assignment_revoked: 'Investigator access revoked',
+  };
+  return map[t] ?? t;
+}

@@ -1,0 +1,111 @@
+import { AuthProvider, useAuth } from '@/context/AuthContext';
+import { ToastProvider } from '@/context/ToastContext';
+import { useRoute, navigate } from '@/lib/router';
+import { accessController } from '@/lib/accessControl';
+import { Header } from '@/components/Header';
+import { LoadingScreen } from '@/components/ui';
+import { LandingPage } from '@/pages/LandingPage';
+import { LoginPage } from '@/pages/LoginPage';
+import { RegisterPage } from '@/pages/RegisterPage';
+import { DashboardPage } from '@/pages/DashboardPage';
+import { VaultToolPage } from '@/pages/VaultToolPage';
+import { EvidenceDetailPage } from '@/pages/EvidenceDetailPage';
+import { VerifyPage } from '@/pages/VerifyPage';
+import { InvestigatorPage } from '@/pages/InvestigatorPage';
+import { AuditPage } from '@/pages/AuditPage';
+import { ProfilePage } from '@/pages/ProfilePage';
+import { useEffect } from 'react';
+
+const PROTECTED = new Set([
+  'dashboard',
+  'upload',
+  'evidence',
+  'verify',
+  'investigator',
+  'audit',
+  'audit-evidence',
+  'profile',
+]);
+const PUBLIC_ONLY = new Set(['login', 'register']);
+
+function Router() {
+  const { session, role, loading } = useAuth();
+  const route = useRoute();
+  const isAdmin = accessController.isAdmin(session?.user.email, role);
+  const homeRoute = accessController.getHomeRoute(session?.user.email, role);
+
+  useEffect(() => {
+    if (loading) return;
+    if (PROTECTED.has(route.name) && !session) {
+      navigate({ name: 'login' });
+      return;
+    }
+    if (session && PUBLIC_ONLY.has(route.name)) {
+      navigate({ name: homeRoute });
+      return;
+    }
+    if (session && !accessController.canAccessRoute(route.name, session.user.email, role)) {
+      navigate({ name: 'upload' });
+    }
+  }, [route, session, role, homeRoute, loading]);
+
+  if (loading) {
+    return <LoadingScreen message="Starting secure session…" />;
+  }
+
+  const isAuthedArea = PROTECTED.has(route.name) && session;
+
+  let page;
+  switch (route.name) {
+    case 'landing':
+      page = <LandingPage />;
+      break;
+    case 'login':
+      page = <LoginPage />;
+      break;
+    case 'register':
+      page = <RegisterPage />;
+      break;
+    case 'dashboard':
+      page = isAdmin ? <DashboardPage /> : <VaultToolPage />;
+      break;
+    case 'upload':
+      page = <VaultToolPage />;
+      break;
+    case 'evidence':
+      page = isAdmin ? <EvidenceDetailPage /> : <VaultToolPage />;
+      break;
+    case 'verify':
+      page = isAdmin ? <VerifyPage /> : <VaultToolPage />;
+      break;
+    case 'investigator':
+      page = isAdmin ? <InvestigatorPage /> : <VaultToolPage />;
+      break;
+    case 'audit':
+    case 'audit-evidence':
+      page = isAdmin ? <AuditPage /> : <VaultToolPage />;
+      break;
+    case 'profile':
+      page = <ProfilePage />;
+      break;
+    default:
+      page = <LandingPage />;
+  }
+
+  return (
+    <div className="min-h-screen">
+      {isAuthedArea && <Header />}
+      <main>{page}</main>
+    </div>
+  );
+}
+
+export default function App() {
+  return (
+    <AuthProvider>
+      <ToastProvider>
+        <Router />
+      </ToastProvider>
+    </AuthProvider>
+  );
+}
