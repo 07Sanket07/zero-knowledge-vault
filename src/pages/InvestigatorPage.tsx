@@ -12,7 +12,7 @@ import type { InvestigatorAssignment, VaultRecord } from '@/types';
 
 export function InvestigatorPage() {
   const { session, role } = useAuth();
-  const hasAccess = accessController.isAdmin(session?.user.email, role);
+  const hasAccess = accessController.isForensicStaff(session?.user.email, role);
 
   if (!hasAccess) {
     return (
@@ -34,8 +34,7 @@ export function InvestigatorPage() {
 function AssignedEvidence() {
   const { session, role } = useAuth();
   const { notify } = useToast();
-  const hasAccess = accessController.isAdmin(session?.user.email, role);
-  const isAdmin = role === 'admin' || hasAccess;
+  const isAdmin = accessController.isAdmin(session?.user.email, role);
 
   const [assignments, setAssignments] = useState<InvestigatorAssignment[] | null>(null);
   const [records, setRecords] = useState<Record<string, VaultRecord>>({});
