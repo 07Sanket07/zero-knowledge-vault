@@ -32,6 +32,7 @@ function Router() {
   const { session, role, loading } = useAuth();
   const route = useRoute();
   const isAdmin = accessController.isAdmin(session?.user.email, role);
+  const isStaff = accessController.isStaff(session?.user.email, role);
   const homeRoute = accessController.getHomeRoute(session?.user.email, role);
 
   useEffect(() => {
@@ -45,7 +46,7 @@ function Router() {
       return;
     }
     if (session && !accessController.canAccessRoute(route.name, session.user.email, role)) {
-      navigate({ name: 'upload' });
+      navigate({ name: homeRoute });
     }
   }, [route, session, role, homeRoute, loading]);
 
@@ -67,23 +68,23 @@ function Router() {
       page = <RegisterPage />;
       break;
     case 'dashboard':
-      page = isAdmin ? <DashboardPage /> : <VaultToolPage />;
+      page = isAdmin ? <DashboardPage /> : isStaff ? <InvestigatorPage /> : <VaultToolPage />;
       break;
     case 'upload':
       page = <VaultToolPage />;
       break;
     case 'evidence':
-      page = isAdmin ? <EvidenceDetailPage /> : <VaultToolPage />;
+      page = isStaff ? <EvidenceDetailPage /> : <VaultToolPage />;
       break;
     case 'verify':
-      page = isAdmin ? <VerifyPage /> : <VaultToolPage />;
+      page = isStaff ? <VerifyPage /> : <VaultToolPage />;
       break;
     case 'investigator':
-      page = isAdmin ? <InvestigatorPage /> : <VaultToolPage />;
+      page = isStaff ? <InvestigatorPage /> : <VaultToolPage />;
       break;
     case 'audit':
     case 'audit-evidence':
-      page = isAdmin ? <AuditPage /> : <VaultToolPage />;
+      page = isStaff ? <AuditPage /> : <VaultToolPage />;
       break;
     case 'profile':
       page = <ProfilePage />;

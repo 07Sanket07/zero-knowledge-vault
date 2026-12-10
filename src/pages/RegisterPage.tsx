@@ -34,7 +34,7 @@ export function RegisterPage() {
       return;
     }
     notify('success', 'Account created. You are now signed in.');
-    navigate({ name: 'dashboard' });
+    navigate({ name: 'upload' });
   };
 
   return (

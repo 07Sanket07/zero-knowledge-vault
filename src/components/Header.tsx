@@ -16,13 +16,20 @@ interface NavItem {
 export function Header() {
   const { session, role, signOut } = useAuth();
   const isAdmin = accessController.isAdmin(session?.user.email, role);
+  const isInvestigator = accessController.isInvestigator(session?.user.email, role);
+  const homeRoute = accessController.getHomeRoute(session?.user.email, role);
   const NAV_ITEMS: NavItem[] = isAdmin
     ? [
         { label: 'Admin Dashboard', route: { name: 'dashboard' }, icon: LayoutDashboard },
         { label: 'Investigator', route: { name: 'investigator' }, icon: Search },
         { label: 'Audit Trail', route: { name: 'audit' }, icon: FileClock },
       ]
-    : [{ label: 'Encrypt & Decrypt', route: { name: 'upload' }, icon: Upload }];
+    : isInvestigator
+    ? [
+        { label: 'Investigator', route: { name: 'investigator' }, icon: Search },
+        { label: 'Audit Trail', route: { name: 'audit' }, icon: FileClock },
+      ]
+    : [{ label: 'Encrypt : [{ label: 'Encrypt & Decrypt', route: { name: 'upload' }, icon: Upload }]; Decrypt', route: { name: 'upload' }, icon: Upload }];
   const [menuOpen, setMenuOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
 
@@ -40,7 +47,7 @@ export function Header() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between">
           <button
-            onClick={() => navigate({ name: isAdmin ? 'dashboard' : 'upload' })}
+            onClick={() => navigate({ name: homeRoute })}
             className="flex items-center gap-2.5 group"
           >
             <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-primary-500 to-accent-500 flex items-center justify-center shadow-lg shadow-primary-900/30 group-hover:shadow-primary-700/40 transition-shadow">

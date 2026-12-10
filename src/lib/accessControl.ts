@@ -4,8 +4,11 @@ const ADMIN_EMAILS = new Set([
   'sanketkadam018@gmail.com',
 ]);
 
-const ADMIN_ROUTES = new Set([
+const ADMIN_ONLY_ROUTES = new Set([
   'dashboard',
+]);
+
+const STAFF_ROUTES = new Set([
   'evidence',
   'verify',
   'investigator',
@@ -26,16 +29,29 @@ export class AccessController {
   isAdmin(email?: string | null, role?: UserRole | null): boolean {
     const normalized = (email ?? '').trim().toLowerCase();
     if (normalized && this.adminEmails.has(normalized)) return true;
-    return role === 'admin' || role === 'investigator';
+    return role === 'admin';
   }
 
-  getHomeRoute(email?: string | null, role?: UserRole | null): 'dashboard' | 'upload' {
-    return this.isAdmin(email, role) ? 'dashboard' : 'upload';
+  isInvestigator(email?: string | null, role?: UserRole | null): boolean {
+    return !this.isAdmin(email, role) && role === 'investigator';
+  }
+
+  isStaff(email?: string | null, role?: UserRole | null): boolean {
+    return this.isAdmin(email, role) || this.isInvestigator(email, role);
+  }
+
+  getHomeRoute(email?: string | null, role?: UserRole | null): 'dashboard' | 'investigator' | 'upload' {
+    if (this.isAdmin(email, role)) return 'dashboard';
+    if (this.isInvestigator(email, role)) return 'investigator';
+    return 'upload';
   }
 
   canAccessRoute(routeName: string, email?: string | null, role?: UserRole | null): boolean {
-    if (ADMIN_ROUTES.has(routeName)) {
+    if (ADMIN_ONLY_ROUTES.has(routeName)) {
       return this.isAdmin(email, role);
+    }
+    if (STAFF_ROUTES.has(routeName)) {
+      return this.isStaff(email, role);
     }
     return true;
   }
