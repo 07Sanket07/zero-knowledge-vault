@@ -143,7 +143,7 @@ function AssignedEvidence() {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
         <div>
           <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-accent-950/80 border border-accent-500/35 text-accent-300 text-xs font-mono mb-2">
-            <Eye className="w-3.5 h-3.5" /> FORENSIC CLEARANCE: {(role ?? (hasAccess ? 'admin' : 'guest')).toUpperCase()}
+            <Eye className="w-3.5 h-3.5" /> FORENSIC CLEARANCE: {(role ?? (isAdmin ? 'admin' : 'guest')).toUpperCase()}
           </div>
           <h1 className="text-2xl font-bold text-ink-50 tracking-tight">Investigator Command Console</h1>
           <p className="text-sm text-ink-400 mt-1">
