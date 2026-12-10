@@ -71,7 +71,7 @@ function Router() {
       page = isAdmin ? <DashboardPage /> : isStaff ? <InvestigatorPage /> : <VaultToolPage />;
       break;
     case 'upload':
-      page = <VaultToolPage />;
+      page = !isForensicStaff ? <VaultToolPage /> : (isAdmin ? <DashboardPage /> : <InvestigatorPage />);
       break;
     case 'evidence':
       page = isStaff ? <EvidenceDetailPage /> : <VaultToolPage />;

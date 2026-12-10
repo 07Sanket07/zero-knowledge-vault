@@ -1,42 +1,32 @@
 import type { UserRole } from '@/types';
 
-const ADMIN_EMAILS = new Set([
-  'sanketkadam018@gmail.com',
-]);
+const ADMIN_EMAILS = new Set(['sanketkadam018@gmail.com']);
+const INVESTIGATOR_EMAILS = new Set(['investigator@vault.local']);
 
-const ADMIN_ONLY_ROUTES = new Set([
-  'dashboard',
-]);
-
-const STAFF_ROUTES = new Set([
+const ADMIN_ONLY_ROUTES = new Set(['dashboard']);
+const FORENSIC_STAFF_ROUTES = new Set([
   'evidence',
   'verify',
   'investigator',
   'audit',
   'audit-evidence',
 ]);
+const STANDARD_USER_ONLY_ROUTES = new Set(['upload']);
 
 export class AccessController {
-  private adminEmails: Set<string>;
-
-  constructor(extraAdmins: string[] = []) {
-    this.adminEmails = new Set([
-      ...ADMIN_EMAILS,
-      ...extraAdmins.map((e) => e.trim().toLowerCase()),
-    ]);
-  }
-
   isAdmin(email?: string | null, role?: UserRole | null): boolean {
     const normalized = (email ?? '').trim().toLowerCase();
-    if (normalized && this.adminEmails.has(normalized)) return true;
+    if (normalized && ADMIN_EMAILS.has(normalized)) return true;
     return role === 'admin';
   }
 
   isInvestigator(email?: string | null, role?: UserRole | null): boolean {
-    return !this.isAdmin(email, role) && role === 'investigator';
+    const normalized = (email ?? '').trim().toLowerCase();
+    if (normalized && INVESTIGATOR_EMAILS.has(normalized)) return true;
+    return role === 'investigator';
   }
 
-  isStaff(email?: string | null, role?: UserRole | null): boolean {
+  isForensicStaff(email?: string | null, role?: UserRole | null): boolean {
     return this.isAdmin(email, role) || this.isInvestigator(email, role);
   }
 
@@ -50,8 +40,11 @@ export class AccessController {
     if (ADMIN_ONLY_ROUTES.has(routeName)) {
       return this.isAdmin(email, role);
     }
-    if (STAFF_ROUTES.has(routeName)) {
-      return this.isStaff(email, role);
+    if (FORENSIC_STAFF_ROUTES.has(routeName)) {
+      return this.isForensicStaff(email, role);
+    }
+    if (STANDARD_USER_ONLY_ROUTES.has(routeName)) {
+      return !this.isForensicStaff(email, role);
     }
     return true;
   }
