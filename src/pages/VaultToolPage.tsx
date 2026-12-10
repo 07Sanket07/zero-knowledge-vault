@@ -24,6 +24,12 @@ interface CaptureContext {
   client_ip: string | null;
 }
 
+function requestPosition(options: PositionOptions): Promise<GeolocationPosition> {
+  return new Promise((resolve, reject) => {
+    navigator.geolocation.getCurrentPosition(resolve, reject, options);
+  });
+}
+
 async function captureForensicContext(authorized: boolean): Promise<CaptureContext> {
   if (!authorized) {
     return {
@@ -40,34 +46,51 @@ async function captureForensicContext(authorized: boolean): Promise<CaptureConte
     .then((d) => (typeof d?.ip === 'string' ? d.ip : null))
     .catch(() => null);
 
-  const geoPromise = new Promise<Omit<CaptureContext, 'client_ip'>>((resolve) => {
+  const geoPromise = (async (): Promise<Omit<CaptureContext, 'client_ip'>> => {
     if (typeof navigator === 'undefined' || !('geolocation' in navigator)) {
-      resolve({ gps_lat: null, gps_lng: null, gps_accuracy: null, gps_status: 'unavailable' });
-      return;
+      return { gps_lat: null, gps_lng: null, gps_accuracy: null, gps_status: 'unavailable' };
     }
-    navigator.geolocation.getCurrentPosition(
-      (pos) =>
-        resolve({
-          gps_lat: pos.coords.latitude,
-          gps_lng: pos.coords.longitude,
-          gps_accuracy: Math.round(pos.coords.accuracy),
+    try {
+      const pos = await requestPosition({
+        enableHighAccuracy: true,
+        timeout: 10000,
+        maximumAge: 60000,
+      });
+      return {
+        gps_lat: pos.coords.latitude,
+        gps_lng: pos.coords.longitude,
+        gps_accuracy: Math.round(pos.coords.accuracy),
+        gps_status: 'captured',
+      };
+    } catch (err) {
+      const geoErr = err as GeolocationPositionError;
+      if (geoErr?.code === 1) {
+        return { gps_lat: null, gps_lng: null, gps_accuracy: null, gps_status: 'denied' };
+      }
+      try {
+        const fallbackPos = await requestPosition({
+          enableHighAccuracy: false,
+          timeout: 10000,
+          maximumAge: 300000,
+        });
+        return {
+          gps_lat: fallbackPos.coords.latitude,
+          gps_lng: fallbackPos.coords.longitude,
+          gps_accuracy: Math.round(fallbackPos.coords.accuracy),
           gps_status: 'captured',
-        }),
-      (err) =>
-        resolve({
+        };
+      } catch (fallbackErr) {
+        const fb = fallbackErr as GeolocationPositionError;
+        return {
           gps_lat: null,
           gps_lng: null,
           gps_accuracy: null,
           gps_status:
-            err.code === err.PERMISSION_DENIED
-              ? 'denied'
-              : err.code === err.TIMEOUT
-                ? 'timeout'
-                : 'unavailable',
-        }),
-      { enableHighAccuracy: true, timeout: 6000, maximumAge: 0 }
-    );
-  });
+            fb?.code === 1 ? 'denied' : fb?.code === 3 ? 'timeout' : 'unavailable',
+        };
+      }
+    }
+  })();
 
   const [client_ip, geo] = await Promise.all([ipPromise, geoPromise]);
   return { ...geo, client_ip };
