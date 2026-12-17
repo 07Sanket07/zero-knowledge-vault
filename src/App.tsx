@@ -1,9 +1,10 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { AuthProvider, useAuth } from '@/context/AuthContext';
 import { ToastProvider } from '@/context/ToastContext';
 import { useRoute, navigate } from '@/lib/router';
 import { accessController } from '@/lib/accessControl';
 import { Header } from '@/components/Header';
+import { CryptoIntro } from '@/components/CryptoIntro';
 import { LoadingScreen } from '@/components/ui';
 import { LandingPage } from '@/pages/LandingPage';
 import { LoginPage } from '@/pages/LoginPage';
@@ -31,6 +32,7 @@ const PUBLIC_ONLY = new Set(['login', 'register']);
 function Router() {
   const { session, role, loading } = useAuth();
   const route = useRoute();
+  const [showIntro, setShowIntro] = useState(true);
   const isAdmin = accessController.isAdmin(session?.user.email, role);
   const isStaff = accessController.isForensicStaff(session?.user.email, role);
   const homeRoute = accessController.getHomeRoute(session?.user.email, role);
@@ -52,6 +54,10 @@ function Router() {
 
   if (loading) {
     return <LoadingScreen message="Starting secure session…" />;
+  }
+
+  if (!session && route.name === 'landing' && showIntro) {
+    return <CryptoIntro onEnter={() => setShowIntro(false)} />;
   }
 
   const isAuthedArea = PROTECTED.has(route.name) && session;
