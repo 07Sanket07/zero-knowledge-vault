@@ -23,6 +23,9 @@ $('#theme').onclick=()=>{document.body.classList.toggle('dark');localStorage.set
 // === Sync Theme & Language from Parent Forensic Vault Header ===
 (function () {
   const HI_MAP = [
+    ["Your password and file contents never leave this device. A unique random key encrypts each file, and that key is protected by your password or a recipient’s RSA public key.", "आपका पासवर्ड और फ़ाइल की सामग्री कभी भी इस डिवाइस से बाहर नहीं जाती। एक अनूठी रैंडम कुंजी प्रत्येक फ़ाइल को एन्क्रिप्ट करती है, और वह कुंजी आपके पासवर्ड या प्राप्तकर्ता की RSA पब्लिक कुंजी से सुरक्षित रहती है।"],
+    ["Your password and file contents never leave this device. A unique random key encrypts each file, and that key is protected by your password or a recipient's RSA public key.", "आपका पासवर्ड और फ़ाइल की सामग्री कभी भी इस डिवाइस से बाहर नहीं जाती। एक अनूठी रैंडम कुंजी प्रत्येक फ़ाइल को एन्क्रिप्ट करती है, और वह कुंजी आपके पासवर्ड या प्राप्तकर्ता की RSA पब्लिक कुंजी से सुरक्षित रहती है।"],
+    ["No. Upload only the downloaded .enc file; decrypt it locally when needed.", "नहीं। केवल डाउनलोड की गई .enc फ़ाइल अपलोड करें; ज़रूरत पड़ने पर इसे लोकली डिक्रिप्ट करें।"],
     // Longest full phrases FIRST
     ["How it works: Your files are encrypted 100% in your browser using AES-256-GCM. The encrypted output can be safely uploaded to Google Drive, AWS, Azure, Dropbox, or any cloud service. No data is sent to our servers.", "यह कैसे काम करता है: आपकी फ़ाइलें AES-256-GCM का उपयोग करके आपके ब्राउज़र में 100% एन्क्रिप्ट होती हैं। एन्क्रिप्टेड आउटपुट को Google Drive, AWS, Azure, Dropbox या किसी भी क्लाउड सेवा पर सुरक्षित रूप से अपलोड किया जा सकता है। हमारे सर्वर पर कोई डेटा नहीं भेजा जाता है।"],
     ["If you lose your password, your encrypted files cannot be recovered. This ensures true zero-knowledge privacy.", "यदि आप अपना पासवर्ड भूल जाते हैं, तो आपकी एन्क्रिप्टेड फ़ाइलें वापस नहीं लाई जा सकतीं। यह सच्ची ज़ीरो-नॉलेज गोपनीयता सुनिश्चित करता है।"],
