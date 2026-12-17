@@ -80,7 +80,12 @@ export function DashboardPage() {
           value={records.filter((r) => r.status === 'verified').length}
           accentClass="text-emerald-400 bg-emerald-500/10 border-emerald-500/30"
         />
-        <StatCard icon={Hash} label="Encrypted / Pending" value={records.filter((r) => r.status !== 'verified').length} />
+        <StatCard
+          icon={Hash}
+          label="Encrypted / Pending"
+          value={records.filter((r) => r.status !== 'verified').length}
+          accentClass="text-amber-400 bg-amber-500/10 border-amber-500/30"
+        />
       </div>
 
       {error && (
