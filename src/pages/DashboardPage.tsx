@@ -1,5 +1,13 @@
 import { useEffect, useState } from 'react';
-import { FileLock2, ShieldCheck, ChevronRight, Hash } from 'lucide-react';
+import {
+  FileLock2,
+  ChevronRight,
+  Hash,
+  CheckCircle2,
+  BadgeCheck,
+  Image as ImageIcon,
+  FileText,
+} from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { navigate } from '@/lib/router';
 import { useAuth } from '@/context/AuthContext';
@@ -18,6 +26,17 @@ function recordTimestamp(r: VaultRecord): string | null {
 function shortHash(h: string | null): string {
   if (!h) return '—';
   return h.slice(0, 10) + '…' + h.slice(-8);
+}
+
+function getFileVisual(filename: string | null) {
+  const cleanName = (filename || '').replace(/\.enc$/i, '');
+  if (/\.(png|jpe?g|webp|gif|bmp|svg)$/i.test(cleanName)) {
+    return { Icon: ImageIcon, colorClass: 'text-cyan-400 bg-cyan-500/10 border-cyan-500/30' };
+  }
+  if (/\.(pdf|docx?|txt|csv|xlsx?)$/i.test(cleanName)) {
+    return { Icon: FileText, colorClass: 'text-amber-400 bg-amber-500/10 border-amber-500/30' };
+  }
+  return { Icon: FileLock2, colorClass: 'text-ink-400 bg-ink-800 border-ink-700' };
 }
 
 export function DashboardPage() {
@@ -55,7 +74,12 @@ export function DashboardPage() {
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
         <StatCard icon={FileLock2} label="Total records" value={records.length} />
-        <StatCard icon={ShieldCheck} label="Verified" value={records.filter((r) => r.status === 'verified').length} />
+        <StatCard
+          icon={CheckCircle2}
+          label="Verified"
+          value={records.filter((r) => r.status === 'verified').length}
+          accentClass="text-emerald-400 bg-emerald-500/10 border-emerald-500/30"
+        />
         <StatCard icon={Hash} label="Encrypted / Pending" value={records.filter((r) => r.status !== 'verified').length} />
       </div>
 
@@ -81,6 +105,8 @@ export function DashboardPage() {
                 typeof r.encryption_params?.owner_email === 'string'
                   ? r.encryption_params.owner_email
                   : r.owner_id;
+              const { Icon: FileIcon, colorClass } = getFileVisual(r.original_filename);
+              const isVerified = r.status === 'verified';
 
               return (
                 <button
@@ -88,14 +114,17 @@ export function DashboardPage() {
                   onClick={() => navigate({ name: 'evidence', id: r.id })}
                   className="w-full flex items-center gap-4 px-4 py-4 hover:bg-ink-800/40 transition-colors text-left"
                 >
-                  <div className="w-10 h-10 rounded-lg bg-ink-800 border border-ink-700 flex items-center justify-center text-ink-400 flex-shrink-0">
-                    <FileLock2 className="w-5 h-5" />
+                  <div className={`w-10 h-10 rounded-lg border flex items-center justify-center flex-shrink-0 ${colorClass}`}>
+                    <FileIcon className="w-5 h-5" />
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
                       <span className="text-sm font-medium text-ink-100 truncate">
                         {r.original_filename || 'untitled'}
                       </span>
+                      {isVerified && (
+                        <BadgeCheck className="w-4 h-4 text-emerald-400 flex-shrink-0" aria-label="Verified" />
+                      )}
                       <StatusBadge status={r.status} />
                       <span className="text-[11px] text-ink-400 font-mono">
                         {r.encryption_algorithm}
@@ -119,11 +148,21 @@ export function DashboardPage() {
   );
 }
 
-function StatCard({ icon: Icon, label, value }: { icon: typeof FileLock2; label: string; value: number }) {
+function StatCard({
+  icon: Icon,
+  label,
+  value,
+  accentClass = 'text-primary-400 bg-ink-800 border-ink-700',
+}: {
+  icon: typeof FileLock2;
+  label: string;
+  value: number;
+  accentClass?: string;
+}) {
   return (
     <div className="card p-5">
       <div className="flex items-center gap-3">
-        <div className="w-9 h-9 rounded-lg bg-ink-800 border border-ink-700 flex items-center justify-center text-primary-400">
+        <div className={`w-9 h-9 rounded-lg border flex items-center justify-center ${accentClass}`}>
           <Icon className="w-4 h-4" />
         </div>
         <div>
@@ -146,5 +185,16 @@ export function StatusBadge({ status }: { status: string }) {
     denied: 'danger',
     failed: 'danger',
   };
-  return <Badge variant={map[status] ?? 'neutral'}>{status}</Badge>;
+  return (
+    <Badge variant={map[status] ?? 'neutral'}>
+      {status === 'verified' ? (
+        <span className="inline-flex items-center gap-1">
+          <CheckCircle2 className="w-3 h-3" />
+          verified
+        </span>
+      ) : (
+        status
+      )}
+    </Badge>
+  );
 }
