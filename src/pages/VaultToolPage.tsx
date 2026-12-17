@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ShieldCheck, MapPin, Globe } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { useAuth } from '@/context/AuthContext';
 import { useToast } from '@/context/ToastContext';
+import { usePreferences } from '@/context/PreferencesContext';
 
 interface ZkvPayload {
   original_filename: string;
@@ -99,6 +100,15 @@ async function captureForensicContext(authorized: boolean): Promise<CaptureConte
 export function VaultToolPage() {
   const { session } = useAuth();
   const { notify } = useToast();
+  const { theme, lang } = usePreferences();
+  const iframeRef = useRef<HTMLIFrameElement>(null);
+
+  useEffect(() => {
+    iframeRef.current?.contentWindow?.postMessage(
+      { type: 'ZKV_PREFS', theme, lang },
+      window.location.origin
+    );
+  }, [theme, lang]);
   const [lastSaved, setLastSaved] = useState<string | null>(null);
   const [consentAuthorized, setConsentAuthorized] = useState<boolean>(true);
 
@@ -197,7 +207,9 @@ export function VaultToolPage() {
       )}
 
       <iframe
-        src="/zk-vault/index.html?v=6"
+        ref={iframeRef}
+        onLoad={() => iframeRef.current?.contentWindow?.postMessage({ type: 'ZKV_PREFS', theme, lang }, window.location.origin)}
+        src="/zk-vault/index.html?v=7"
         title="Zero-Knowledge Encrypt & Decrypt Vault"
         className="w-full border-0"
         style={{ height: 'calc(100vh - 148px)' }}

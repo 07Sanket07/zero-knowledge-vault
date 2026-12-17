@@ -19,3 +19,82 @@ function makeZip(entries){let enc=new TextEncoder(),parts=[],central=[],offset=0
 $('#theme').onclick=()=>{document.body.classList.toggle('dark');localStorage.setItem('zkv-dark',document.body.classList.contains('dark'))};if(localStorage.getItem('zkv-dark')==='true')document.body.classList.add('dark');if(localStorage.getItem('zkv-last'))$('#last-run').textContent='Last activity: '+localStorage.getItem('zkv-last');if('serviceWorker'in navigator)navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister()));
 
 (function syncPubUi(){const st=$('#active-pub-status'),dl=$('#download-pub-btn'),inp=$('#public-key');if(genPubJwk){if(st)st.textContent='✅ Active Public Key loaded: '+(localStorage.getItem('zkv-active-pub-name')||'zero-knowledge-vault-public.pub');if(dl)dl.hidden=false;}if(dl)dl.onclick=()=>{if(genPubJwk)download(JSON.stringify(genPubJwk,null,2),localStorage.getItem('zkv-active-pub-name')||'zero-knowledge-vault-public.pub','application/json');};if(inp)inp.onchange=async()=>{const f=inp.files?.[0];if(!f)return;try{const parsed=JSON.parse(await f.text());if(!parsed.n||!parsed.e)throw Error('Invalid .pub JWK file');genPubJwk=parsed;localStorage.setItem('zkv-active-pub',JSON.stringify(parsed));localStorage.setItem('zkv-active-pub-name',f.name);if(st)st.textContent='✅ Active Public Key loaded: '+f.name;if(dl)dl.hidden=false;}catch(err){if(st)st.textContent='❌ Invalid public key file: '+err.message;}};})();
+
+// === Sync Theme & Language from Parent Forensic Vault Header ===
+(function () {
+  const HI_MAP = [
+    ['Zero-Knowledge Vault', 'ज़ीरो-नॉलेज वॉल्ट'],
+    ['Encrypt locally', 'लोकली एन्क्रिप्ट करें'],
+    ['Upload anywhere', 'कहीं भी अपलोड करें'],
+    ['Server knows nothing', 'सर्वर कुछ नहीं जानता'],
+    ['Encrypt', 'एन्क्रिप्ट'],
+    ['Decrypt', 'डिक्रिप्ट'],
+    ['Verify', 'सत्यापित करें'],
+    ['Encrypt files', 'फ़ाइलें एन्क्रिप्ट करें'],
+    ['Decrypt files', 'फ़ाइलें डिक्रिप्ट करें'],
+    ['Verify integrity', 'अखंडता सत्यापित करें'],
+    ['Protected in your browser before a download begins.', 'डाउनलोड शुरू होने से पहले आपके ब्राउज़र में सुरक्षित।'],
+    ['KEY PAIR MODE', 'की-पेयर मोड'],
+    ['ENCRYPTION PASSWORD', 'एन्क्रिप्शन पासवर्ड'],
+    ['DECRYPTION PASSWORD', 'डिक्रिप्शन पासवर्ड'],
+    ['Client-Side Only', 'केवल क्लाइंट-साइड'],
+    ['Select file', 'फ़ाइल चुनें'],
+    ['Drop files here', 'फ़ाइलें यहाँ छोड़ें'],
+    ['Password', 'पासवर्ड'],
+    ['Last activity:', 'अंतिम गतिविधि:'],
+  ];
+
+  // Store original English text on first pass so we can toggle back cleanly
+  const originals = new WeakMap();
+  function walkTextNodes(node) {
+    const out = [];
+    const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+    let n;
+    while ((n = walker.nextNode())) {
+      if (n.nodeValue && n.nodeValue.trim()) out.push(n);
+    }
+    return out;
+  }
+
+  function applyPrefs(theme, lang) {
+    // Theme
+    if (theme === 'light') {
+      document.documentElement.setAttribute('data-theme', 'light');
+      document.body.classList.remove('dark');
+    } else {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      document.body.classList.add('dark');
+    }
+    localStorage.setItem('zkv-dark', theme === 'dark' ? 'true' : 'false');
+
+    // Language
+    document.documentElement.setAttribute('lang', lang === 'hi' ? 'hi' : 'en');
+    const nodes = walkTextNodes(document.body);
+    for (const node of nodes) {
+      if (!originals.has(node)) originals.set(node, node.nodeValue);
+      const base = originals.get(node);
+      if (lang === 'hi') {
+        let translated = base;
+        for (const [en, hi] of HI_MAP) {
+          if (translated.includes(en)) translated = translated.split(en).join(hi);
+        }
+        node.nodeValue = translated;
+      } else {
+        node.nodeValue = base;
+      }
+    }
+  }
+
+  // Listen for parent messages
+  window.addEventListener('message', (event) => {
+    if (event.origin !== window.location.origin) return;
+    if (event.data && event.data.type === 'ZKV_PREFS') {
+      applyPrefs(event.data.theme, event.data.lang);
+    }
+  });
+
+  // Apply saved preferences on initial load
+  const initTheme = localStorage.getItem('vault_theme') || (localStorage.getItem('zkv-dark') === 'false' ? 'light' : 'dark');
+  const initLang = localStorage.getItem('vault_lang') || 'en';
+  applyPrefs(initTheme, initLang);
+})();

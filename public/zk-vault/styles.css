@@ -66,3 +66,45 @@ button.secondary:hover{border-color:var(--a);background:rgba(34,211,238,.1)}
 footer{text-align:center;color:var(--muted);font-size:.82rem;padding-bottom:40px}
 footer .warning{color:#fcd34d}
 footer a{color:var(--a);text-decoration:none}
+
+/* === Sync with outer Header toggles === */
+.hero .topbar { display: none !important; }
+
+/* === Light Mode inside Zero-Knowledge Vault iframe === */
+html[data-theme="light"],
+html[data-theme="light"] body {
+  background: #f1f5f9 !important;
+  color: #0f172a !important;
+}
+html[data-theme="light"] .hero h1 {
+  color: #0284c7 !important;
+}
+html[data-theme="light"] .hero p {
+  color: #334155 !important;
+}
+html[data-theme="light"] .badges span {
+  background: #e0f2fe !important;
+  color: #0369a1 !important;
+  border-color: #7dd3fc !important;
+}
+html[data-theme="light"] .tabs,
+html[data-theme="light"] .card,
+html[data-theme="light"] .panel,
+html[data-theme="light"] section {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+}
+html[data-theme="light"] input,
+html[data-theme="light"] select,
+html[data-theme="light"] textarea {
+  background: #f8fafc !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+}
+html[data-theme="light"] label,
+html[data-theme="light"] small,
+html[data-theme="light"] .muted,
+html[data-theme="light"] p {
+  color: #334155 !important;
+}
