@@ -23,31 +23,41 @@ $('#theme').onclick=()=>{document.body.classList.toggle('dark');localStorage.set
 // === Sync Theme & Language from Parent Forensic Vault Header ===
 (function () {
   const HI_MAP = [
-    // Longest phrases FIRST so partial words never break them
+    // Longest full phrases FIRST
+    ["How it works: Your files are encrypted 100% in your browser using AES-256-GCM. The encrypted output can be safely uploaded to Google Drive, AWS, Azure, Dropbox, or any cloud service. No data is sent to our servers.", "यह कैसे काम करता है: आपकी फ़ाइलें AES-256-GCM का उपयोग करके आपके ब्राउज़र में 100% एन्क्रिप्ट होती हैं। एन्क्रिप्टेड आउटपुट को Google Drive, AWS, Azure, Dropbox या किसी भी क्लाउड सेवा पर सुरक्षित रूप से अपलोड किया जा सकता है। हमारे सर्वर पर कोई डेटा नहीं भेजा जाता है।"],
+    ["If you lose your password, your encrypted files cannot be recovered. This ensures true zero-knowledge privacy.", "यदि आप अपना पासवर्ड भूल जाते हैं, तो आपकी एन्क्रिप्टेड फ़ाइलें वापस नहीं लाई जा सकतीं। यह सच्ची ज़ीरो-नॉलेज गोपनीयता सुनिश्चित करता है।"],
+    ["AES-256-GCM • PBKDF2-HMAC-SHA256 (600,000 iterations) • 96-bit Random IV • SHA-256 Integrity", "AES-256-GCM • PBKDF2-HMAC-SHA256 (600,000 इटरेशन) • 96-बिट रैंडम IV • SHA-256 अखंडता"],
     ["Remember this password! Without it, your files cannot be decrypted.", "इस पासवर्ड को याद रखें! इसके बिना आपकी फ़ाइलें डिक्रिप्ट नहीं की जा सकतीं।"],
+    ["Check the tamper-evident SHA-256 audit hash without exposing any data.", "कोई भी डेटा उजागर किए बिना छेड़छाड़-रोधी SHA-256 ऑडिट हैश जांचें।"],
     ["Protected in your browser before a download begins.", "डाउनलोड शुरू होने से पहले आपके ब्राउज़र में सुरक्षित।"],
-    ["Enter a strong password (min 12 characters)", "एक मज़बूत पासवर्ड दर्ज करें (कम से कम 12 अक्षर)"],
-    ["Drag & drop files here or click to browse", "फ़ाइलें यहाँ खींचकर छोड़ें या ब्राउज़ करने के लिए क्लिक करें"],
     ["Supports any file type • Any size • Multiple files", "किसी भी फ़ाइल प्रकार का समर्थन • कोई भी आकार • एकाधिक फ़ाइलें"],
+    ["Drag & drop files here or click to browse", "फ़ाइलें यहाँ खींचकर छोड़ें या ब्राउज़ करने के लिए क्लिक करें"],
+    ["Enter a strong password (min 12 characters)", "एक मज़बूत पासवर्ड दर्ज करें (कम से कम 12 अक्षर)"],
+    ["Drop .enc file to verify integrity", "अखंडता सत्यापित करने के लिए .enc फ़ाइल यहाँ छोड़ें"],
+    ["How does zero-knowledge encryption work?", "ज़ीरो-नॉलेज एन्क्रिप्शन कैसे काम करता है?"],
+    ["Can my cloud provider read my files?", "क्या मेरा क्लाउड प्रदाता मेरी फ़ाइलें पढ़ सकता है?"],
+    ["One encrypted vault file", "एक एन्क्रिप्टेड वॉल्ट फ़ाइल"],
+    ["Verify encrypted file", "एन्क्रिप्टेड फ़ाइल सत्यापित करें"],
     ["Zero-Knowledge Vault", "ज़ीरो-नॉलेज वॉल्ट"],
     ["Encryption password", "एन्क्रिप्शन पासवर्ड"],
-    ["ENCRYPTION PASSWORD", "एन्क्रिप्शन पासवर्ड"],
     ["Decryption password", "डिक्रिप्शन पासवर्ड"],
-    ["DECRYPTION PASSWORD", "डिक्रिप्शन पासवर्ड"],
+    ["Server knows nothing", "सर्वर कुछ नहीं जानता"],
     ["Choose a password", "पासवर्ड चुनें"],
     ["Client-Side Only", "केवल क्लाइंट-साइड"],
     ["Encrypt locally", "लोकली एन्क्रिप्ट करें"],
     ["Upload anywhere", "कहीं भी अपलोड करें"],
-    ["Server knows nothing", "सर्वर कुछ नहीं जानता"],
     ["Verify integrity", "अखंडता सत्यापित करें"],
     ["Encrypt files", "फ़ाइलें एन्क्रिप्ट करें"],
     ["Decrypt files", "फ़ाइलें डिक्रिप्ट करें"],
-    ["KEY PAIR MODE", "की-पेयर मोड"],
     ["Key Pair Mode", "की-पेयर मोड"],
-    ["key pair mode", "की-पेयर मोड"],
     ["Last activity:", "अंतिम गतिविधि:"],
     ["Drop files here", "फ़ाइलें यहाँ छोड़ें"],
     ["Select file", "फ़ाइल चुनें"],
+    ["encryption", "एन्क्रिप्शन"],
+    ["encrypted", "एन्क्रिप्टेड"],
+    ["decryption", "डिक्रिप्शन"],
+    ["decrypted", "डिक्रिप्टेड"],
+    ["Support", "सहायता"],
     ["Encrypt", "एन्क्रिप्ट"],
     ["Decrypt", "डिक्रिप्ट"],
     ["Verify", "सत्यापित करें"],
@@ -55,7 +65,6 @@ $('#theme').onclick=()=>{document.body.classList.toggle('dark');localStorage.set
     ["Download", "डाउनलोड"],
   ];
 
-  // Sort strictly by English phrase length (longest first)
   HI_MAP.sort((a, b) => b[0].length - a[0].length);
 
   const origText = new WeakMap();
@@ -66,7 +75,8 @@ $('#theme').onclick=()=>{document.body.classList.toggle('dark');localStorage.set
     let out = str;
     for (const [en, hi] of HI_MAP) {
       const escaped = en.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-      const rx = new RegExp(escaped, "gi");
+      const isSingleWord = /^[A-Za-z]+$/.test(en);
+      const rx = new RegExp(isSingleWord ? "\\b" + escaped + "\\b" : escaped, "gi");
       out = out.replace(rx, hi);
     }
     return out;
@@ -81,10 +91,8 @@ $('#theme').onclick=()=>{document.body.classList.toggle('dark');localStorage.set
       document.body.classList.add("dark");
     }
     localStorage.setItem("zkv-dark", theme === "dark" ? "true" : "false");
-
     document.documentElement.setAttribute("lang", lang === "hi" ? "hi" : "en");
 
-    // Translate all text nodes
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     let n;
     while ((n = walker.nextNode())) {
@@ -94,7 +102,6 @@ $('#theme').onclick=()=>{document.body.classList.toggle('dark');localStorage.set
       n.nodeValue = lang === "hi" ? translateString(base, "hi") : base;
     }
 
-    // Translate input placeholders
     document.querySelectorAll("input[placeholder], textarea[placeholder]").forEach((el) => {
       if (!origPlaceholder.has(el)) origPlaceholder.set(el, el.getAttribute("placeholder") || "");
       const base = origPlaceholder.get(el);
