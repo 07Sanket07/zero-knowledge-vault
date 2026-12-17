@@ -85,3 +85,79 @@ input.input.pl-10,
 input.input.pl-11 {
   padding-left: 2.75rem !important;
 }
+
+/* === LIGHT MODE OVERRIDES === */
+html[data-theme="light"],
+html[data-theme="light"] body {
+  background-color: #f1f5f9 !important;
+  color: #0f172a !important;
+  background-image:
+    radial-gradient(circle at 18% 0%, rgba(14, 165, 233, 0.12) 0%, transparent 45%),
+    radial-gradient(circle at 82% 8%, rgba(16, 185, 129, 0.10) 0%, transparent 45%),
+    linear-gradient(rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.04) 1px, transparent 1px) !important;
+}
+
+html[data-theme="light"] header {
+  background-color: rgba(255, 255, 255, 0.90) !important;
+  border-bottom-color: #cbd5e1 !important;
+}
+
+html[data-theme="light"] .card {
+  background-color: #ffffff !important;
+  border-color: #cbd5e1 !important;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08) !important;
+  color: #0f172a !important;
+}
+
+html[data-theme="light"] .card:hover {
+  border-color: #38bdf8 !important;
+}
+
+html[data-theme="light"] input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+html[data-theme="light"] select,
+html[data-theme="light"] textarea,
+html[data-theme="light"] .input {
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+}
+
+html[data-theme="light"] .btn-secondary {
+  background-color: #e2e8f0 !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+}
+
+html[data-theme="light"] .btn-secondary:hover {
+  background-color: #cbd5e1 !important;
+}
+
+html[data-theme="light"] .text-ink-50,
+html[data-theme="light"] .text-ink-100,
+html[data-theme="light"] .text-ink-200 {
+  color: #0f172a !important;
+}
+
+html[data-theme="light"] .text-ink-300,
+html[data-theme="light"] .text-ink-400 {
+  color: #334155 !important;
+}
+
+html[data-theme="light"] .text-ink-500 {
+  color: #475569 !important;
+}
+
+html[data-theme="light"] .bg-ink-950,
+html[data-theme="light"] .bg-ink-900 {
+  background-color: #ffffff !important;
+}
+
+html[data-theme="light"] .bg-ink-800 {
+  background-color: #e2e8f0 !important;
+}
+
+html[data-theme="light"] .border-ink-800,
+html[data-theme="light"] .border-ink-700 {
+  border-color: #cbd5e1 !important;
+}

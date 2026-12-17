@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AuthProvider, useAuth } from '@/context/AuthContext';
 import { ToastProvider } from '@/context/ToastContext';
+import { PreferencesProvider } from '@/context/PreferencesContext';
 import { useRoute, navigate } from '@/lib/router';
 import { accessController } from '@/lib/accessControl';
 import { Header } from '@/components/Header';
@@ -109,10 +110,12 @@ function Router() {
 
 export default function App() {
   return (
-    <AuthProvider>
+    <PreferencesProvider>
+      <AuthProvider>
       <ToastProvider>
         <Router />
       </ToastProvider>
     </AuthProvider>
+    </PreferencesProvider>
   );
 }
