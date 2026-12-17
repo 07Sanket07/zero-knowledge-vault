@@ -23,78 +23,95 @@ $('#theme').onclick=()=>{document.body.classList.toggle('dark');localStorage.set
 // === Sync Theme & Language from Parent Forensic Vault Header ===
 (function () {
   const HI_MAP = [
-    ['Zero-Knowledge Vault', 'ज़ीरो-नॉलेज वॉल्ट'],
-    ['Encrypt locally', 'लोकली एन्क्रिप्ट करें'],
-    ['Upload anywhere', 'कहीं भी अपलोड करें'],
-    ['Server knows nothing', 'सर्वर कुछ नहीं जानता'],
-    ['Encrypt', 'एन्क्रिप्ट'],
-    ['Decrypt', 'डिक्रिप्ट'],
-    ['Verify', 'सत्यापित करें'],
-    ['Encrypt files', 'फ़ाइलें एन्क्रिप्ट करें'],
-    ['Decrypt files', 'फ़ाइलें डिक्रिप्ट करें'],
-    ['Verify integrity', 'अखंडता सत्यापित करें'],
-    ['Protected in your browser before a download begins.', 'डाउनलोड शुरू होने से पहले आपके ब्राउज़र में सुरक्षित।'],
-    ['KEY PAIR MODE', 'की-पेयर मोड'],
-    ['ENCRYPTION PASSWORD', 'एन्क्रिप्शन पासवर्ड'],
-    ['DECRYPTION PASSWORD', 'डिक्रिप्शन पासवर्ड'],
-    ['Client-Side Only', 'केवल क्लाइंट-साइड'],
-    ['Select file', 'फ़ाइल चुनें'],
-    ['Drop files here', 'फ़ाइलें यहाँ छोड़ें'],
-    ['Password', 'पासवर्ड'],
-    ['Last activity:', 'अंतिम गतिविधि:'],
+    // Longest phrases FIRST so partial words never break them
+    ["Remember this password! Without it, your files cannot be decrypted.", "इस पासवर्ड को याद रखें! इसके बिना आपकी फ़ाइलें डिक्रिप्ट नहीं की जा सकतीं।"],
+    ["Protected in your browser before a download begins.", "डाउनलोड शुरू होने से पहले आपके ब्राउज़र में सुरक्षित।"],
+    ["Enter a strong password (min 12 characters)", "एक मज़बूत पासवर्ड दर्ज करें (कम से कम 12 अक्षर)"],
+    ["Drag & drop files here or click to browse", "फ़ाइलें यहाँ खींचकर छोड़ें या ब्राउज़ करने के लिए क्लिक करें"],
+    ["Supports any file type • Any size • Multiple files", "किसी भी फ़ाइल प्रकार का समर्थन • कोई भी आकार • एकाधिक फ़ाइलें"],
+    ["Zero-Knowledge Vault", "ज़ीरो-नॉलेज वॉल्ट"],
+    ["Encryption password", "एन्क्रिप्शन पासवर्ड"],
+    ["ENCRYPTION PASSWORD", "एन्क्रिप्शन पासवर्ड"],
+    ["Decryption password", "डिक्रिप्शन पासवर्ड"],
+    ["DECRYPTION PASSWORD", "डिक्रिप्शन पासवर्ड"],
+    ["Choose a password", "पासवर्ड चुनें"],
+    ["Client-Side Only", "केवल क्लाइंट-साइड"],
+    ["Encrypt locally", "लोकली एन्क्रिप्ट करें"],
+    ["Upload anywhere", "कहीं भी अपलोड करें"],
+    ["Server knows nothing", "सर्वर कुछ नहीं जानता"],
+    ["Verify integrity", "अखंडता सत्यापित करें"],
+    ["Encrypt files", "फ़ाइलें एन्क्रिप्ट करें"],
+    ["Decrypt files", "फ़ाइलें डिक्रिप्ट करें"],
+    ["KEY PAIR MODE", "की-पेयर मोड"],
+    ["Key Pair Mode", "की-पेयर मोड"],
+    ["key pair mode", "की-पेयर मोड"],
+    ["Last activity:", "अंतिम गतिविधि:"],
+    ["Drop files here", "फ़ाइलें यहाँ छोड़ें"],
+    ["Select file", "फ़ाइल चुनें"],
+    ["Encrypt", "एन्क्रिप्ट"],
+    ["Decrypt", "डिक्रिप्ट"],
+    ["Verify", "सत्यापित करें"],
+    ["Password", "पासवर्ड"],
+    ["Download", "डाउनलोड"],
   ];
 
-  // Store original English text on first pass so we can toggle back cleanly
-  const originals = new WeakMap();
-  function walkTextNodes(node) {
-    const out = [];
-    const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
-    let n;
-    while ((n = walker.nextNode())) {
-      if (n.nodeValue && n.nodeValue.trim()) out.push(n);
+  // Sort strictly by English phrase length (longest first)
+  HI_MAP.sort((a, b) => b[0].length - a[0].length);
+
+  const origText = new WeakMap();
+  const origPlaceholder = new WeakMap();
+
+  function translateString(str, lang) {
+    if (lang !== "hi") return str;
+    let out = str;
+    for (const [en, hi] of HI_MAP) {
+      const escaped = en.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const rx = new RegExp(escaped, "gi");
+      out = out.replace(rx, hi);
     }
     return out;
   }
 
   function applyPrefs(theme, lang) {
-    // Theme
-    if (theme === 'light') {
-      document.documentElement.setAttribute('data-theme', 'light');
-      document.body.classList.remove('dark');
+    if (theme === "light") {
+      document.documentElement.setAttribute("data-theme", "light");
+      document.body.classList.remove("dark");
     } else {
-      document.documentElement.setAttribute('data-theme', 'dark');
-      document.body.classList.add('dark');
+      document.documentElement.setAttribute("data-theme", "dark");
+      document.body.classList.add("dark");
     }
-    localStorage.setItem('zkv-dark', theme === 'dark' ? 'true' : 'false');
+    localStorage.setItem("zkv-dark", theme === "dark" ? "true" : "false");
 
-    // Language
-    document.documentElement.setAttribute('lang', lang === 'hi' ? 'hi' : 'en');
-    const nodes = walkTextNodes(document.body);
-    for (const node of nodes) {
-      if (!originals.has(node)) originals.set(node, node.nodeValue);
-      const base = originals.get(node);
-      if (lang === 'hi') {
-        let translated = base;
-        for (const [en, hi] of HI_MAP) {
-          if (translated.includes(en)) translated = translated.split(en).join(hi);
-        }
-        node.nodeValue = translated;
-      } else {
-        node.nodeValue = base;
-      }
+    document.documentElement.setAttribute("lang", lang === "hi" ? "hi" : "en");
+
+    // Translate all text nodes
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    let n;
+    while ((n = walker.nextNode())) {
+      if (!n.nodeValue || !n.nodeValue.trim()) continue;
+      if (!origText.has(n)) origText.set(n, n.nodeValue);
+      const base = origText.get(n);
+      n.nodeValue = lang === "hi" ? translateString(base, "hi") : base;
     }
+
+    // Translate input placeholders
+    document.querySelectorAll("input[placeholder], textarea[placeholder]").forEach((el) => {
+      if (!origPlaceholder.has(el)) origPlaceholder.set(el, el.getAttribute("placeholder") || "");
+      const base = origPlaceholder.get(el);
+      el.setAttribute("placeholder", lang === "hi" ? translateString(base, "hi") : base);
+    });
   }
 
-  // Listen for parent messages
-  window.addEventListener('message', (event) => {
+  window.addEventListener("message", (event) => {
     if (event.origin !== window.location.origin) return;
-    if (event.data && event.data.type === 'ZKV_PREFS') {
+    if (event.data && event.data.type === "ZKV_PREFS") {
       applyPrefs(event.data.theme, event.data.lang);
     }
   });
 
-  // Apply saved preferences on initial load
-  const initTheme = localStorage.getItem('vault_theme') || (localStorage.getItem('zkv-dark') === 'false' ? 'light' : 'dark');
-  const initLang = localStorage.getItem('vault_lang') || 'en';
+  const initTheme =
+    localStorage.getItem("vault_theme") ||
+    (localStorage.getItem("zkv-dark") === "false" ? "light" : "dark");
+  const initLang = localStorage.getItem("vault_lang") || "en";
   applyPrefs(initTheme, initLang);
 })();

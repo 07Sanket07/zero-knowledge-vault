@@ -100,7 +100,7 @@ async function captureForensicContext(authorized: boolean): Promise<CaptureConte
 export function VaultToolPage() {
   const { session } = useAuth();
   const { notify } = useToast();
-  const { theme, lang } = usePreferences();
+  const { theme, lang, t } = usePreferences();
   const iframeRef = useRef<HTMLIFrameElement>(null);
 
   useEffect(() => {
@@ -182,17 +182,17 @@ export function VaultToolPage() {
             <span className="text-xs text-ink-300 leading-relaxed">
               <strong className="text-amber-300 font-semibold flex items-center gap-1.5">
                 <ShieldCheck className="w-4 h-4 text-amber-400 inline" />
-                BSA Section 63 Chain-of-Custody Metadata Capture
+                {t('BSA Section 63 Chain-of-Custody Metadata Capture', 'बीएसए धारा 63 चेन-ऑफ़-कस्टडी मेटाडेटा कैप्चर')}
               </strong>
-              Attach client IP, GPS coordinates, and device timestamp to the forensic audit record when encrypting. Uncheck for local-only hash registration.
+              {t('Attach client IP, GPS coordinates, and device timestamp to the forensic audit record when encrypting. Uncheck for local-only hash registration.', 'एन्क्रिप्ट करते समय क्लाइंट IP, GPS निर्देशांक और डिवाइस टाइमस्टैम्प को फ़ॉरेंसिक ऑडिट रिकॉर्ड में जोड़ें। केवल लोकल हैश पंजीकरण के लिए अनचेक करें।')}
             </span>
           </label>
           <div className="flex items-center gap-2 text-[11px] font-mono text-accent-300 flex-shrink-0">
             <span className="inline-flex items-center gap-1 px-2 py-1 rounded bg-ink-900/90 border border-accent-500/30">
-              <MapPin className="w-3 h-3" /> {consentAuthorized ? 'GPS ON' : 'GPS OFF'}
+              <MapPin className="w-3 h-3" /> {consentAuthorized ? t('GPS ON', 'GPS चालू') : t('GPS OFF', 'GPS बंद')}
             </span>
             <span className="inline-flex items-center gap-1 px-2 py-1 rounded bg-ink-900/90 border border-accent-500/30">
-              <Globe className="w-3 h-3" /> {consentAuthorized ? 'IP ON' : 'IP OFF'}
+              <Globe className="w-3 h-3" /> {consentAuthorized ? t('IP ON', 'IP चालू') : t('IP OFF', 'IP बंद')}
             </span>
           </div>
         </div>
@@ -209,7 +209,7 @@ export function VaultToolPage() {
       <iframe
         ref={iframeRef}
         onLoad={() => iframeRef.current?.contentWindow?.postMessage({ type: 'ZKV_PREFS', theme, lang }, window.location.origin)}
-        src="/zk-vault/index.html?v=7"
+        src="/zk-vault/index.html?v=8"
         title="Zero-Knowledge Encrypt & Decrypt Vault"
         className="w-full border-0"
         style={{ height: 'calc(100vh - 148px)' }}
