@@ -59,7 +59,7 @@ export function CryptoIntro({ onEnter }: CryptoIntroProps) {
           Zero-Knowledge Encryption
         </h1>
         <p className="text-xs sm:text-sm text-slate-400 mb-10 text-center">
-          Photo &rarr; Lock Disk &rarr; Unreadable Ciphertext
+          ID Document &rarr; Lock Disk &rarr; Unreadable Ciphertext
         </p>
 
         {/* Main 3-Part Visual Pipeline: Photo | Lock Disk | Ciphertext */}
@@ -67,56 +67,14 @@ export function CryptoIntro({ onEnter }: CryptoIntroProps) {
           {/* LEFT: Real Photo with Top-to-Bottom Line Scanner */}
           <div className="flex flex-col items-center w-full">
             <span className="text-xs font-semibold uppercase tracking-wider text-cyan-400 mb-2">
-              Original Photo
+              Original Document
             </span>
             <div className="relative w-full max-w-[340px] h-[280px] rounded-2xl overflow-hidden border border-slate-700 bg-slate-900 shadow-2xl">
-              {/* Built-in realistic SVG landscape photo (loads instantly offline & online) */}
-              <svg
-                viewBox="0 0 340 280"
-                className="w-full h-full object-cover"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <defs>
-                  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#0ea5e9" />
-                    <stop offset="55%" stopColor="#7dd3fc" />
-                    <stop offset="100%" stopColor="#fef3c7" />
-                  </linearGradient>
-                  <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#0284c7" />
-                    <stop offset="100%" stopColor="#0f172a" />
-                  </linearGradient>
-                </defs>
-                {/* Sky */}
-                <rect width="340" height="190" fill="url(#sky)" />
-                {/* Sun */}
-                <circle cx="255" cy="68" r="28" fill="#fde047" />
-                <circle cx="255" cy="68" r="38" fill="#fde047" opacity="0.25" />
-                {/* Clouds */}
-                <g fill="#ffffff" opacity="0.85">
-                  <ellipse cx="90" cy="58" rx="34" ry="12" />
-                  <ellipse cx="115" cy="54" rx="22" ry="14" />
-                  <ellipse cx="195" cy="92" rx="26" ry="9" />
-                </g>
-                {/* Far Mountains */}
-                <polygon points="0,190 75,105 160,190" fill="#475569" />
-                <polygon points="105,190 205,95 305,190" fill="#334155" />
-                <polygon points="220,190 300,120 340,165 340,190" fill="#1e293b" />
-                {/* Snow Caps */}
-                <polygon points="75,105 56,127 72,123 84,130 94,125" fill="#f8fafc" />
-                <polygon points="205,95 182,118 200,114 214,122 228,116" fill="#f8fafc" />
-                {/* Pine Trees */}
-                <g fill="#064e3b">
-                  <polygon points="28,190 42,148 56,190" />
-                  <polygon points="52,190 64,158 76,190" />
-                  <polygon points="288,190 304,152 320,190" />
-                </g>
-                {/* Lake / Reflection */}
-                <rect y="190" width="340" height="90" fill="url(#water)" />
-                <ellipse cx="255" cy="212" rx="26" ry="4" fill="#fde047" opacity="0.55" />
-                <ellipse cx="255" cy="226" rx="18" ry="3" fill="#fde047" opacity="0.4" />
-                <ellipse cx="255" cy="242" rx="12" ry="2" fill="#fde047" opacity="0.25" />
-              </svg>
+              <img
+                src="/sample-aadhaar.jpg"
+                alt="Sample Aadhaar Card"
+                className="w-full h-full object-contain bg-slate-100 p-2"
+              />
 
               {/* Dimmed overlay showing already-scanned / encrypted portion */}
               <div
@@ -126,7 +84,7 @@ export function CryptoIntro({ onEnter }: CryptoIntroProps) {
 
               {/* Subtle filename tag */}
               <div className="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-md bg-slate-950/75 text-[11px] font-mono text-slate-200 border border-slate-700/80">
-                evidence_photo.jpg
+                aadhaar_sample.jpg
               </div>
               <div className="absolute bottom-2.5 right-2.5 px-2 py-1 rounded-md bg-cyan-500/20 text-[10px] font-mono text-cyan-300 border border-cyan-500/40">
                 {progressPct}%
