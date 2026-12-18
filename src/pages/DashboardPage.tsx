@@ -78,7 +78,7 @@ export function DashboardPage() {
         <StatCard icon={FileLock2} label={t("Total records", "कुल रिकॉर्ड")} value={records.length} />
         <StatCard
           icon={CheckCircle2}
-          label="Verified"
+          label={t("Verified", "सत्यापित")}
           value={records.filter((r) => r.status === 'verified').length}
           accentClass="text-emerald-400 bg-emerald-500/10 border-emerald-500/30"
         />
@@ -130,7 +130,7 @@ export function DashboardPage() {
                         {r.original_filename || 'untitled'}
                       </span>
                       {isVerified && (
-                        <BadgeCheck className="w-4 h-4 text-emerald-400 flex-shrink-0" aria-label="Verified" />
+                        <BadgeCheck className="w-4 h-4 text-emerald-400 flex-shrink-0" aria-label={t("Verified", "सत्यापित")} />
                       )}
                       <StatusBadge status={r.status} />
                       <span className="text-[11px] text-ink-400 font-mono">
