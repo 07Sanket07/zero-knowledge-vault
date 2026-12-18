@@ -98,9 +98,9 @@ export function CryptoIntro({ onEnter }: CryptoIntroProps) {
             <div className="hidden md:flex items-center gap-2">
               <div className="w-8 h-0.5 bg-gradient-to-r from-cyan-400 to-amber-400 rounded-full animate-pulse" />
               <div className="relative w-24 h-24 rounded-2xl bg-slate-900 border border-amber-500/50 shadow-[0_0_30px_rgba(245,158,11,0.18)] flex flex-col items-center justify-center">
-                <Disc3 className="w-12 h-12 text-amber-400/35 animate-spin [animation-duration:4s] absolute" />
-                <Lock className="w-6 h-6 text-amber-400 relative z-10" />
-                <span className="text-[9px] font-mono font-semibold text-amber-300 mt-1 relative z-10">
+                <Disc3 className="w-16 h-16 text-amber-400/25 animate-spin [animation-duration:4s] absolute" />
+                <Lock className="w-9 h-9 text-amber-400 relative z-10" />
+                <span className="text-xs font-mono font-bold tracking-wide text-amber-300 mt-1 relative z-10">
                   AES-256
                 </span>
               </div>
@@ -108,9 +108,12 @@ export function CryptoIntro({ onEnter }: CryptoIntroProps) {
             </div>
 
             {/* Mobile stacked version */}
-            <div className="flex md:hidden items-center justify-center relative w-20 h-20 rounded-2xl bg-slate-900 border border-amber-500/50 shadow-[0_0_25px_rgba(245,158,11,0.18)]">
-              <Disc3 className="w-11 h-11 text-amber-400/35 animate-spin [animation-duration:4s] absolute" />
-              <Lock className="w-6 h-6 text-amber-400 relative z-10" />
+            <div className="flex md:hidden flex-col items-center justify-center relative w-20 h-20 rounded-2xl bg-slate-900 border border-amber-500/50 shadow-[0_0_25px_rgba(245,158,11,0.18)]">
+              <Disc3 className="w-14 h-14 text-amber-400/25 animate-spin [animation-duration:4s] absolute" />
+              <Lock className="w-8 h-8 text-amber-400 relative z-10" />
+              <span className="text-[11px] font-mono font-bold tracking-wide text-amber-300 mt-0.5 relative z-10">
+                AES-256
+              </span>
             </div>
           </div>
 
