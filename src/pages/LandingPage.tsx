@@ -40,10 +40,10 @@ export function LandingPage() {
 
   return (
     <div className="min-h-screen">
-      <header className="border-b border-ink-800/60  backdrop-blur-md sticky top-0 z-30">
+      <header className="border-b border-ink-800/60 bg-ink-950/60 backdrop-blur-md sticky top-0 z-30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-lg ">
+            <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-primary-500 to-accent-500 flex items-center justify-center shadow-lg shadow-primary-900/30">
               <ShieldCheck className="w-5 h-5 text-white" />
             </div>
             <div>
@@ -74,16 +74,16 @@ export function LandingPage() {
 
       <section className="relative overflow-hidden">
         <div className="absolute inset-0 bg-grid-pattern bg-[size:40px_40px] opacity-40" />
-        <div className="absolute inset-0 " />
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-ink-950/80 to-ink-950" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-24">
           <div className="max-w-3xl">
-            <div className="inline-flex items-center whitespace-nowrap gap-2 rounded-full border border-primary-800 bg-primary-950/40 px-3 py-1 text-xs font-mono text-primary-300 mb-6">
+            <div className="inline-flex items-center gap-2 rounded-full border border-primary-800 bg-primary-950/40 px-3 py-1 text-xs font-mono text-primary-300 mb-6">
               <span className="w-1.5 h-1.5 rounded-full bg-primary-400 animate-pulse-slow" />
               CYBERSECURITY RESEARCH PROTOTYPE
             </div>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-ink-100 leading-[1.1] tracking-tight">
               Secure evidence handling with{' '}
-              <span className="">
+              <span className="bg-gradient-to-r from-primary-400 to-accent-400 bg-clip-text text-transparent">
                 zero-knowledge encryption
               </span>
             </h1>

@@ -2,30 +2,74 @@
 @tailwind components;
 @tailwind utilities;
 
+/* =========================================================
+   PER-PAGE COLOR TOKENS (Matches borders, buttons & canvas)
+   ========================================================= */
+:root {
+  --zk-accent: #059669;
+  --zk-accent-2: #0d9488;
+  --zk-border-light: rgba(5, 150, 105, 0.35);
+  --zk-border-dark: rgba(16, 185, 129, 0.38);
+  --zk-glow: rgba(16, 185, 129, 0.28);
+}
+
+html[data-route="login"] {
+  --zk-accent: #4f46e5;
+  --zk-accent-2: #0284c7;
+  --zk-border-light: rgba(79, 70, 229, 0.35);
+  --zk-border-dark: rgba(129, 140, 248, 0.40);
+  --zk-glow: rgba(99, 102, 241, 0.30);
+}
+
+html[data-route="dashboard"] {
+  --zk-accent: #0284c7;
+  --zk-accent-2: #0891b2;
+  --zk-border-light: rgba(2, 132, 199, 0.35);
+  --zk-border-dark: rgba(56, 189, 248, 0.38);
+  --zk-glow: rgba(14, 165, 233, 0.28);
+}
+
+html[data-route="investigator"] {
+  --zk-accent: #7c3aed;
+  --zk-accent-2: #4f46e5;
+  --zk-border-light: rgba(124, 58, 237, 0.35);
+  --zk-border-dark: rgba(167, 139, 250, 0.40);
+  --zk-glow: rgba(139, 92, 246, 0.30);
+}
+
+html[data-route="audit"] {
+  --zk-accent: #d97706;
+  --zk-accent-2: #ea580c;
+  --zk-border-light: rgba(217, 119, 6, 0.38);
+  --zk-border-dark: rgba(251, 191, 36, 0.38);
+  --zk-glow: rgba(245, 158, 11, 0.28);
+}
+
 @layer base {
   html, body {
     @apply font-sans antialiased selection:bg-cyan-400 selection:text-slate-950;
     min-height: 100%;
   }
 
-  /* Keep wrappers transparent so ONE unified background fills the entire screen */
+  /* Keep wrappers transparent so ONE unified background fills 100% of the screen */
   body, #root, #root > div, main, main > div, section, .min-h-screen {
     background-color: transparent !important;
     background-image: none !important;
   }
 
-  /* Do NOT override pl-10 / padding-left on inputs so icons never overlap text */
   input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
   select,
   textarea {
     @apply rounded-lg py-2.5 text-sm transition-all border;
-    caret-color: #22d3ee;
+    caret-color: var(--zk-accent);
   }
 
   input:focus,
   select:focus,
   textarea:focus {
-    @apply outline-none ring-2 ring-cyan-400/30 border-cyan-400;
+    outline: none;
+    border-color: var(--zk-accent) !important;
+    box-shadow: 0 0 0 3px var(--zk-glow) !important;
   }
 }
 
@@ -48,102 +92,102 @@
 }
 
 /* =========================================================
-   UNIFIED PER-PAGE BACKGROUNDS (ON <html> ONLY)
+   BOLD, VISIBLE PER-PAGE BACKGROUNDS (LIGHT & DARK MODES)
    ========================================================= */
 html {
   background-attachment: fixed !important;
   background-size: 260% 260%, 260% 260%, 32px 32px, 32px 32px !important;
-  animation: zk-mesh-move 16s ease-in-out infinite !important;
+  animation: zk-mesh-move 14s ease-in-out infinite !important;
 }
 
-/* --- LIGHT MODE --- */
+/* --- LIGHT MODE (Rich, clearly visible tinted canvases) --- */
 html[data-theme="light"], html:not(.dark) {
   color: #0f172a;
-  background-color: #f4f7fb !important;
+  background-color: #d1fae5 !important;
   background-image:
-    radial-gradient(at 0% 0%, rgba(16, 185, 129, 0.14) 0px, transparent 52%),
-    radial-gradient(at 100% 100%, rgba(6, 182, 212, 0.14) 0px, transparent 52%),
-    linear-gradient(rgba(15, 23, 42, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(15, 23, 42, 0.035) 1px, transparent 1px) !important;
+    radial-gradient(at 0% 0%, rgba(5, 150, 105, 0.32) 0px, transparent 55%),
+    radial-gradient(at 100% 100%, rgba(13, 148, 136, 0.30) 0px, transparent 55%),
+    linear-gradient(rgba(15, 23, 42, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.05) 1px, transparent 1px) !important;
 }
 html[data-theme="light"][data-route="login"], html:not(.dark)[data-route="login"] {
-  background-color: #eef2ff !important;
+  background-color: #e0e7ff !important;
   background-image:
-    radial-gradient(at 10% 10%, rgba(79, 70, 229, 0.15) 0px, transparent 52%),
-    radial-gradient(at 90% 90%, rgba(6, 182, 212, 0.15) 0px, transparent 52%),
-    linear-gradient(rgba(15, 23, 42, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(15, 23, 42, 0.035) 1px, transparent 1px) !important;
+    radial-gradient(at 10% 10%, rgba(79, 70, 229, 0.30) 0px, transparent 55%),
+    radial-gradient(at 90% 90%, rgba(2, 132, 199, 0.28) 0px, transparent 55%),
+    linear-gradient(rgba(15, 23, 42, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.05) 1px, transparent 1px) !important;
 }
 html[data-theme="light"][data-route="dashboard"], html:not(.dark)[data-route="dashboard"] {
-  background-color: #f0f9ff !important;
+  background-color: #dbeafe !important;
   background-image:
-    radial-gradient(at 10% 0%, rgba(14, 165, 233, 0.15) 0px, transparent 52%),
-    radial-gradient(at 90% 100%, rgba(16, 185, 129, 0.13) 0px, transparent 52%),
-    linear-gradient(rgba(15, 23, 42, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(15, 23, 42, 0.035) 1px, transparent 1px) !important;
+    radial-gradient(at 10% 0%, rgba(2, 132, 199, 0.30) 0px, transparent 55%),
+    radial-gradient(at 90% 100%, rgba(6, 182, 212, 0.28) 0px, transparent 55%),
+    linear-gradient(rgba(15, 23, 42, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.05) 1px, transparent 1px) !important;
 }
 html[data-theme="light"][data-route="investigator"], html:not(.dark)[data-route="investigator"] {
-  background-color: #f5f3ff !important;
+  background-color: #ede9fe !important;
   background-image:
-    radial-gradient(at 10% 0%, rgba(124, 58, 237, 0.14) 0px, transparent 52%),
-    radial-gradient(at 90% 100%, rgba(59, 130, 246, 0.14) 0px, transparent 52%),
-    linear-gradient(rgba(15, 23, 42, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(15, 23, 42, 0.035) 1px, transparent 1px) !important;
+    radial-gradient(at 10% 0%, rgba(124, 58, 237, 0.30) 0px, transparent 55%),
+    radial-gradient(at 90% 100%, rgba(79, 70, 229, 0.26) 0px, transparent 55%),
+    linear-gradient(rgba(15, 23, 42, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.05) 1px, transparent 1px) !important;
 }
 html[data-theme="light"][data-route="audit"], html:not(.dark)[data-route="audit"] {
-  background-color: #fffbeb !important;
+  background-color: #fef3c7 !important;
   background-image:
-    radial-gradient(at 10% 0%, rgba(245, 158, 11, 0.14) 0px, transparent 52%),
-    radial-gradient(at 90% 100%, rgba(249, 115, 22, 0.10) 0px, transparent 52%),
-    linear-gradient(rgba(15, 23, 42, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(15, 23, 42, 0.035) 1px, transparent 1px) !important;
+    radial-gradient(at 10% 0%, rgba(217, 119, 6, 0.30) 0px, transparent 55%),
+    radial-gradient(at 90% 100%, rgba(234, 88, 12, 0.24) 0px, transparent 55%),
+    linear-gradient(rgba(15, 23, 42, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.05) 1px, transparent 1px) !important;
 }
 
-/* --- DARK MODE --- */
+/* --- DARK MODE (Deep obsidian + bold glowing aura) --- */
 html.dark, html[data-theme="dark"] {
   color: #f1f5f9;
-  background-color: #050a14 !important;
+  background-color: #031312 !important;
   background-image:
-    radial-gradient(at 10% 0%, rgba(16, 185, 129, 0.18) 0px, transparent 50%),
-    radial-gradient(at 90% 100%, rgba(6, 182, 212, 0.16) 0px, transparent 50%),
-    linear-gradient(rgba(34, 211, 238, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(34, 211, 238, 0.04) 1px, transparent 1px) !important;
+    radial-gradient(at 10% 0%, rgba(16, 185, 129, 0.28) 0px, transparent 52%),
+    radial-gradient(at 90% 100%, rgba(6, 182, 212, 0.24) 0px, transparent 52%),
+    linear-gradient(rgba(34, 211, 238, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34, 211, 238, 0.05) 1px, transparent 1px) !important;
 }
 html.dark[data-route="login"], html[data-theme="dark"][data-route="login"] {
-  background-color: #060818 !important;
+  background-color: #070a1c !important;
   background-image:
-    radial-gradient(at 10% 10%, rgba(99, 102, 241, 0.22) 0px, transparent 50%),
-    radial-gradient(at 90% 90%, rgba(6, 182, 212, 0.16) 0px, transparent 50%),
-    linear-gradient(rgba(129, 140, 248, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(129, 140, 248, 0.04) 1px, transparent 1px) !important;
+    radial-gradient(at 10% 10%, rgba(99, 102, 241, 0.32) 0px, transparent 52%),
+    radial-gradient(at 90% 90%, rgba(14, 165, 233, 0.24) 0px, transparent 52%),
+    linear-gradient(rgba(129, 140, 248, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(129, 140, 248, 0.05) 1px, transparent 1px) !important;
 }
 html.dark[data-route="dashboard"], html[data-theme="dark"][data-route="dashboard"] {
-  background-color: #040914 !important;
+  background-color: #040d1a !important;
   background-image:
-    radial-gradient(at 10% 0%, rgba(14, 165, 233, 0.20) 0px, transparent 50%),
-    radial-gradient(at 90% 100%, rgba(16, 185, 129, 0.16) 0px, transparent 50%),
-    linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px) !important;
+    radial-gradient(at 10% 0%, rgba(14, 165, 233, 0.30) 0px, transparent 52%),
+    radial-gradient(at 90% 100%, rgba(6, 182, 212, 0.24) 0px, transparent 52%),
+    linear-gradient(rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.05) 1px, transparent 1px) !important;
 }
 html.dark[data-route="investigator"], html[data-theme="dark"][data-route="investigator"] {
-  background-color: #070512 !important;
+  background-color: #0d071c !important;
   background-image:
-    radial-gradient(at 10% 0%, rgba(139, 92, 246, 0.22) 0px, transparent 50%),
-    radial-gradient(at 90% 100%, rgba(56, 189, 248, 0.16) 0px, transparent 50%),
-    linear-gradient(rgba(167, 139, 250, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(167, 139, 250, 0.045) 1px, transparent 1px) !important;
+    radial-gradient(at 10% 0%, rgba(139, 92, 246, 0.32) 0px, transparent 52%),
+    radial-gradient(at 90% 100%, rgba(99, 102, 241, 0.24) 0px, transparent 52%),
+    linear-gradient(rgba(167, 139, 250, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(167, 139, 250, 0.055) 1px, transparent 1px) !important;
 }
 html.dark[data-route="audit"], html[data-theme="dark"][data-route="audit"] {
-  background-color: #0a0702 !important;
+  background-color: #140c03 !important;
   background-image:
-    radial-gradient(at 10% 0%, rgba(245, 158, 11, 0.18) 0px, transparent 50%),
-    radial-gradient(at 90% 100%, rgba(234, 88, 12, 0.12) 0px, transparent 50%),
-    linear-gradient(rgba(251, 191, 36, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(251, 191, 36, 0.035) 1px, transparent 1px) !important;
+    radial-gradient(at 10% 0%, rgba(245, 158, 11, 0.28) 0px, transparent 52%),
+    radial-gradient(at 90% 100%, rgba(234, 88, 12, 0.22) 0px, transparent 52%),
+    linear-gradient(rgba(251, 191, 36, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(251, 191, 36, 0.05) 1px, transparent 1px) !important;
 }
 
 /* =========================================================
-   LIGHT MODE TEXT, INPUT, HOVER & DROPDOWN FIXES
+   LIGHT MODE TEXT, HOVER, DROPDOWN & CONTRAST
    ========================================================= */
 html[data-theme="light"] .text-ink-50,
 html[data-theme="light"] .text-ink-100,
@@ -155,43 +199,43 @@ html[data-theme="light"] .text-ink-400 {
   color: #334155 !important;
 }
 html[data-theme="light"] .text-ink-500 {
-  color: #64748b !important;
+  color: #475569 !important;
 }
 
-/* Fix harsh dark grey hover on Dashboard & Audit rows in light mode */
+/* Soft tinted hover on rows instead of harsh grey */
 html[data-theme="light"] .hover\:bg-ink-800\/40:hover,
 html[data-theme="light"] button.w-full:hover {
-  background-color: rgba(14, 165, 233, 0.08) !important;
+  background-color: var(--zk-glow) !important;
 }
 
-/* Fix dark navy Profile dropdown & header icon buttons in light mode */
+/* Crisp light-mode header dropdown & toggles */
 html[data-theme="light"] header [class*="bg-ink-9"],
 html[data-theme="light"] header [class*="bg-ink-8"] {
   background-color: #ffffff !important;
   color: #0f172a !important;
-  border-color: rgba(15, 23, 42, 0.12) !important;
+  border-color: var(--zk-border-light) !important;
 }
 html[data-theme="light"] header button[title="Switch Language (English / Hindi)"],
 html[data-theme="light"] header button[aria-label="Toggle theme"] {
-  background-color: rgba(241, 245, 249, 0.9) !important;
+  background-color: rgba(255, 255, 255, 0.92) !important;
   color: #0f172a !important;
-  border: 1px solid rgba(15, 23, 42, 0.12) !important;
+  border: 1px solid var(--zk-border-light) !important;
 }
 
-/* Fix Audit "All events" active pill contrast in light mode */
+/* Active filter pills (e.g., Audit "All events") */
 html[data-theme="light"] main .bg-ink-800 {
-  background-color: #e0f2fe !important;
-  color: #0369a1 !important;
-  border-color: rgba(14, 165, 233, 0.35) !important;
+  background-color: var(--zk-accent) !important;
+  color: #ffffff !important;
+  border-color: var(--zk-accent) !important;
 }
 
-/* Fix inputs in both modes */
+/* Inputs in Light & Dark */
 html[data-theme="light"] input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
 html[data-theme="light"] select,
 html[data-theme="light"] textarea {
-  background-color: rgba(255, 255, 255, 0.94) !important;
+  background-color: rgba(255, 255, 255, 0.95) !important;
   color: #0f172a !important;
-  border-color: rgba(15, 23, 42, 0.16) !important;
+  border-color: var(--zk-border-light) !important;
 }
 html.dark input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
 html.dark select,
@@ -199,47 +243,31 @@ html.dark textarea,
 html[data-theme="dark"] input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
 html[data-theme="dark"] select,
 html[data-theme="dark"] textarea {
-  background-color: rgba(10, 18, 34, 0.88) !important;
+  background-color: rgba(10, 18, 34, 0.90) !important;
   color: #f8fafc !important;
-  border-color: rgba(34, 211, 238, 0.28) !important;
+  border-color: var(--zk-border-dark) !important;
 }
 
 /* =========================================================
-   SLEEK GLASS NAVBAR & CARDS
+   NAVBAR, COLOR-MATCHED CARDS & BUTTONS
    ========================================================= */
 header {
-  background-color: rgba(255, 255, 255, 0.78) !important;
+  background-color: rgba(255, 255, 255, 0.82) !important;
   backdrop-filter: blur(16px) !important;
   -webkit-backdrop-filter: blur(16px) !important;
-  border-bottom: 1px solid rgba(15, 23, 42, 0.08) !important;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04) !important;
+  border-bottom: 1px solid var(--zk-border-light) !important;
 }
 html.dark header,
 html[data-theme="dark"] header {
-  background-color: rgba(5, 10, 20, 0.75) !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07) !important;
-}
-header nav a, header nav button {
-  border: 1px solid transparent !important;
-  border-radius: 0.65rem !important;
-  font-weight: 500 !important;
-  transition: all 0.2s ease !important;
-}
-header nav a:hover, header nav button:hover {
-  background-color: rgba(15, 23, 42, 0.06) !important;
-}
-html.dark header nav a:hover, html.dark header nav button:hover,
-html[data-theme="dark"] header nav a:hover, html[data-theme="dark"] header nav button:hover {
-  background-color: rgba(255, 255, 255, 0.08) !important;
+  background-color: rgba(5, 10, 20, 0.80) !important;
+  border-bottom: 1px solid var(--zk-border-dark) !important;
 }
 
 .card {
-  background-color: rgba(255, 255, 255, 0.88) !important;
-  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+  background-color: rgba(255, 255, 255, 0.90) !important;
+  border: 1.5px solid var(--zk-border-light) !important;
   border-radius: 1rem !important;
-  box-shadow:
-    0 1px 2px rgba(15, 23, 42, 0.04),
-    0 10px 28px -8px rgba(15, 23, 42, 0.08) !important;
+  box-shadow: 0 10px 28px -8px rgba(15, 23, 42, 0.12) !important;
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease, border-color 0.22s ease !important;
@@ -247,37 +275,35 @@ html[data-theme="dark"] header nav a:hover, html[data-theme="dark"] header nav b
 }
 .card:hover {
   transform: translateY(-2px);
-  border-color: rgba(6, 182, 212, 0.35) !important;
-  box-shadow:
-    0 4px 12px rgba(15, 23, 42, 0.06),
-    0 16px 36px -10px rgba(6, 182, 212, 0.16) !important;
+  border-color: var(--zk-accent) !important;
+  box-shadow: 0 16px 36px -10px var(--zk-glow) !important;
 }
+
 html.dark .card,
 html[data-theme="dark"] .card {
-  background-color: rgba(13, 21, 36, 0.78) !important;
-  border: 1px solid rgba(255, 255, 255, 0.08) !important;
-  box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.04) inset,
-    0 14px 36px -12px rgba(0, 0, 0, 0.55) !important;
+  background-color: rgba(11, 18, 32, 0.82) !important;
+  border: 1.5px solid var(--zk-border-dark) !important;
+  box-shadow: 0 14px 36px -12px rgba(0, 0, 0, 0.60) !important;
 }
 html.dark .card:hover,
 html[data-theme="dark"] .card:hover {
-  border-color: rgba(34, 211, 238, 0.35) !important;
-  box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.06) inset,
-    0 18px 40px -12px rgba(6, 182, 212, 0.22) !important;
+  border-color: var(--zk-accent) !important;
+  box-shadow: 0 18px 40px -12px var(--zk-glow) !important;
 }
 
-button[type="submit"] {
-  background: linear-gradient(135deg, #06b6d4 0%, #10b981 100%) !important;
-  color: #020617 !important;
+/* Theme-matched primary buttons */
+button[type="submit"],
+.btn-primary {
+  background: linear-gradient(135deg, var(--zk-accent) 0%, var(--zk-accent-2) 100%) !important;
+  color: #ffffff !important;
   font-weight: 600 !important;
   border: none !important;
-  box-shadow: 0 6px 18px -4px rgba(16, 185, 129, 0.45) !important;
+  box-shadow: 0 6px 18px -4px var(--zk-glow) !important;
   transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease !important;
 }
-button[type="submit"]:hover {
+button[type="submit"]:hover,
+.btn-primary:hover {
   transform: translateY(-1px);
-  filter: brightness(1.06);
-  box-shadow: 0 10px 24px -4px rgba(6, 182, 212, 0.55) !important;
+  filter: brightness(1.08);
+  box-shadow: 0 10px 24px -4px var(--zk-glow) !important;
 }
