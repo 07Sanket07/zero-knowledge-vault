@@ -236,7 +236,7 @@ function AssignedEvidence() {
       ) : (
         <>
           <div className="card overflow-hidden">
-            <div className="px-5 py-3.5 bg-[#080F1E] border-b border-accent-500/25 flex items-center justify-between">
+            <div className="px-5 py-3.5 bg-slate-100/80 dark:bg-[#080F1E] border-b border-accent-500/25 flex items-center justify-between">
               <span className="section-title flex items-center gap-2">
                 <Lock className="w-3.5 h-3.5 text-accent-400" /> {t("Assigned Evidence Docket", "सौंपी गई साक्ष्य सूची")}
               </span>
