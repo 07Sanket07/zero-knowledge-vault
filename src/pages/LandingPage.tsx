@@ -122,7 +122,7 @@ export function LandingPage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {FEATURES.map((f) => (
-            <div key={f.title} className="card p-6 hover:border-ink-700 transition-colors">
+            <div key={f.title} className="card hover:-translate-y-1 hover:shadow-lg hover:shadow-emerald-500/15 hover:border-emerald-500/40 p-6 hover:border-ink-700 transition-colors">
               <div className="w-10 h-10 rounded-lg bg-ink-800 border border-ink-700 flex items-center justify-center text-primary-400 mb-4">
                 <f.icon className="w-5 h-5" />
               </div>
@@ -134,7 +134,7 @@ export function LandingPage() {
       </section>
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="card p-6 sm:p-8 border-warning-800/40 bg-warning-950/10">
+        <div className="card hover:-translate-y-1 hover:shadow-lg hover:shadow-emerald-500/15 hover:border-emerald-500/40 p-6 sm:p-8 border-warning-800/40 bg-warning-950/10">
           <h2 className="text-lg font-semibold text-warning-200 mb-4 flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-warning-400" /> Stated limitations
           </h2>

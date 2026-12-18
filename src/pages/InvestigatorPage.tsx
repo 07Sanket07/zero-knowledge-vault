@@ -167,7 +167,7 @@ function AssignedEvidence() {
       </div>
 
       {isAdmin && (
-        <form onSubmit={handleGrant} className="card p-5 mb-6">
+        <form onSubmit={handleGrant} className="card p-5 border-l-4 border-l-cyan-500/70 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-cyan-500/15 mb-6">
           <div className="flex items-center gap-2 mb-4">
             <UserPlus className="w-4 h-4 text-accent-400" />
             <span className="section-title">{t("Grant Investigator Access (Admin RPC)", "जांचकर्ता एक्सेस प्रदान करें (एडमिन RPC)")}</span>
@@ -296,7 +296,7 @@ function AssignedEvidence() {
           </div>
 
           {scopedOnly.length > 0 && (
-            <div className="card p-5 mt-5">
+            <div className="card p-5 border-l-4 border-l-cyan-500/70 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-cyan-500/15 mt-5">
               <span className="section-title block mb-3">Scope-wide clearance grants</span>
               <div className="flex flex-wrap gap-2">
                 {scopedOnly.map((a) => (

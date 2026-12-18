@@ -60,7 +60,7 @@ export function AuditPage() {
   if (events === null) return <LoadingScreen message="Loading audit trail…" />;
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div className="animate-zk-fade-up max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       <h1 className="text-2xl font-semibold text-ink-100 mb-1">{t("Audit trail", "ऑडिट ट्रेल")}</h1>
       <p className="text-sm text-ink-500 mb-8">
         Chain-of-custody events for evidence you own or are authorized to investigate. Each event
