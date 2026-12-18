@@ -314,3 +314,84 @@ input[type="password"]:focus, input[type="text"]:focus {
   outline: none !important;
 }
 /* === End ZK Vault Box Upgrade === */
+
+/* === ZK Vault Micro-Interactions === */
+@keyframes zk-border-flow {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes zk-float-icon {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50%      { transform: translateY(-6px) scale(1.06); }
+}
+
+@keyframes zk-shimmer {
+  0%   { transform: translateX(-120%) skewX(-20deg); }
+  100% { transform: translateX(220%) skewX(-20deg); }
+}
+
+/* 1. Animated multi-color top accent strip on the main vault card */
+.panel, .card, .vault-card, .tab-panel, [class*="card"] {
+  position: relative !important;
+  overflow: hidden !important;
+  border-top: none !important;
+}
+.panel::before, .card::before, .vault-card::before, .tab-panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #10b981, #06b6d4, #3b82f6, #10b981);
+  background-size: 250% 100%;
+  animation: zk-border-flow 6s linear infinite;
+}
+
+/* 2. Shimmer sweep on the primary Encrypt & Download / Decrypt button */
+button.primary, button.btn-primary, #encryptBtn, #decryptBtn, #verifyBtn, button[type="submit"] {
+  position: relative !important;
+  overflow: hidden !important;
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, filter 0.2s ease !important;
+}
+button.primary::after, button.btn-primary::after, #encryptBtn::after, #decryptBtn::after, button[type="submit"]::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: translateX(-120%) skewX(-20deg);
+  pointer-events: none;
+}
+button.primary:hover::after, button.btn-primary:hover::after, #encryptBtn:hover::after, #decryptBtn:hover::after, button[type="submit"]:hover::after {
+  animation: zk-shimmer 0.85s ease-out;
+}
+button:active {
+  transform: scale(0.98) !important;
+}
+
+/* 3. Floating icon & glowing halo when hovering the dropzone */
+.dropzone:hover svg, .drop-zone:hover svg, [class*="drop"]:hover svg,
+.dropzone:hover .icon, .drop-zone:hover .icon, [class*="drop"]:hover img {
+  animation: zk-float-icon 1.4s ease-in-out infinite !important;
+}
+.dropzone:hover, .drop-zone:hover, [class*="drop"]:hover {
+  box-shadow:
+    0 14px 32px -10px rgba(16, 185, 129, 0.35),
+    0 0 0 4px rgba(16, 185, 129, 0.12) !important;
+}
+
+/* 4. Crisp hover on Clear All / secondary buttons */
+button.secondary, .btn-secondary, #clearBtn {
+  transition: all 0.2s ease !important;
+}
+button.secondary:hover, .btn-secondary:hover, #clearBtn:hover {
+  transform: translateY(-1px);
+  border-color: rgba(16, 185, 129, 0.45) !important;
+  box-shadow: 0 6px 16px -6px rgba(15, 23, 42, 0.18) !important;
+}
+/* === End ZK Vault Micro-Interactions === */

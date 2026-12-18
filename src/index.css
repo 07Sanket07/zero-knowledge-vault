@@ -364,3 +364,9 @@ html[data-theme="light"] h1.text-white,
 html[data-theme="light"] h2.text-white {
   color: #0f172a !important;
 }
+
+/* Crisp amber contrast for BSA Section 63 banner title in light mode */
+html[data-theme="light"] .text-amber-400,
+html[data-theme="light"] .text-yellow-400 {
+  color: #b45309 !important;
+}
