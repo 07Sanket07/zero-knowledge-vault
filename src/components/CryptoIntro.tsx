@@ -94,26 +94,121 @@ export function CryptoIntro({ onEnter }: CryptoIntroProps) {
 
           {/* CENTER: Small Lock Disk Converter Box */}
           <div className="flex flex-col items-center justify-center px-2">
-            {/* Flowing line into the disk */}
-            <div className="hidden md:flex items-center gap-2">
-              <div className="w-8 h-0.5 bg-gradient-to-r from-cyan-400 to-amber-400 rounded-full animate-pulse" />
-              <div className="relative w-24 h-24 rounded-2xl bg-slate-900 border border-amber-500/50 shadow-[0_0_30px_rgba(245,158,11,0.18)] flex flex-col items-center justify-center">
-                <Disc3 className="w-20 h-20 text-amber-400/20 animate-spin [animation-duration:4s] absolute" />
-                <Lock className="w-11 h-11 text-amber-400 relative z-10 -mt-1" />
-                <span className="text-sm font-mono font-bold tracking-wider text-amber-300 mt-1 relative z-10 leading-none">
+            <div className="flex flex-col items-center justify-center">
+              <div className="flex items-center">
+                {/* Left connector line */}
+                <div className="hidden md:block w-8 h-[2px] bg-gradient-to-r from-cyan-400 to-amber-400 rounded-full animate-pulse" />
+
+                {/* Pure SVG Logo Box */}
+                <div className="relative w-28 h-28 flex items-center justify-center">
+                  <svg
+                    viewBox="0 0 200 200"
+                    className="w-full h-full overflow-visible"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <defs>
+                      <linearGradient id="goldBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stopColor="#fde047" />
+                        <stop offset="50%" stopColor="#f59e0b" />
+                        <stop offset="100%" stopColor="#d97706" />
+                      </linearGradient>
+                      <linearGradient id="goldLock" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stopColor="#fef08a" />
+                        <stop offset="55%" stopColor="#fbbf24" />
+                        <stop offset="100%" stopColor="#d97706" />
+                      </linearGradient>
+                      <filter id="goldGlow" x="-30%" y="-30%" width="160%" height="160%">
+                        <feGaussianBlur stdDeviation="4.5" result="blur" />
+                        <feMerge>
+                          <feMergeNode in="blur" />
+                          <feMergeNode in="SourceGraphic" />
+                        </feMerge>
+                      </filter>
+                    </defs>
+
+                    {/* Dark rounded square with glowing gold border */}
+                    <rect
+                      x="14"
+                      y="14"
+                      width="172"
+                      height="172"
+                      rx="34"
+                      fill="#071120"
+                      stroke="url(#goldBorder)"
+                      strokeWidth="3.5"
+                      filter="url(#goldGlow)"
+                    />
+
+                    {/* Rotating segmented orbital rings */}
+                    <g
+                      className="origin-center animate-spin [animation-duration:8s]"
+                      style={{ transformOrigin: "100px 100px" }}
+                    >
+                      <circle
+                        cx="100"
+                        cy="100"
+                        r="68"
+                        fill="none"
+                        stroke="#b45309"
+                        strokeWidth="6"
+                        strokeOpacity="0.65"
+                        strokeDasharray="115 35 75 40 90 35"
+                        strokeLinecap="round"
+                      />
+                      <circle
+                        cx="100"
+                        cy="100"
+                        r="54"
+                        fill="none"
+                        stroke="#f59e0b"
+                        strokeWidth="3.5"
+                        strokeOpacity="0.5"
+                        strokeDasharray="65 45 85 55"
+                        strokeLinecap="round"
+                      />
+                    </g>
+
+                    {/* Glowing Padlock */}
+                    <g filter="url(#goldGlow)">
+                      {/* Shackle */}
+                      <path
+                        d="M76 92 V74 C76 59 86.5 48 100 48 C113.5 48 124 59 124 74 V92"
+                        fill="none"
+                        stroke="url(#goldLock)"
+                        strokeWidth="12"
+                        strokeLinecap="round"
+                      />
+                      {/* Lock Body */}
+                      <rect
+                        x="60"
+                        y="86"
+                        width="80"
+                        height="62"
+                        rx="14"
+                        fill="#0f172a"
+                        stroke="url(#goldLock)"
+                        strokeWidth="8"
+                      />
+                      {/* Inner keyhole highlight ring */}
+                      <circle cx="100" cy="117" r="19" fill="url(#goldLock)" fillOpacity="0.95" />
+                      {/* Keyhole cutout */}
+                      <circle cx="100" cy="113" r="6" fill="#071120" />
+                      <path d="M96.5 117 L103.5 117 L106 130 L94 130 Z" fill="#071120" />
+                    </g>
+                  </svg>
+                </div>
+
+                {/* Right connector line */}
+                <div className="hidden md:block w-8 h-[2px] bg-gradient-to-r from-amber-400 to-emerald-400 rounded-full animate-pulse" />
+              </div>
+
+              {/* Bold AES-256 label & subtle glow underline below box */}
+              <div className="mt-2.5 flex flex-col items-center">
+                <span className="text-lg font-mono font-extrabold tracking-widest text-amber-300 drop-shadow-[0_0_10px_rgba(251,191,36,0.75)] leading-none">
                   AES-256
                 </span>
+                <div className="mt-1.5 h-[2px] w-28 rounded-full bg-gradient-to-r from-transparent via-amber-400 to-transparent shadow-[0_0_10px_rgba(251,191,36,0.9)]" />
               </div>
-              <div className="w-8 h-0.5 bg-gradient-to-r from-amber-400 to-emerald-400 rounded-full animate-pulse" />
-            </div>
-
-            {/* Mobile stacked version */}
-            <div className="flex md:hidden flex-col items-center justify-center relative w-20 h-20 rounded-2xl bg-slate-900 border border-amber-500/50 shadow-[0_0_25px_rgba(245,158,11,0.18)]">
-              <Disc3 className="w-16 h-16 text-amber-400/20 animate-spin [animation-duration:4s] absolute" />
-              <Lock className="w-9 h-9 text-amber-400 relative z-10" />
-              <span className="text-xs font-mono font-bold tracking-wide text-amber-300 mt-0.5 relative z-10 leading-none">
-                AES-256
-              </span>
             </div>
           </div>
 
