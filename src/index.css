@@ -307,3 +307,60 @@ button[type="submit"]:hover,
   filter: brightness(1.08);
   box-shadow: 0 10px 24px -4px var(--zk-glow) !important;
 }
+
+/* =========================================================
+   POLISHED BUTTONS, FULL-WIDTH FORM INPUTS & CONTRAST FIXES
+   ========================================================= */
+.btn-primary,
+button[type="submit"] {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.5rem !important;
+  padding: 0.65rem 1.25rem !important;
+  border-radius: 0.75rem !important;
+  white-space: nowrap !important;
+  font-size: 0.875rem !important;
+  line-height: 1.25rem !important;
+}
+
+.btn-secondary {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.5rem !important;
+  padding: 0.65rem 1.25rem !important;
+  border-radius: 0.75rem !important;
+  white-space: nowrap !important;
+  font-size: 0.875rem !important;
+  font-weight: 500 !important;
+  border: 1.5px solid var(--zk-border-light) !important;
+  background-color: rgba(255, 255, 255, 0.88) !important;
+  color: #0f172a !important;
+  transition: all 0.2s ease !important;
+}
+.btn-secondary:hover {
+  border-color: var(--zk-accent) !important;
+  background-color: #ffffff !important;
+  transform: translateY(-1px);
+}
+html.dark .btn-secondary,
+html[data-theme="dark"] .btn-secondary {
+  border-color: var(--zk-border-dark) !important;
+  background-color: rgba(15, 23, 42, 0.82) !important;
+  color: #f8fafc !important;
+}
+
+/* Fix narrow Email / Password inputs on Sign-In & Sign-Up pages */
+form input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+form select,
+form textarea {
+  width: 100% !important;
+  border-radius: 0.75rem !important;
+}
+
+/* Make splash/intro white headings readable in light mode */
+html[data-theme="light"] h1.text-white,
+html[data-theme="light"] h2.text-white {
+  color: #0f172a !important;
+}

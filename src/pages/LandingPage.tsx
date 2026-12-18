@@ -74,7 +74,7 @@ export function LandingPage() {
 
       <section className="relative overflow-hidden">
         <div className="absolute inset-0 bg-grid-pattern bg-[size:40px_40px] opacity-40" />
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-ink-950/80 to-ink-950" />
+        <div className="absolute inset-0 " />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-24">
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 rounded-full border border-primary-800 bg-primary-950/40 px-3 py-1 text-xs font-mono text-primary-300 mb-6">
