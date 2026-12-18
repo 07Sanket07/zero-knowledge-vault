@@ -188,8 +188,10 @@ html[data-theme="light"] [class*="key"] span {
   color: #334155 !important;
 }
 
+
+
 /* === Seamless Transparent Iframe === */
-html, body, .min-h-screen, #app, main {
+html, body, #app, main, .min-h-screen {
   background: transparent !important;
   background-color: transparent !important;
   background-image: none !important;
