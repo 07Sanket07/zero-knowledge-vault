@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { Sun, Moon, Languages } from "lucide-react";
+import { usePreferences } from "@/context/PreferencesContext";
 import { ShieldCheck, ArrowLeft, Mail, Lock } from 'lucide-react';
 import { navigate } from '@/lib/router';
 import { useAuth } from '@/context/AuthContext';
@@ -6,6 +8,7 @@ import { useToast } from '@/context/ToastContext';
 import { ErrorBanner } from '@/components/ui';
 
 export function LoginPage() {
+  const { theme, lang, toggleTheme, toggleLang } = usePreferences();
   const { signIn } = useAuth();
   const { notify } = useToast();
   const [email, setEmail] = useState('');
@@ -28,6 +31,30 @@ export function LoginPage() {
 
   return (
     <div className="min-h-screen flex flex-col">
+      <div className="fixed top-4 right-4 z-50 flex items-center gap-2">
+        <button
+          type="button"
+          onClick={toggleLang}
+          className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-ink-700 bg-ink-900/90 backdrop-blur text-xs font-medium text-ink-200 hover:border-accent-400 transition-colors shadow-lg"
+          title="Switch Language (English / Hindi)"
+        >
+          <Languages className="w-3.5 h-3.5 text-accent-400" />
+          <span>{lang === "en" ? "हिं" : "EN"}</span>
+        </button>
+        <button
+          type="button"
+          onClick={toggleTheme}
+          className="p-2 rounded-lg border border-ink-700 bg-ink-900/90 backdrop-blur text-ink-200 hover:border-accent-400 transition-colors shadow-lg"
+          title={theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
+          aria-label="Toggle theme"
+        >
+          {theme === "dark" ? (
+            <Sun className="w-4 h-4 text-amber-400" />
+          ) : (
+            <Moon className="w-4 h-4 text-sky-600" />
+          )}
+        </button>
+      </div>
       <div className="flex-1 flex items-center justify-center px-4 py-12">
         <div className="w-full max-w-md">
           <button
