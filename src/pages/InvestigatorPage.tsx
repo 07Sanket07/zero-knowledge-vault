@@ -34,6 +34,7 @@ export function InvestigatorPage() {
 }
 
 function AssignedEvidence() {
+  const { t } = usePreferences();
   const { session, role } = useAuth();
   const { notify } = useToast();
   const isAdmin = accessController.isAdmin(session?.user.email, role);
@@ -215,7 +216,7 @@ function AssignedEvidence() {
             </div>
             <div className="flex items-end">
               <button type="submit" disabled={granting} className="btn-primary w-full">
-                {granting ? 'Assigning…' : '{t("Assign Exhibit", "साक्ष्य सौंपें")}'}
+                {granting ? t("Assigning…", "सौंपा जा रहा है…") : t("Assign Exhibit", "साक्ष्य सौंपें")}
               </button>
             </div>
           </div>
