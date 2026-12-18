@@ -225,6 +225,8 @@ html[data-theme="light"] main [class*="bg-ink-8"] {
 
 
 
+
+
 /* === ZK Animated Background === */
 @keyframes zk-mesh-move {
   0%   { background-position: 0% 50%; }
@@ -232,48 +234,52 @@ html[data-theme="light"] main [class*="bg-ink-8"] {
   100% { background-position: 0% 50%; }
 }
 
-/* Force transparent inner wrappers so html/body gradient shows through */
-#root, #root > div, main, .min-h-screen {
+/* Remove solid backgrounds from ALL page wrappers & sections so there is NO half/half split */
+#root,
+#root > div,
+#root > div > div,
+main,
+main > div,
+main > section,
+section,
+.min-h-screen {
   background-color: transparent !important;
   background-image: none !important;
 }
 
-/* Apply animated gradient directly to html & body (no z-index: -1 hiding) */
+/* Full-screen animated gradient directly on html & body */
 html, body {
   min-height: 100vh !important;
+  background-attachment: fixed !important;
   background-size: 300% 300% !important;
   animation: zk-mesh-move 12s ease-in-out infinite !important;
 }
 
-/* --- LIGHT MODE (matches default, :not(.dark), and data-theme="light") --- */
+/* --- LIGHT MODE PER-PAGE COLORS --- */
 html:not(.dark),
 html:not(.dark) body,
 html[data-theme="light"],
 html[data-theme="light"] body {
   background-image: linear-gradient(125deg, #a7f3d0, #99f6e4, #bae6fd, #bbf7d0) !important;
 }
-
 html:not(.dark)[data-route="login"],
 html:not(.dark)[data-route="login"] body,
 html[data-theme="light"][data-route="login"],
 html[data-theme="light"][data-route="login"] body {
   background-image: linear-gradient(125deg, #c7d2fe, #bae6fd, #a5f3fc, #ddd6fe) !important;
 }
-
 html:not(.dark)[data-route="dashboard"],
 html:not(.dark)[data-route="dashboard"] body,
 html[data-theme="light"][data-route="dashboard"],
 html[data-theme="light"][data-route="dashboard"] body {
   background-image: linear-gradient(125deg, #bfdbfe, #a5f3fc, #93c5fd, #cffafe) !important;
 }
-
 html:not(.dark)[data-route="investigator"],
 html:not(.dark)[data-route="investigator"] body,
 html[data-theme="light"][data-route="investigator"],
 html[data-theme="light"][data-route="investigator"] body {
   background-image: linear-gradient(125deg, #e9d5ff, #c7d2fe, #f5d0fe, #ddd6fe) !important;
 }
-
 html:not(.dark)[data-route="audit"],
 html:not(.dark)[data-route="audit"] body,
 html[data-theme="light"][data-route="audit"],
@@ -281,7 +287,7 @@ html[data-theme="light"][data-route="audit"] body {
   background-image: linear-gradient(125deg, #fde68a, #fed7aa, #fef08a, #fcd34d) !important;
 }
 
-/* --- DARK MODE --- */
+/* --- DARK MODE PER-PAGE COLORS --- */
 html.dark, html.dark body {
   background-image: linear-gradient(125deg, #022c22, #065f46, #0f766e, #064e3b) !important;
 }
@@ -298,16 +304,25 @@ html.dark[data-route="audit"], html.dark[data-route="audit"] body {
   background-image: linear-gradient(125deg, #1c1002, #78350f, #b45309, #451a03) !important;
 }
 
-/* Frosted glass cards */
+/* Frosted glass cards & navbar */
 .card {
-  background-color: rgba(255, 255, 255, 0.78) !important;
+  background-color: rgba(255, 255, 255, 0.80) !important;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.25s ease;
 }
-
 html.dark .card {
   background-color: rgba(15, 23, 42, 0.72) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+header, nav {
+  background-color: rgba(255, 255, 255, 0.65) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+html.dark header, html.dark nav {
+  background-color: rgba(2, 6, 23, 0.65) !important;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
