@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { usePreferences } from "@/context/PreferencesContext";
 import { ShieldAlert, Search, ChevronRight, ShieldCheck, Eye, Lock, UserPlus, XCircle } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { navigate } from '@/lib/router';
@@ -11,6 +12,7 @@ import { formatDateTime, shortHash } from '@/lib/format';
 import type { InvestigatorAssignment, VaultRecord } from '@/types';
 
 export function InvestigatorPage() {
+  const { t } = usePreferences();
   const { session, role } = useAuth();
   const hasAccess = accessController.isForensicStaff(session?.user.email, role);
 
@@ -143,11 +145,11 @@ function AssignedEvidence() {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
         <div>
           <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-accent-950/80 border border-accent-500/35 text-accent-300 text-xs font-mono mb-2">
-            <Eye className="w-3.5 h-3.5" /> FORENSIC CLEARANCE: {(role ?? (isAdmin ? 'admin' : 'guest')).toUpperCase()}
+            <Eye className="w-3.5 h-3.5" /> {t("FORENSIC CLEARANCE:", "फ़ॉरेंसिक क्लियरेंस:")} {(role ?? (isAdmin ? 'admin' : 'guest')).toUpperCase()}
           </div>
-          <h1 className="text-2xl font-bold text-ink-50 tracking-tight">Investigator Command Console</h1>
+          <h1 className="text-2xl font-bold text-ink-50 tracking-tight">{t("Investigator Command Console", "जांचकर्ता कमांड कंसोल")}</h1>
           <p className="text-sm text-ink-400 mt-1">
-            Exhibits explicitly assigned for chain-of-custody review. Every inspection is cryptographically logged.
+            {t("Exhibits explicitly assigned for chain-of-custody review. Every inspection is cryptographically logged.", "चेन-ऑफ़-कस्टडी समीक्षा के लिए विशेष रूप से सौंपे गए साक्ष्य। प्रत्येक निरीक्षण क्रिप्टोग्राफ़िक रूप से लॉग किया जाता है।")}
           </p>
         </div>
 
@@ -213,7 +215,7 @@ function AssignedEvidence() {
             </div>
             <div className="flex items-end">
               <button type="submit" disabled={granting} className="btn-primary w-full">
-                {granting ? 'Assigning…' : 'Assign Exhibit'}
+                {granting ? 'Assigning…' : '{t("Assign Exhibit", "साक्ष्य सौंपें")}'}
               </button>
             </div>
           </div>
@@ -237,7 +239,7 @@ function AssignedEvidence() {
               <span className="section-title flex items-center gap-2">
                 <Lock className="w-3.5 h-3.5 text-accent-400" /> Assigned Evidence Docket
               </span>
-              <span className="text-xs font-mono text-ink-400">{directAssignments.length} active</span>
+              <span className="text-xs font-mono text-ink-400">{directAssignments.length} {t("active", "सक्रिय")}</span>
             </div>
             <div className="divide-y divide-accent-500/15">
               {directAssignments.map((a) => {
@@ -280,10 +282,10 @@ function AssignedEvidence() {
                       <button
                         type="button"
                         onClick={() => handleRevoke(a.id)}
-                        title="Revoke assignment"
+                        title={t("Revoke assignment", "असाइनमेंट रद्द करें")}
                         className="btn-danger px-2.5 py-1.5 text-xs flex-shrink-0"
                       >
-                        <XCircle className="w-3.5 h-3.5" /> Revoke
+                        <XCircle className="w-3.5 h-3.5" /> {t("Revoke", "रद्द करें")}
                       </button>
                     )}
                   </div>
