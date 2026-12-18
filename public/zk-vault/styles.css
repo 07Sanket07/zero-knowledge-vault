@@ -187,3 +187,11 @@ html[data-theme="light"] [class*="key"] small,
 html[data-theme="light"] [class*="key"] span {
   color: #334155 !important;
 }
+
+/* === Seamless Transparent Iframe === */
+html, body, .min-h-screen, #app, main {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+/* === End Seamless Transparent Iframe === */

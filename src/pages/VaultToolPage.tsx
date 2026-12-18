@@ -206,7 +206,7 @@ export function VaultToolPage() {
         </div>
       )}
 
-      <iframe
+      <iframe style={{ background: "transparent", border: "none" }} allowTransparency={true}
         ref={iframeRef}
         onLoad={() => iframeRef.current?.contentWindow?.postMessage({ type: 'ZKV_PREFS', theme, lang }, window.location.origin)}
         src="/zk-vault/index.html?v=13"
