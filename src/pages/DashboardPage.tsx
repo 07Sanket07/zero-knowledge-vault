@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { usePreferences } from "@/context/PreferencesContext";
 import {
   FileLock2,
   ChevronRight,
@@ -40,6 +41,7 @@ function getFileVisual(filename: string | null) {
 }
 
 export function DashboardPage() {
+  const { t } = usePreferences();
   const { session } = useAuth();
   const [records, setRecords] = useState<VaultRecord[] | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -66,14 +68,14 @@ export function DashboardPage() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       <div className="mb-8">
-        <h1 className="text-2xl font-semibold text-ink-100">Admin Evidence Dashboard</h1>
+        <h1 className="text-2xl font-semibold text-ink-100">{t("Admin Evidence Dashboard", "एडमिन साक्ष्य डैशबोर्ड")}</h1>
         <p className="text-sm text-ink-500 mt-1">
-          All encrypted file metadata submitted by normal users. Zero-knowledge: passwords and raw files are never stored.
+          {t("All encrypted file metadata submitted by normal users. Zero-knowledge: passwords and raw files are never stored.", "सामान्य उपयोगकर्ताओं द्वारा सबमिट किया गया सभी एन्क्रिप्टेड फ़ाइल मेटाडेटा। ज़ीरो-नॉलेज: पासवर्ड और मूल फ़ाइलें कभी संग्रहीत नहीं की जातीं।")}
         </p>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
-        <StatCard icon={FileLock2} label="Total records" value={records.length} />
+        <StatCard icon={FileLock2} label={t("Total records", "कुल रिकॉर्ड")} value={records.length} />
         <StatCard
           icon={CheckCircle2}
           label="Verified"
@@ -82,7 +84,7 @@ export function DashboardPage() {
         />
         <StatCard
           icon={Hash}
-          label="Encrypted / Pending"
+          label={t("Encrypted / Pending", "एन्क्रिप्टेड / लंबित")}
           value={records.filter((r) => r.status !== 'verified').length}
           accentClass="text-amber-400 bg-amber-500/10 border-amber-500/30"
         />

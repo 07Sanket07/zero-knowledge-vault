@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { usePreferences } from "@/context/PreferencesContext";
 import { FileClock, ChevronRight, Link2, ShieldAlert } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { navigate } from '@/lib/router';
@@ -9,6 +10,7 @@ import { formatDateTime, shortHash } from '@/lib/format';
 import type { AuditEvent, VaultRecord } from '@/types';
 
 export function AuditPage() {
+  const { t } = usePreferences();
   const { session } = useAuth();
   const [events, setEvents] = useState<AuditEvent[] | null>(null);
   const [records, setRecords] = useState<Record<string, VaultRecord>>({});
@@ -59,7 +61,7 @@ export function AuditPage() {
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <h1 className="text-2xl font-semibold text-ink-100 mb-1">Audit trail</h1>
+      <h1 className="text-2xl font-semibold text-ink-100 mb-1">{t("Audit trail", "ऑडिट ट्रेल")}</h1>
       <p className="text-sm text-ink-500 mb-8">
         Chain-of-custody events for evidence you own or are authorized to investigate. Each event
         is hash-linked to the one before it.
@@ -69,19 +71,19 @@ export function AuditPage() {
 
       <div className="flex items-center gap-2 mb-6">
         {[
-          { key: 'all', label: 'All events' },
-          { key: 'evidence', label: 'Evidence only' },
-        ].map((t) => (
+          { key: 'all', label: t("All events", "सभी घटनाएँ") },
+          { key: 'evidence', label: t("Evidence only", "केवल साक्ष्य") },
+        ].map((tab) => (
           <button
-            key={t.key}
-            onClick={() => setFilter(t.key)}
+            key={tab.key}
+            onClick={() => setFilter(tab.key)}
             className={`px-3 py-1.5 rounded-lg text-sm transition-colors ${
-              filter === t.key
+              filter === tab.key
                 ? 'bg-ink-800 text-ink-100 border border-ink-700'
                 : 'text-ink-400 hover:text-ink-200 border border-transparent'
             }`}
           >
-            {t.label}
+            {tab.label}
           </button>
         ))}
       </div>
