@@ -169,3 +169,21 @@ html[data-theme="light"] p,
 html[data-theme="light"] footer {
   color: #334155 !important;
 }
+
+/* === Light Mode Fix for Private Key (.key) container on Decrypt tab === */
+html[data-theme="light"] .key-upload,
+html[data-theme="light"] .keypair-box,
+html[data-theme="light"] [class*="key"],
+html[data-theme="light"] .file-row {
+  background: #f1f5f9 !important;
+  color: #0f172a !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 12px !important;
+}
+
+html[data-theme="light"] [class*="key"] p,
+html[data-theme="light"] [class*="key"] label,
+html[data-theme="light"] [class*="key"] small,
+html[data-theme="light"] [class*="key"] span {
+  color: #334155 !important;
+}
