@@ -156,11 +156,11 @@ function AssignedEvidence() {
 
         <div className="grid grid-cols-2 gap-3 sm:min-w-[240px]">
           <div className="card px-4 py-3">
-            <div className="text-[11px] font-mono uppercase tracking-wider text-ink-400">Active Grants</div>
+            <div className="text-[11px] font-mono uppercase tracking-wider text-ink-400">{t("Active Grants", "सक्रिय अनुदान")}</div>
             <div className="text-xl font-bold font-mono text-accent-300 mt-0.5">{directAssignments.length}</div>
           </div>
           <div className="card px-4 py-3">
-            <div className="text-[11px] font-mono uppercase tracking-wider text-ink-400">Scope Grants</div>
+            <div className="text-[11px] font-mono uppercase tracking-wider text-ink-400">{t("Scope Grants", "स्कोप अनुदान")}</div>
             <div className="text-xl font-bold font-mono text-primary-400 mt-0.5">{scopedOnly.length}</div>
           </div>
         </div>
@@ -170,11 +170,11 @@ function AssignedEvidence() {
         <form onSubmit={handleGrant} className="card p-5 mb-6">
           <div className="flex items-center gap-2 mb-4">
             <UserPlus className="w-4 h-4 text-accent-400" />
-            <span className="section-title">Grant Investigator Access (Admin RPC)</span>
+            <span className="section-title">{t("Grant Investigator Access (Admin RPC)", "जांचकर्ता एक्सेस प्रदान करें (एडमिन RPC)")}</span>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             <div>
-              <label className="label" htmlFor="inv-uuid">Investigator User UUID</label>
+              <label className="label" htmlFor="inv-uuid">{t("Investigator User UUID", "जांचकर्ता उपयोगकर्ता UUID")}</label>
               <input
                 id="inv-uuid"
                 type="text"
@@ -186,7 +186,7 @@ function AssignedEvidence() {
               />
             </div>
             <div>
-              <label className="label" htmlFor="inv-ev-id">Evidence ID</label>
+              <label className="label" htmlFor="inv-ev-id">{t("Evidence ID", "साक्ष्य ID")}</label>
               {allRecords.length > 0 ? (
                 <select
                   id="inv-ev-id"
@@ -195,7 +195,7 @@ function AssignedEvidence() {
                   onChange={(e) => setTargetEvidenceId(e.target.value)}
                   required
                 >
-                  <option value="">Select exhibit…</option>
+                  <option value="">{t("Select exhibit…", "साक्ष्य चुनें…")}</option>
                   {allRecords.map((r) => (
                     <option key={r.id} value={r.evidence_id}>
                       {r.evidence_id} — {r.original_filename}
@@ -238,7 +238,7 @@ function AssignedEvidence() {
           <div className="card overflow-hidden">
             <div className="px-5 py-3.5 bg-[#080F1E] border-b border-accent-500/25 flex items-center justify-between">
               <span className="section-title flex items-center gap-2">
-                <Lock className="w-3.5 h-3.5 text-accent-400" /> Assigned Evidence Docket
+                <Lock className="w-3.5 h-3.5 text-accent-400" /> {t("Assigned Evidence Docket", "सौंपी गई साक्ष्य सूची")}
               </span>
               <span className="text-xs font-mono text-ink-400">{directAssignments.length} {t("active", "सक्रिय")}</span>
             </div>
