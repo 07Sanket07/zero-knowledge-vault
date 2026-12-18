@@ -161,3 +161,27 @@ html[data-theme="light"] .border-ink-800,
 html[data-theme="light"] .border-ink-700 {
   border-color: #cbd5e1 !important;
 }
+
+/* === Light Mode Polish for Header Toggles & Status Badges === */
+html[data-theme="light"] header button[title="Switch Language (English / Hindi)"],
+html[data-theme="light"] header button[aria-label="Toggle theme"] {
+  background-color: #f1f5f9 !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+}
+
+html[data-theme="light"] header button[title="Switch Language (English / Hindi)"]:hover,
+html[data-theme="light"] header button[aria-label="Toggle theme"]:hover {
+  background-color: #e2e8f0 !important;
+  border-color: #0284c7 !important;
+}
+
+html[data-theme="light"] .text-accent-300 {
+  color: #0369a1 !important;
+}
+
+html[data-theme="light"] .bg-ink-900\/90 {
+  background-color: #e0f2fe !important;
+  color: #0369a1 !important;
+  border-color: #7dd3fc !important;
+}
