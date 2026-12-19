@@ -76,6 +76,33 @@ $('#theme').onclick=()=>{document.body.classList.toggle('dark');localStorage.set
   function translateString(str, lang) {
     if (lang !== "hi") return str;
     let out = str;
+    const HI_PHRASE_OVERRIDES = [
+      ["Enter the password used for encryption", "\u090f\u0928\u094d\u0915\u094d\u0930\u093f\u092a\u094d\u0936\u0928 \u0915\u0947 \u0932\u093f\u090f \u0909\u092a\u092f\u094b\u0917 \u0915\u093f\u092f\u093e \u0917\u092f\u093e \u092a\u093e\u0938\u0935\u0930\u094d\u0921 \u0926\u0930\u094d\u091c \u0915\u0930\u0947\u0902"],
+      ["Private key (.key, for key-pair files)", "\u0928\u093f\u091c\u0940 \u0915\u0941\u0902\u091c\u0940 (.key, \u0915\u0941\u0902\u091c\u0940-\u092f\u0941\u0917\u094d\u092e \u092b\u093c\u093e\u0907\u0932\u094b\u0902 \u0915\u0947 \u0932\u093f\u090f)"],
+      ["Drag & drop .enc files here", ".enc \u092b\u093c\u093e\u0907\u0932\u0947\u0902 \u092f\u0939\u093e\u0901 \u0916\u0940\u0902\u091a\u0947\u0902 \u0914\u0930 \u091b\u094b\u0921\u093c\u0947\u0902"],
+      ["Only .enc files \u2022 Multiple selection supported", "\u0915\u0947\u0935\u0932 .enc \u092b\u093c\u093e\u0907\u0932\u0947\u0902 \u2022 \u090f\u0915\u093e\u0927\u093f\u0915 \u091a\u092f\u0928 \u0938\u092e\u0930\u094d\u0925\u093f\u0924"],
+      ["Clear All", "\u0938\u092d\u0940 \u0938\u093e\u092b\u093c \u0915\u0930\u0947\u0902"]
+    ];
+    const norm = out.replace(/\s+/g, " ").trim();
+    for (const [en, hi] of HI_PHRASE_OVERRIDES) {
+      if (norm.toLowerCase() === en.toLowerCase()) return hi;
+    }
+    if (/password.*encryption|पासवर्ड.*एन्क्रिप्शन|पसवर.*एन.*क.*रप/i.test(norm)) {
+      return "\u090f\u0928\u094d\u0915\u094d\u0930\u093f\u092a\u094d\u0936\u0928 \u0915\u0947 \u0932\u093f\u090f \u0909\u092a\u092f\u094b\u0917 \u0915\u093f\u092f\u093e \u0917\u092f\u093e \u092a\u093e\u0938\u0935\u0930\u094d\u0921 \u0926\u0930\u094d\u091c \u0915\u0930\u0947\u0902";
+    }
+    if (/private key.*\.key|नज कुंज/i.test(norm)) {
+      return "\u0928\u093f\u091c\u0940 \u0915\u0941\u0902\u091c\u0940 (.key, \u0915\u0941\u0902\u091c\u0940-\u092f\u0941\u0917\u094d\u092e \u092b\u093c\u093e\u0907\u0932\u094b\u0902 \u0915\u0947 \u0932\u093f\u090f)";
+    }
+    if (/drag.*drop.*\.enc|फ़इलें यहँ खंचें/i.test(norm)) {
+      return ".enc \u092b\u093c\u093e\u0907\u0932\u0947\u0902 \u092f\u0939\u093e\u0901 \u0916\u0940\u0902\u091a\u0947\u0902 \u0914\u0930 \u091b\u094b\u0921\u093c\u0947\u0902";
+    }
+    if (/multiple selection supported|एकधक चयन समर्थत/i.test(norm)) {
+      return "\u0915\u0947\u0935\u0932 .enc \u092b\u093c\u093e\u0907\u0932\u0947\u0902 \u2022 \u090f\u0915\u093e\u0927\u093f\u0915 \u091a\u092f\u0928 \u0938\u092e\u0930\u094d\u0925\u093f\u0924";
+    }
+    if (/^clear all$|^सभ सफ़ करें$/i.test(norm)) {
+      return "\u0938\u092d\u0940 \u0938\u093e\u092b\u093c \u0915\u0930\u0947\u0902";
+    }
+
     for (const [en, hi] of HI_MAP) {
       const escaped = en.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
       const isSingleWord = /^[A-Za-z]+$/.test(en);
@@ -83,6 +110,61 @@ $('#theme').onclick=()=>{document.body.classList.toggle('dark');localStorage.set
       out = out.replace(rx, hi);
     }
     return out;
+  }
+
+
+  function applyDecryptHindiOverrides(lang) {
+    if (lang !== "hi") return;
+    const dec = document.querySelector("#decrypt");
+    if (!dec) return;
+
+    const pass = dec.querySelector("#dec-password");
+    if (pass) {
+      pass.setAttribute("placeholder", "\u090f\u0928\u094d\u0915\u094d\u0930\u093f\u092a\u094d\u0936\u0928 \u0915\u0947 \u0932\u093f\u090f \u0909\u092a\u092f\u094b\u0917 \u0915\u093f\u092f\u093e \u0917\u092f\u093e \u092a\u093e\u0938\u0935\u0930\u094d\u0921 \u0926\u0930\u094d\u091c \u0915\u0930\u0947\u0902");
+    }
+
+    const keyBox = dec.querySelector(".key-picker-label, .key-unlock, .key-unlock label");
+    if (keyBox) {
+      const helper = keyBox.querySelector("small, .hint, span:not(.file-name)") || keyBox;
+      const textNodes = [...helper.childNodes].filter(
+        (n) => n.nodeType === Node.TEXT_NODE && n.nodeValue && n.nodeValue.trim()
+      );
+      const hiKeyText = " \u0928\u093f\u091c\u0940 \u0915\u0941\u0902\u091c\u0940 (.key, \u0915\u0941\u0902\u091c\u0940-\u092f\u0941\u0917\u094d\u092e \u092b\u093c\u093e\u0907\u0932\u094b\u0902 \u0915\u0947 \u0932\u093f\u090f)";
+      if (textNodes.length) {
+        textNodes[textNodes.length - 1].nodeValue = hiKeyText;
+        for (let i = 0; i < textNodes.length - 1; i++) textNodes[i].nodeValue = "";
+      }
+    }
+
+    const dropStrong = dec.querySelector(".dropzone strong");
+    if (dropStrong) {
+      dropStrong.textContent = ".enc \u092b\u093c\u093e\u0907\u0932\u0947\u0902 \u092f\u0939\u093e\u0901 \u0916\u0940\u0902\u091a\u0947\u0902 \u0914\u0930 \u091b\u094b\u0921\u093c\u0947\u0902";
+    }
+
+    const dropSmall = dec.querySelector(".dropzone small");
+    if (dropSmall) {
+      dropSmall.textContent = "\u0915\u0947\u0935\u0932 .enc \u092b\u093c\u093e\u0907\u0932\u0947\u0902 \u2022 \u090f\u0915\u093e\u0927\u093f\u0915 \u091a\u092f\u0928 \u0938\u092e\u0930\u094d\u0925\u093f\u0924";
+    }
+
+    const clearBtn = dec.querySelector("button.clear, [data-target='dec'].clear");
+    if (clearBtn) {
+      clearBtn.textContent = "\u0938\u092d\u0940 \u0938\u093e\u092b\u093c \u0915\u0930\u0947\u0902";
+    }
+
+    const h2 = dec.querySelector("h2");
+    if (h2) {
+      h2.textContent = "\u092b\u093c\u093e\u0907\u0932\u0947\u0902 \u0921\u093f\u0915\u094d\u0930\u093f\u092a\u094d\u091f \u0915\u0930\u0947\u0902";
+    }
+
+    const passLabel = dec.querySelector('label[for="dec-password"]');
+    if (passLabel) {
+      passLabel.textContent = "\u0921\u093f\u0915\u094d\u0930\u093f\u092a\u094d\u0936\u0928 \u092a\u093e\u0938\u0935\u0930\u094d\u0921";
+    }
+
+    const decBtn = dec.querySelector("#decrypt-btn");
+    if (decBtn) {
+      decBtn.textContent = "\uD83D\uDD13 \u0921\u093f\u0915\u094d\u0930\u093f\u092a\u094d\u091f \u0914\u0930 \u0921\u093e\u0909\u0928\u0932\u094b\u0921 \u0915\u0930\u0947\u0902";
+    }
   }
 
   function applyPrefs(theme, lang) {
@@ -110,6 +192,7 @@ $('#theme').onclick=()=>{document.body.classList.toggle('dark');localStorage.set
       const base = origPlaceholder.get(el);
       el.setAttribute("placeholder", lang === "hi" ? translateString(base, "hi") : base);
     });
+    applyDecryptHindiOverrides(lang);
   }
 
   window.addEventListener("message", (event) => {
