@@ -26,7 +26,7 @@ export function LoginPage() {
       setError(error);
       return;
     }
-    notify('success', 'Signed in. Welcome back.');
+    notify('success', lang === 'hi' ? '\u0938\u093e\u0907\u0928 \u0907\u0928 \u0938\u092b\u0932 \u0939\u0941\u0906\u0964 \u0906\u092a\u0915\u093e \u0938\u094d\u0935\u093e\u0917\u0924 \u0939\u0948\u0964' : 'Signed in. Welcome back.');
   };
 
   return (
@@ -61,7 +61,7 @@ export function LoginPage() {
             onClick={() => navigate({ name: 'landing' })}
             className="flex items-center gap-1.5 text-sm text-ink-400 hover:text-ink-200 mb-8 transition-colors"
           >
-            <ArrowLeft className="w-4 h-4" /> Back to home
+            <ArrowLeft className="w-4 h-4" /> {lang === 'hi' ? '\u0939\u094b\u092e \u092a\u0930 \u0935\u093e\u092a\u0938 \u091c\u093e\u090f\u0902' : 'Back to home'}
           </button>
 
           <div className="card p-8">
@@ -69,13 +69,13 @@ export function LoginPage() {
               <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary-500 to-accent-500 flex items-center justify-center shadow-lg shadow-primary-900/30 mb-4">
                 <ShieldCheck className="w-6 h-6 text-white" />
               </div>
-              <h1 className="text-xl font-semibold text-ink-100">Sign in to the vault</h1>
-              <p className="text-sm text-ink-500 mt-1">Access your encrypted evidence records</p>
+              <h1 className="text-xl font-semibold text-ink-100">{lang === 'hi' ? '\u0935\u0949\u0932\u094d\u091f \u092e\u0947\u0902 \u0938\u093e\u0907\u0928 \u0907\u0928 \u0915\u0930\u0947\u0902' : 'Sign in to the vault'}</h1>
+              <p className="text-sm text-ink-500 mt-1">{lang === 'hi' ? '\u0905\u092a\u0928\u0947 \u090f\u0928\u094d\u0915\u094d\u0930\u093f\u092a\u094d\u091f\u0947\u0921 \u0938\u093e\u0915\u094d\u0937\u094d\u092f \u0930\u0947\u0915\u0949\u0930\u094d\u0921 \u090f\u0915\u094d\u0938\u0947\u0938 \u0915\u0930\u0947\u0902' : 'Access your encrypted evidence records'}</p>
             </div>
 
             <form onSubmit={onSubmit} className="space-y-4">
               <div>
-                <label className="label" htmlFor="email">Email</label>
+                <label className="label" htmlFor="email">{lang === 'hi' ? '\u0908\u092e\u0947\u0932' : 'Email'}</label>
                 <div className="relative">
                   <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-500" />
                   <input
@@ -91,7 +91,7 @@ export function LoginPage() {
                 </div>
               </div>
               <div>
-                <label className="label" htmlFor="password">Password</label>
+                <label className="label" htmlFor="password">{lang === 'hi' ? '\u092a\u093e\u0938\u0935\u0930\u094d\u0921' : 'Password'}</label>
                 <div className="relative">
                   <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-500" />
                   <input
@@ -108,12 +108,12 @@ export function LoginPage() {
               </div>
               {error && <ErrorBanner message={error} />}
               <button type="submit" disabled={submitting} className="btn-primary w-full">
-                {submitting ? 'Signing in…' : 'Sign in'}
+                {submitting ? (lang === 'hi' ? '\u0938\u093e\u0907\u0928 \u0907\u0928 \u0939\u094b \u0930\u0939\u093e \u0939\u0948\u2026' : 'Signing in…') : (lang === 'hi' ? '\u0938\u093e\u0907\u0928 \u0907\u0928 \u0915\u0930\u0947\u0902' : 'Sign in')}
               </button>
             </form>
 
             <p className="text-center text-sm text-ink-500 mt-6">
-              No account?{' '}
+              {lang === 'hi' ? '\u0916\u093e\u0924\u093e \u0928\u0939\u0940\u0902 \u0939\u0948?' : 'No account?'}{' '}
               <button onClick={() => navigate({ name: 'register' })} className="text-primary-400 hover:text-primary-300 font-medium">
                 Create one
               </button>

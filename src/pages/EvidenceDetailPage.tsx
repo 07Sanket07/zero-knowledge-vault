@@ -1,3 +1,4 @@
+import { usePreferences } from "@/context/PreferencesContext";
 import { useCallback, useEffect, useState } from 'react';
 import {
   ArrowLeft,
@@ -18,6 +19,7 @@ import { formatBytes, formatDateTime, shortHash } from '@/lib/format';
 import type { AuditEvent, VaultRecord } from '@/types';
 
 export function EvidenceDetailPage() {
+  const { lang } = usePreferences();
   const route = useRoute();
   const { session } = useAuth();
   const { notify } = useToast();
@@ -254,7 +256,7 @@ export function EvidenceDetailPage() {
         </Section>
       </div>
 
-      <Section title="Chain of custody" className="mt-8">
+      <Section title={lang === 'hi' ? '\u091a\u0947\u0928-\u0911\u095e-\u0915\u0938\u094d\u091f\u0921\u0940' : 'Chain of custody'} className="mt-8">
         {events.length === 0 ? (
           <p className="text-sm text-ink-500 py-6">No events recorded for this evidence yet.</p>
         ) : (
@@ -264,7 +266,7 @@ export function EvidenceDetailPage() {
                 <span className="absolute -left-[7px] mt-1.5 w-3.5 h-3.5 rounded-full border-2 border-ink-950 bg-primary-500" />
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="text-sm font-medium text-ink-100">
-                    {eventTypeLabel(ev.event_type)}
+                    {eventTypeLabel(ev.event_type, lang)}
                   </span>
                   <span className="text-xs text-ink-500">{formatDateTime(ev.server_timestamp)}</span>
                   {ev.signature_valid === false && (
@@ -345,7 +347,24 @@ function Row({
   );
 }
 
-export function eventTypeLabel(t: string): string {
+export function eventTypeLabel(t: string, lang: 'en' | 'hi' = 'en'): string {
+  if (lang === 'hi') {
+    const hiMap: Record<string, string> = {
+      evidence_received: '\u0938\u093e\u0915\u094d\u0937\u094d\u092f \u092a\u094d\u0930\u093e\u092a\u094d\u0924 \u0939\u0941\u0906',
+      encryption_completed: '\u090f\u0928\u094d\u0915\u094d\u0930\u093f\u092a\u094d\u0936\u0928 \u092a\u0942\u0930\u094d\u0923',
+      file_uploaded: '\u092b\u093c\u093e\u0907\u0932 \u0905\u092a\u0932\u094b\u0921 \u0939\u0941\u0908',
+      hash_verified: '\u0939\u0948\u0936 \u0938\u0924\u094d\u092f\u093e\u092a\u093f\u0924',
+      evidence_accessed: '\u0938\u093e\u0915\u094d\u0937\u094d\u092f \u090f\u0915\u094d\u0938\u0947\u0938 \u0915\u093f\u092f\u093e \u0917\u092f\u093e',
+      decryption_performed: '\u0921\u093f\u0915\u094d\u0930\u093f\u092a\u094d\u091f \u0915\u093f\u092f\u093e \u0917\u092f\u093e',
+      export_performed: '\u090f\u0915\u094d\u0938\u092a\u094b\u0930\u094d\u091f \u0915\u093f\u092f\u093e \u0917\u092f\u093e',
+      report_generated: '\u0930\u093f\u092a\u094b\u0930\u094d\u091f \u092c\u0928\u093e\u0908 \u0917\u0908',
+      access_denied: '\u090f\u0915\u094d\u0938\u0947\u0938 \u0905\u0938\u094d\u0935\u0940\u0915\u0943\u0924',
+      verification_failed: '\u0938\u0924\u094d\u092f\u093e\u092a\u0928 \u0935\u093f\u092b\u0932',
+      assignment_granted: '\u091c\u093e\u0901\u091a\u0915\u0930\u094d\u0924\u093e \u0915\u094b \u090f\u0915\u094d\u0938\u0947\u0938 \u0926\u093f\u092f\u093e \u0917\u092f\u093e',
+      assignment_revoked: '\u091c\u093e\u0901\u091a\u0915\u0930\u094d\u0924\u093e \u0915\u093e \u090f\u0915\u094d\u0938\u0947\u0938 \u0930\u0926\u094d\u0926 \u0915\u093f\u092f\u093e \u0917\u092f\u093e',
+    };
+    if (hiMap[t]) return hiMap[t];
+  }
   const map: Record<string, string> = {
     evidence_received: 'Evidence received',
     encryption_completed: 'Encryption completed',

@@ -11,6 +11,7 @@ import type { AuditEvent, VaultRecord } from '@/types';
 
 export function AuditPage() {
   const { t } = usePreferences();
+  const { lang } = usePreferences();
   const { session } = useAuth();
   const [events, setEvents] = useState<AuditEvent[] | null>(null);
   const [records, setRecords] = useState<Record<string, VaultRecord>>({});
@@ -125,7 +126,7 @@ export function AuditPage() {
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
                       <span className="text-sm font-medium text-ink-100">
-                        {eventTypeLabel(ev.event_type)}
+                        {eventTypeLabel(ev.event_type, lang)}
                       </span>
                       {broken && (
                         <Badge variant="danger">
