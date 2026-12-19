@@ -160,7 +160,7 @@ export function EvidenceDetailPage() {
         <div className="card p-12">
           <EmptyState
             icon={<FileLock2 className="w-6 h-6" />}
-            title="Evidence unavailable"
+            title={lang === 'hi' ? '\u0938\u093e\u0915\u094d\u0937\u094d\u092f \u0909\u092a\u0932\u092c\u094d\u0927 \u0928\u0939\u0940\u0902 \u0939\u0948' : 'Evidence unavailable'}
             description={error}
           />
         </div>
@@ -194,7 +194,7 @@ export function EvidenceDetailPage() {
             className="btn-secondary"
             onClick={() => navigate({ name: 'verify', id: record.id })}
           >
-            <ShieldCheck className="w-4 h-4" /> Verify
+            <ShieldCheck className="w-4 h-4" /> {lang === 'hi' ? '\u0938\u0924\u094d\u092f\u093e\u092a\u093f\u0924 \u0915\u0930\u0947\u0902' : 'Verify'}
           </button>
           <button className="btn-primary" onClick={handleDownload} disabled={downloading}>
             <Download className="w-4 h-4" /> {downloading ? 'Preparing…' : 'Download'}
@@ -203,47 +203,47 @@ export function EvidenceDetailPage() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <Section title="File">
-          <Row label="Filename" value={record.original_filename} mono />
-          <Row label="Size" value={formatBytes(record.file_size)} />
-          <Row label="Media type" value={record.declared_media_type} mono />
-          <Row label="Encryption" value={record.encryption_algorithm} mono />
-          <Row label="Format version" value={`v${record.format_version}`} />
+        <Section title={lang === 'hi' ? '\u092b\u093c\u093e\u0907\u0932' : 'File'}>
+          <Row label={lang === 'hi' ? '\u092b\u093c\u093e\u0907\u0932 \u0915\u093e \u0928\u093e\u092e' : 'Filename'} value={record.original_filename} mono />
+          <Row label={lang === 'hi' ? '\u0906\u0915\u093e\u0930' : 'Size'} value={formatBytes(record.file_size)} />
+          <Row label={lang === 'hi' ? '\u092e\u0940\u0921\u093f\u092f\u093e \u092a\u094d\u0930\u0915\u093e\u0930' : 'Media type'} value={record.declared_media_type} mono />
+          <Row label={lang === 'hi' ? '\u090f\u0928\u094d\u0915\u094d\u0930\u093f\u092a\u094d\u0936\u0928' : 'Encryption'} value={record.encryption_algorithm} mono />
+          <Row label={lang === 'hi' ? '\u092b\u093c\u0949\u0930\u094d\u092e\u0947\u091f \u0935\u0930\u094d\u091c\u0928' : 'Format version'} value={`v${record.format_version}`} />
         </Section>
 
-        <Section title="Integrity">
+        <Section title={lang === 'hi' ? '\u0905\u0916\u0902\u0921\u0924\u093e' : 'Integrity'}>
           <Row
-            label="Original SHA-256"
+            label={lang === 'hi' ? '\u092e\u0942\u0932 SHA-256' : 'Original SHA-256'}
             value={record.original_sha256}
             mono
             hint={shortHash(record.original_sha256)}
           />
           <Row
-            label="Encrypted SHA-256"
+            label={lang === 'hi' ? '\u090f\u0928\u094d\u0915\u094d\u0930\u093f\u092a\u094d\u091f\u0947\u0921 SHA-256' : 'Encrypted SHA-256'}
             value={record.encrypted_sha256}
             mono
             hint={shortHash(record.encrypted_sha256)}
           />
         </Section>
 
-        <Section title="Timestamps">
+        <Section title={lang === 'hi' ? '\u091f\u093e\u0907\u092e\u0938\u094d\u091f\u0948\u0902\u092a' : 'Timestamps'}>
           <Row
-            label="Server receipt"
+            label={lang === 'hi' ? '\u0938\u0930\u094d\u0935\u0930 \u092a\u093e\u0935\u0924\u0940' : 'Server receipt'}
             value={formatDateTime(record.server_receipt_timestamp)}
             icon={<Clock className="w-3.5 h-3.5" />}
           />
-          <Row label="Device timestamp" value={formatDateTime(record.device_timestamp)} />
-          <Row label="Record created" value={formatDateTime(record.created_at)} />
+          <Row label={lang === 'hi' ? '\u0921\u093f\u0935\u093e\u0907\u0938 \u091f\u093e\u0907\u092e\u0938\u094d\u091f\u0948\u0902\u092a' : 'Device timestamp'} value={formatDateTime(record.device_timestamp)} />
+          <Row label={lang === 'hi' ? '\u0930\u0947\u0915\u0949\u0930\u094d\u0921 \u092c\u0928\u093e\u092f\u093e \u0917\u092f\u093e' : 'Record created'} value={formatDateTime(record.created_at)} />
         </Section>
 
-        <Section title="Capture context">
+        <Section title={lang === 'hi' ? '\u0915\u0948\u092a\u094d\u091a\u0930 \u0938\u0902\u0926\u0930\u094d\u092d' : 'Capture context'}>
           <Row
-            label="Client IP (observed)"
+            label={lang === 'hi' ? '\u0915\u094d\u0932\u093e\u0907\u0902\u091f IP (\u0926\u0930\u094d\u091c)' : 'Client IP (observed)'}
             value={record.client_ip ?? 'Not recorded'}
             icon={<Globe className="w-3.5 h-3.5" />}
           />
           <Row
-            label="GPS position"
+            label={lang === 'hi' ? 'GPS \u0938\u094d\u0925\u093f\u0924\u093f' : 'GPS position'}
             value={
               record.gps_lat != null && record.gps_lng != null
                 ? `${record.gps_lat.toFixed(6)}, ${record.gps_lng.toFixed(6)}${
@@ -252,13 +252,13 @@ export function EvidenceDetailPage() {
                 : 'Not recorded'
             }
           />
-          <Row label="GPS status" value={record.gps_status ?? '—'} />
+          <Row label={lang === 'hi' ? 'GPS \u0938\u094d\u0925\u093f\u0924\u093f' : 'GPS status'} value={record.gps_status ?? '—'} />
         </Section>
       </div>
 
       <Section title={lang === 'hi' ? '\u091a\u0947\u0928-\u0911\u095e-\u0915\u0938\u094d\u091f\u0921\u0940' : 'Chain of custody'} className="mt-8">
         {events.length === 0 ? (
-          <p className="text-sm text-ink-500 py-6">No events recorded for this evidence yet.</p>
+          <p className="text-sm text-ink-500 py-6">{lang === 'hi' ? '\u0907\u0938 \u0938\u093e\u0915\u094d\u0937\u094d\u092f \u0915\u0947 \u0932\u093f\u090f \u0905\u092d\u0940 \u0915\u094b\u0908 \u0918\u091f\u0928\u093e \u0926\u0930\u094d\u091c \u0928\u0939\u0940\u0902 \u0939\u0948\u0964' : 'No events recorded for this evidence yet.'}</p>
         ) : (
           <ol className="relative border-l border-ink-800 ml-3 space-y-6 py-2">
             {events.map((ev) => (
@@ -270,7 +270,7 @@ export function EvidenceDetailPage() {
                   </span>
                   <span className="text-xs text-ink-500">{formatDateTime(ev.server_timestamp)}</span>
                   {ev.signature_valid === false && (
-                    <Badge variant="danger">signature invalid</Badge>
+                    <Badge variant="danger">{lang === 'hi' ? '\u0939\u0938\u094d\u0924\u093e\u0915\u094d\u0937\u0930 \u0905\u092e\u093e\u0928\u094d\u092f' : 'signature invalid'}</Badge>
                   )}
                 </div>
                 {Object.keys(ev.event_details).length > 0 && (
@@ -296,7 +296,7 @@ function BackButton() {
       onClick={() => navigate({ name: 'dashboard' })}
       className="flex items-center gap-1.5 text-sm text-ink-400 hover:text-ink-200 transition-colors mb-4"
     >
-      <ArrowLeft className="w-4 h-4" /> Back to vault
+      <ArrowLeft className="w-4 h-4" /> {lang === 'hi' ? '\u0935\u0949\u0932\u094d\u091f \u092a\u0930 \u0935\u093e\u092a\u0938 \u091c\u093e\u090f\u0902' : 'Back to vault'}
     </button>
   );
 }

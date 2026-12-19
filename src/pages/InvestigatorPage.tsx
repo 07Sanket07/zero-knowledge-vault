@@ -22,7 +22,7 @@ export function InvestigatorPage() {
         <div className="card p-8 border-danger-700/40">
           <EmptyState
             icon={<ShieldAlert className="w-6 h-6 text-danger-400" />}
-            title="Investigator access required"
+            title={lang === 'hi' ? '\u091c\u093e\u0901\u091a\u0915\u0930\u094d\u0924\u093e \u090f\u0915\u094d\u0938\u0947\u0938 \u0906\u0935\u0936\u094d\u092f\u0915' : 'Investigator access required'}
             description="This area is restricted to accounts with the investigator role. Your account does not have that role. Investigator access must be granted by an administrator — it cannot be self-assigned."
           />
         </div>
@@ -229,7 +229,7 @@ function AssignedEvidence() {
         <div className="card p-12">
           <EmptyState
             icon={<Search className="w-6 h-6 text-accent-400" />}
-            title="No assigned evidence yet"
+            title={lang === 'hi' ? '\u0905\u092d\u0940 \u0915\u094b\u0908 \u0938\u093e\u0915\u094d\u0937\u094d\u092f \u0938\u094c\u0902\u092a\u093e \u0928\u0939\u0940\u0902 \u0917\u092f\u093e \u0939\u0948' : 'No assigned evidence yet'}
             description="When an administrator assigns evidence to an investigator account, it will appear here. Assignments are recorded in the immutable audit trail."
           />
         </div>
@@ -267,8 +267,8 @@ function AssignedEvidence() {
                         </div>
                         <div className="text-xs text-ink-400 mt-1.5 flex flex-wrap gap-x-4 gap-y-1">
                           <span className="font-mono text-accent-300/90">{a.evidence_id}</span>
-                          <span>Investigator: <span className="font-mono">{a.investigator_id.slice(0, 8)}…</span></span>
-                          <span>Granted {formatDateTime(a.granted_at)}</span>
+                          <span>{lang === 'hi' ? '\u091c\u093e\u0901\u091a\u0915\u0930\u094d\u0924\u093e: ' : 'Investigator: '}<span className="font-mono">{a.investigator_id.slice(0, 8)}…</span></span>
+                          <span>{lang === 'hi' ? '\u092a\u094d\u0930\u0926\u0924\u094d\u0924 ' : 'Granted '}{formatDateTime(a.granted_at)}</span>
                           {rec && (
                             <span className="font-mono text-primary-300/90">
                               SHA-256: {shortHash(rec.original_sha256, 8, 6)}
@@ -297,7 +297,7 @@ function AssignedEvidence() {
 
           {scopedOnly.length > 0 && (
             <div className="card p-5 border-l-4 border-l-cyan-500/70 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-cyan-500/15 mt-5">
-              <span className="section-title block mb-3">Scope-wide clearance grants</span>
+              <span className="section-title block mb-3">{lang === 'hi' ? '\u0938\u094d\u0915\u094b\u092a-\u0935\u094d\u092f\u093e\u092a\u0915 \u0915\u094d\u0932\u0940\u092f\u0930\u0947\u0902\u0938 \u0905\u0928\u0941\u092e\u0924\u093f\u092f\u093e\u0901' : 'Scope-wide clearance grants'}</span>
               <div className="flex flex-wrap gap-2">
                 {scopedOnly.map((a) => (
                   <Badge key={a.id} variant="info">

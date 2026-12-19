@@ -36,7 +36,7 @@ export function LoginPage() {
           type="button"
           onClick={toggleLang}
           className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-ink-700 bg-ink-900/90 backdrop-blur text-xs font-medium text-ink-200 hover:border-accent-400 transition-colors shadow-lg"
-          title="Switch Language (English / Hindi)"
+          title={lang === 'hi' ? '\u092d\u093e\u0937\u093e \u092c\u0926\u0932\u0947\u0902 (\u0905\u0902\u0917\u094d\u0930\u0947\u091c\u0940 / \u0939\u093f\u0902\u0926\u0940)' : 'Switch Language (English / Hindi)'}
         >
           <Languages className="w-3.5 h-3.5 text-accent-400" />
           <span>{lang === "en" ? "हिं" : "EN"}</span>
@@ -46,7 +46,7 @@ export function LoginPage() {
           onClick={toggleTheme}
           className="p-2 rounded-lg border border-ink-700 bg-ink-900/90 backdrop-blur text-ink-200 hover:border-accent-400 transition-colors shadow-lg"
           title={theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
-          aria-label="Toggle theme"
+          aria-label={lang === 'hi' ? '\u0925\u0940\u092e \u092c\u0926\u0932\u0947\u0902' : 'Toggle theme'}
         >
           {theme === "dark" ? (
             <Sun className="w-4 h-4 text-amber-400" />
