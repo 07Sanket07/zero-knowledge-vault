@@ -115,7 +115,7 @@ export function LoginPage() {
             <p className="text-center text-sm text-ink-500 mt-6">
               {lang === 'hi' ? '\u0916\u093e\u0924\u093e \u0928\u0939\u0940\u0902 \u0939\u0948?' : 'No account?'}{' '}
               <button onClick={() => navigate({ name: 'register' })} className="text-primary-400 hover:text-primary-300 font-medium">
-                Create one
+                {lang === 'hi' ? '\u0928\u092f\u093e \u092c\u0928\u093e\u090f\u0902' : 'Create one'}
               </button>
             </p>
           </div>
