@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { Session } from '@supabase/supabase-js';
 import { supabase } from '@/lib/supabase';
 import type { AuthSession, Profile, UserRole } from '@/types';
@@ -29,6 +29,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [rawSession, setRawSession] = useState<Session | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [loading, setLoading] = useState(true);
+  const profileReqRef = useRef(0);
 
   useEffect(() => {
     let mounted = true;
@@ -45,10 +46,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => {
       setRawSession(session);
+      const reqId = ++profileReqRef.current;
       if (session?.user) {
         (async () => {
           const p = await fetchProfile(session.user.id);
-          if (mounted) setProfile(p);
+          if (mounted && reqId === profileReqRef.current) setProfile(p);
         })();
       } else {
         setProfile(null);
@@ -87,11 +89,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         });
         if (error) return { error: error.message };
         if (data.user) {
-          await supabase.from('profiles').upsert({
+          const { error: profileErr } = await supabase.from('profiles').upsert({
             id: data.user.id,
             display_name: displayName,
             role: 'user',
           });
+          if (profileErr) {
+            console.error('profiles upsert error:', profileErr.message);
+          }
         }
         return { error: null };
       },

@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
 
 export type Theme = 'dark' | 'light';
 export type Lang = 'en' | 'hi';
@@ -15,14 +15,30 @@ interface PreferencesContextValue {
 
 const PreferencesContext = createContext<PreferencesContextValue | null>(null);
 
+function safeGet(key: string): string | null {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+function safeSet(key: string, value: string): void {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    // ignore storage errors in restricted contexts
+  }
+}
+
 export function PreferencesProvider({ children }: { children: ReactNode }) {
   const [theme, setTheme] = useState<Theme>(() => {
-    const saved = localStorage.getItem('vault_theme');
+    const saved = safeGet('vault_theme');
     return saved === 'light' ? 'light' : 'dark';
   });
 
   const [lang, setLang] = useState<Lang>(() => {
-    const saved = localStorage.getItem('vault_lang');
+    const saved = safeGet('vault_lang');
     return saved === 'hi' ? 'hi' : 'en';
   });
 
@@ -30,17 +46,17 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
     document.documentElement.setAttribute('data-theme', theme);
     document.documentElement.classList.toggle('light', theme === 'light');
     document.documentElement.classList.toggle('dark', theme === 'dark');
-    localStorage.setItem('vault_theme', theme);
+    safeSet('vault_theme', theme);
   }, [theme]);
 
   useEffect(() => {
     document.documentElement.setAttribute('lang', lang);
-    localStorage.setItem('vault_lang', lang);
+    safeSet('vault_lang', lang);
   }, [lang]);
 
-  const toggleTheme = () => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
-  const toggleLang = () => setLang((prev) => (prev === 'en' ? 'hi' : 'en'));
-  const t = (en: string, hi: string) => (lang === 'hi' ? hi : en);
+  const toggleTheme = useCallback(() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark')), []);
+  const toggleLang = useCallback(() => setLang((prev) => (prev === 'en' ? 'hi' : 'en')), []);
+  const t = useCallback((en: string, hi: string) => (lang === 'hi' ? hi : en), [lang]);
 
   return (
     <PreferencesContext.Provider value={{ theme, lang, toggleTheme, toggleLang, setTheme, setLang, t }}>

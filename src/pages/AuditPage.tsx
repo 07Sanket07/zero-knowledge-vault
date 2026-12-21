@@ -10,8 +10,7 @@ import { formatDateTime, shortHash } from '@/lib/format';
 import type { AuditEvent, VaultRecord } from '@/types';
 
 export function AuditPage() {
-  const { t } = usePreferences();
-  const { lang } = usePreferences();
+  const { t, lang } = usePreferences();
   const { session } = useAuth();
   const [events, setEvents] = useState<AuditEvent[] | null>(null);
   const [records, setRecords] = useState<Record<string, VaultRecord>>({});
@@ -19,7 +18,8 @@ export function AuditPage() {
   const [filter, setFilter] = useState('all');
 
   const load = useCallback(async () => {
-    if (!session) return;
+    const userId = session?.user.id;
+    if (!userId) return;
     const evRes = await supabase
       .from('audit_events')
       .select('*')
@@ -45,7 +45,7 @@ export function AuditPage() {
         setRecords(map);
       }
     }
-  }, [session]);
+  }, [session?.user.id]);
 
   useEffect(() => {
     load();
