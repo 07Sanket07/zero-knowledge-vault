@@ -12,7 +12,7 @@ import { formatDateTime, shortHash } from '@/lib/format';
 import type { InvestigatorAssignment, VaultRecord } from '@/types';
 
 export function InvestigatorPage() {
-  const { t } = usePreferences();
+  const { t, lang } = usePreferences();
   const { session, role } = useAuth();
   const hasAccess = accessController.isForensicStaff(session?.user.email, role);
 
@@ -34,7 +34,7 @@ export function InvestigatorPage() {
 }
 
 function AssignedEvidence() {
-  const { t } = usePreferences();
+  const { t, lang } = usePreferences();
   const { session, role } = useAuth();
   const { notify } = useToast();
   const isAdmin = accessController.isAdmin(session?.user.email, role);

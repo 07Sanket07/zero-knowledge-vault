@@ -113,14 +113,42 @@ $('#theme').onclick=()=>{document.body.classList.toggle('dark');localStorage.set
   }
 
 
+  const EN_DECRYPT_DEFAULTS = {
+    placeholder: "Enter the password used for encryption",
+    keyHelper: " Private key (.key, for key-pair files)",
+    dropStrong: "Drag & drop .enc files here",
+    dropSmall: "Only .enc files \u2022 Multiple selection supported",
+    clearBtn: "Clear All",
+    heading: "Decrypt files",
+    passLabel: "Decryption Password",
+    decryptBtn: "\uD83D\uDD13 Decrypt & Download",
+  };
+
+  function syncClearButtons(lang) {
+    const isHi = lang === "hi";
+    document
+      .querySelectorAll("button.clear, [data-target='enc'].clear, [data-target='dec'].clear")
+      .forEach((btn) => {
+        btn.textContent = isHi
+          ? "\u0938\u092d\u0940 \u0938\u093e\u092b\u093c \u0915\u0930\u0947\u0902"
+          : EN_DECRYPT_DEFAULTS.clearBtn;
+      });
+  }
+
   function applyDecryptHindiOverrides(lang) {
-    if (lang !== "hi") return;
+    syncClearButtons(lang);
     const dec = document.querySelector("#decrypt");
     if (!dec) return;
+    const isHi = lang === "hi";
 
     const pass = dec.querySelector("#dec-password");
     if (pass) {
-      pass.setAttribute("placeholder", "\u090f\u0928\u094d\u0915\u094d\u0930\u093f\u092a\u094d\u0936\u0928 \u0915\u0947 \u0932\u093f\u090f \u0909\u092a\u092f\u094b\u0917 \u0915\u093f\u092f\u093e \u0917\u092f\u093e \u092a\u093e\u0938\u0935\u0930\u094d\u0921 \u0926\u0930\u094d\u091c \u0915\u0930\u0947\u0902");
+      pass.setAttribute(
+        "placeholder",
+        isHi
+          ? "\u090f\u0928\u094d\u0915\u094d\u0930\u093f\u092a\u094d\u0936\u0928 \u0915\u0947 \u0932\u093f\u090f \u0909\u092a\u092f\u094b\u0917 \u0915\u093f\u092f\u093e \u0917\u092f\u093e \u092a\u093e\u0938\u0935\u0930\u094d\u0921 \u0926\u0930\u094d\u091c \u0915\u0930\u0947\u0902"
+          : EN_DECRYPT_DEFAULTS.placeholder
+      );
     }
 
     const keyBox = dec.querySelector(".key-picker-label, .key-unlock, .key-unlock label");
@@ -129,41 +157,55 @@ $('#theme').onclick=()=>{document.body.classList.toggle('dark');localStorage.set
       const textNodes = [...helper.childNodes].filter(
         (n) => n.nodeType === Node.TEXT_NODE && n.nodeValue && n.nodeValue.trim()
       );
-      const hiKeyText = " \u0928\u093f\u091c\u0940 \u0915\u0941\u0902\u091c\u0940 (.key, \u0915\u0941\u0902\u091c\u0940-\u092f\u0941\u0917\u094d\u092e \u092b\u093c\u093e\u0907\u0932\u094b\u0902 \u0915\u0947 \u0932\u093f\u090f)";
+      const keyText = isHi
+        ? " \u0928\u093f\u091c\u0940 \u0915\u0941\u0902\u091c\u0940 (.key, \u0915\u0941\u0902\u091c\u0940-\u092f\u0941\u0917\u094d\u092e \u092b\u093c\u093e\u0907\u0932\u094b\u0902 \u0915\u0947 \u0932\u093f\u090f)"
+        : EN_DECRYPT_DEFAULTS.keyHelper;
       if (textNodes.length) {
-        textNodes[textNodes.length - 1].nodeValue = hiKeyText;
+        textNodes[textNodes.length - 1].nodeValue = keyText;
         for (let i = 0; i < textNodes.length - 1; i++) textNodes[i].nodeValue = "";
       }
     }
 
     const dropStrong = dec.querySelector(".dropzone strong");
     if (dropStrong) {
-      dropStrong.textContent = ".enc \u092b\u093c\u093e\u0907\u0932\u0947\u0902 \u092f\u0939\u093e\u0901 \u0916\u0940\u0902\u091a\u0947\u0902 \u0914\u0930 \u091b\u094b\u0921\u093c\u0947\u0902";
+      dropStrong.textContent = isHi
+        ? ".enc \u092b\u093c\u093e\u0907\u0932\u0947\u0902 \u092f\u0939\u093e\u0901 \u0916\u0940\u0902\u091a\u0947\u0902 \u0914\u0930 \u091b\u094b\u0921\u093c\u0947\u0902"
+        : EN_DECRYPT_DEFAULTS.dropStrong;
     }
 
     const dropSmall = dec.querySelector(".dropzone small");
     if (dropSmall) {
-      dropSmall.textContent = "\u0915\u0947\u0935\u0932 .enc \u092b\u093c\u093e\u0907\u0932\u0947\u0902 \u2022 \u090f\u0915\u093e\u0927\u093f\u0915 \u091a\u092f\u0928 \u0938\u092e\u0930\u094d\u0925\u093f\u0924";
+      dropSmall.textContent = isHi
+        ? "\u0915\u0947\u0935\u0932 .enc \u092b\u093c\u093e\u0907\u0932\u0947\u0902 \u2022 \u090f\u0915\u093e\u0927\u093f\u0915 \u091a\u092f\u0928 \u0938\u092e\u0930\u094d\u0925\u093f\u0924"
+        : EN_DECRYPT_DEFAULTS.dropSmall;
     }
 
     const clearBtn = dec.querySelector("button.clear, [data-target='dec'].clear");
     if (clearBtn) {
-      clearBtn.textContent = "\u0938\u092d\u0940 \u0938\u093e\u092b\u093c \u0915\u0930\u0947\u0902";
+      clearBtn.textContent = isHi
+        ? "\u0938\u092d\u0940 \u0938\u093e\u092b\u093c \u0915\u0930\u0947\u0902"
+        : EN_DECRYPT_DEFAULTS.clearBtn;
     }
 
     const h2 = dec.querySelector("h2");
     if (h2) {
-      h2.textContent = "\u092b\u093c\u093e\u0907\u0932\u0947\u0902 \u0921\u093f\u0915\u094d\u0930\u093f\u092a\u094d\u091f \u0915\u0930\u0947\u0902";
+      h2.textContent = isHi
+        ? "\u092b\u093c\u093e\u0907\u0932\u0947\u0902 \u0921\u093f\u0915\u094d\u0930\u093f\u092a\u094d\u091f \u0915\u0930\u0947\u0902"
+        : EN_DECRYPT_DEFAULTS.heading;
     }
 
     const passLabel = dec.querySelector('label[for="dec-password"]');
     if (passLabel) {
-      passLabel.textContent = "\u0921\u093f\u0915\u094d\u0930\u093f\u092a\u094d\u0936\u0928 \u092a\u093e\u0938\u0935\u0930\u094d\u0921";
+      passLabel.textContent = isHi
+        ? "\u0921\u093f\u0915\u094d\u0930\u093f\u092a\u094d\u0936\u0928 \u092a\u093e\u0938\u0935\u0930\u094d\u0921"
+        : EN_DECRYPT_DEFAULTS.passLabel;
     }
 
     const decBtn = dec.querySelector("#decrypt-btn");
     if (decBtn) {
-      decBtn.textContent = "\uD83D\uDD13 \u0921\u093f\u0915\u094d\u0930\u093f\u092a\u094d\u091f \u0914\u0930 \u0921\u093e\u0909\u0928\u0932\u094b\u0921 \u0915\u0930\u0947\u0902";
+      decBtn.textContent = isHi
+        ? "\uD83D\uDD13 \u0921\u093f\u0915\u094d\u0930\u093f\u092a\u094d\u091f \u0914\u0930 \u0921\u093e\u0909\u0928\u0932\u094b\u0921 \u0915\u0930\u0947\u0902"
+        : EN_DECRYPT_DEFAULTS.decryptBtn;
     }
   }
 
