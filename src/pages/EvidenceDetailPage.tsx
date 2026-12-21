@@ -291,6 +291,7 @@ export function EvidenceDetailPage() {
 }
 
 function BackButton() {
+  const { lang } = usePreferences();
   return (
     <button
       onClick={() => navigate({ name: 'dashboard' })}
