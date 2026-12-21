@@ -23,7 +23,7 @@ export function InvestigatorPage() {
           <EmptyState
             icon={<ShieldAlert className="w-6 h-6 text-danger-400" />}
             title={lang === 'hi' ? '\u091c\u093e\u0901\u091a\u0915\u0930\u094d\u0924\u093e \u090f\u0915\u094d\u0938\u0947\u0938 \u0906\u0935\u0936\u094d\u092f\u0915' : 'Investigator access required'}
-            description="This area is restricted to accounts with the investigator role. Your account does not have that role. Investigator access must be granted by an administrator — it cannot be self-assigned."
+            description={t("This area is restricted to accounts with the investigator role. Your account does not have that role. Investigator access must be granted by an administrator — it cannot be self-assigned.", "\u092f\u0939 \u0915\u094d\u0937\u0947\u0924\u094d\u0930 \u091c\u093e\u0901\u091a\u0915\u0930\u094d\u0924\u093e \u092d\u0942\u092e\u093f\u0915\u093e \u0935\u093e\u0932\u0947 \u0916\u093e\u0924\u094b\u0902 \u0915\u0947 \u0932\u093f\u090f \u0938\u0940\u092e\u093f\u0924 \u0939\u0948\u0964 \u0905\u0928\u0941\u092e\u0924\u093f \u092a\u094d\u0930\u0936\u093e\u0938\u0915 \u0926\u094d\u0935\u093e\u0930\u093e \u0939\u0940 \u0926\u0940 \u091c\u093e \u0938\u0915\u0924\u0940 \u0939\u0948\u0964")}
           />
         </div>
       </div>
@@ -230,7 +230,7 @@ function AssignedEvidence() {
           <EmptyState
             icon={<Search className="w-6 h-6 text-accent-400" />}
             title={lang === 'hi' ? '\u0905\u092d\u0940 \u0915\u094b\u0908 \u0938\u093e\u0915\u094d\u0937\u094d\u092f \u0938\u094c\u0902\u092a\u093e \u0928\u0939\u0940\u0902 \u0917\u092f\u093e \u0939\u0948' : 'No assigned evidence yet'}
-            description="When an administrator assigns evidence to an investigator account, it will appear here. Assignments are recorded in the immutable audit trail."
+            description={t("When an administrator assigns evidence to an investigator account, it will appear here. Assignments are recorded in the immutable audit trail.", "\u091c\u092c \u092a\u094d\u0930\u0936\u093e\u0938\u0915 \u0915\u093f\u0938\u0940 \u091c\u093e\u0901\u091a\u0915\u0930\u094d\u0924\u093e \u0915\u094b \u0938\u093e\u0915\u094d\u0937\u094d\u092f \u0938\u094c\u0902\u092a\u0924\u093e \u0939\u0948, \u0924\u094b \u0935\u0939 \u092f\u0939\u093e\u0902 \u0926\u093f\u0916\u0947\u0917\u093e\u0964")}
           />
         </div>
       ) : (

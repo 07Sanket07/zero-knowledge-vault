@@ -249,10 +249,10 @@ export function EvidenceDetailPage() {
                 ? `${record.gps_lat.toFixed(6)}, ${record.gps_lng.toFixed(6)}${
                     record.gps_accuracy ? ` (±${record.gps_accuracy.toFixed(0)} m)` : ''
                   }`
-                : 'Not recorded'
+                : (lang === 'hi' ? '\u0926\u0930\u094d\u091c \u0928\u0939\u0940\u0902' : 'Not recorded')
             }
           />
-          <Row label={lang === 'hi' ? 'GPS \u0938\u094d\u0925\u093f\u0924\u093f' : 'GPS status'} value={record.gps_status ?? '—'} />
+          <Row label={lang === 'hi' ? 'GPS \u0938\u094d\u0915\u094d\u0930\u093f\u092f\u0924\u093e / \u0938\u094d\u0925\u093f\u0924\u093f' : 'GPS status'} value={record.gps_status ?? '—'} />
         </Section>
       </div>
 
@@ -273,7 +273,7 @@ export function EvidenceDetailPage() {
                     <Badge variant="danger">{lang === 'hi' ? '\u0939\u0938\u094d\u0924\u093e\u0915\u094d\u0937\u0930 \u0905\u092e\u093e\u0928\u094d\u092f' : 'signature invalid'}</Badge>
                   )}
                 </div>
-                {Object.keys(ev.event_details).length > 0 && (
+                {ev.event_details && typeof ev.event_details === 'object' && Object.keys(ev.event_details).length > 0 && (
                   <p className="text-xs text-ink-500 mt-1 font-mono break-all">
                     {JSON.stringify(ev.event_details)}
                   </p>
