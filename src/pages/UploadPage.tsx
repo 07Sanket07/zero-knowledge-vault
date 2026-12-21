@@ -166,7 +166,7 @@ const [done, setDone] = useState<DoneInfo | null>(null);
       setDone({ evidenceId: fnBody.record.evidence_id, recordId: fnBody.record.id });
       setPhase('done');
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Something went wrong during upload.');
+      setError(err instanceof Error ? err.message : (lang === 'hi' ? '\u0905\u092a\u0932\u094b\u0921 \u0915\u0947 \u0926\u094c\u0930\u093e\u0928 \u0915\u0941\u091b \u0917\u0932\u0924 \u0939\u0941\u0906\u0964' : 'Something went wrong during upload.'));
       setPhase('select');
     }
   };

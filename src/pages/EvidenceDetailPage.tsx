@@ -147,7 +147,7 @@ export function EvidenceDetailPage() {
       notify('success', 'Encrypted file downloaded. Verification can check its integrity.');
       load();
     } catch (err) {
-      notify('error', err instanceof Error ? err.message : 'Download failed.');
+      notify('error', err instanceof Error ? err.message : (lang === 'hi' ? '\u0921\u093e\u0909\u0928\u0932\u094b\u0921 \u0935\u093f\u092b\u0932 \u0939\u0941\u0906\u0964' : 'Download failed.'));
     } finally {
       setDownloading(false);
     }

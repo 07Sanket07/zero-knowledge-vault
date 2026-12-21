@@ -251,7 +251,7 @@ export function VerifyPage() {
       }
       load();
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Verification failed.');
+      setError(err instanceof Error ? err.message : (lang === 'hi' ? '\u0938\u0924\u094d\u092f\u093e\u092a\u0928 \u0935\u093f\u092b\u0932 \u0939\u0941\u0906\u0964' : 'Verification failed.'));
     } finally {
       setRunning(false);
     }
