@@ -395,3 +395,7 @@ button.secondary:hover, .btn-secondary:hover, #clearBtn:hover {
   box-shadow: 0 6px 16px -6px rgba(15, 23, 42, 0.18) !important;
 }
 /* === End ZK Vault Micro-Interactions === */
+
+.zkv-file-picker{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap}
+.zkv-sr-file{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.zkv-file-status{font-size:.9rem;opacity:.85}

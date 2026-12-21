@@ -23,6 +23,8 @@ $('#theme').onclick=()=>{document.body.classList.toggle('dark');localStorage.set
 // === Sync Theme & Language from Parent Forensic Vault Header ===
 (function () {
   const HI_MAP = [
+    ["Choose File", "फ़ाइल चुनें"],
+    ["No file chosen", "कोई फ़ाइल नहीं चुनी गई"],
     ["Your password and file contents never leave this device. A unique random key encrypts each file, and that key is protected by your password or a recipient’s RSA public key.", "आपका पासवर्ड और फ़ाइल की सामग्री कभी भी इस डिवाइस से बाहर नहीं जाती। एक अनूठी रैंडम कुंजी प्रत्येक फ़ाइल को एन्क्रिप्ट करती है, और वह कुंजी आपके पासवर्ड या प्राप्तकर्ता की RSA पब्लिक कुंजी से सुरक्षित रहती है।"],
     ["Your password and file contents never leave this device. A unique random key encrypts each file, and that key is protected by your password or a recipient's RSA public key.", "आपका पासवर्ड और फ़ाइल की सामग्री कभी भी इस डिवाइस से बाहर नहीं जाती। एक अनूठी रैंडम कुंजी प्रत्येक फ़ाइल को एन्क्रिप्ट करती है, और वह कुंजी आपके पासवर्ड या प्राप्तकर्ता की RSA पब्लिक कुंजी से सुरक्षित रहती है।"],
     ["No. Upload only the downloaded .enc file; decrypt it locally when needed.", "नहीं। केवल डाउनलोड की गई .enc फ़ाइल अपलोड करें; ज़रूरत पड़ने पर इसे लोकली डिक्रिप्ट करें।"],
@@ -255,4 +257,38 @@ $('#theme').onclick=()=>{document.body.classList.toggle('dark');localStorage.set
     (localStorage.getItem("zkv-dark") === "false" ? "light" : "dark");
   const initLang = localStorage.getItem("vault_lang") || "en";
   applyPrefs(initTheme, initLang);
+})();
+
+
+(function bindLocalizedFilePickers(){
+  const labels = {
+    en: { choose: 'Choose File', empty: 'No file chosen' },
+    hi: { choose: 'फ़ाइल चुनें', empty: 'कोई फ़ाइल नहीं चुनी गई' },
+  };
+  document.querySelectorAll('input[type="file"]').forEach((input) => {
+    if (input.dataset.zkvPickerBound) return;
+    input.dataset.zkvPickerBound = '1';
+    const wrap = document.createElement('span');
+    wrap.className = 'zkv-file-picker';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'secondary zkv-file-btn';
+    const status = document.createElement('span');
+    status.className = 'zkv-file-status';
+    const sync = () => {
+      const lang = document.documentElement.getAttribute('lang') === 'hi' ? 'hi' : 'en';
+      btn.textContent = labels[lang].choose;
+      const f = input.files && input.files[0];
+      status.textContent = f ? f.name : labels[lang].empty;
+    };
+    btn.addEventListener('click', () => input.click());
+    input.addEventListener('change', sync);
+    input.parentNode.insertBefore(wrap, input);
+    wrap.append(btn, status);
+    input.classList.add('zkv-sr-file');
+    wrap.appendChild(input);
+    const mo = new MutationObserver(sync);
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    sync();
+  });
 })();
