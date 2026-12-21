@@ -106,15 +106,18 @@ export function EvidenceDetailPage() {
         a.remove();
         URL.revokeObjectURL(url);
 
-        await supabase.from('audit_events').insert({
-          evidence_id: record.evidence_id,
-          actor_id: session.user.id,
-          event_type: 'accessed',
-          event_details: {
+        const { error: auditErr } = await supabase.rpc('record_audit_event', {
+          p_evidence_id: record.evidence_id,
+          p_event_type: 'accessed',
+          p_event_details: {
             action: 'forensic_certificate_exported',
             exported_by: session.user.email,
           },
+          p_actor_id: session.user.id,
         });
+        if (auditErr) {
+          notify('error', `Certificate exported, but audit log failed: ${auditErr.message}`);
+        }
 
         notify('success', 'Downloaded Forensic Evidence Certificate (JSON). Ciphertext remains local-only.');
         load();

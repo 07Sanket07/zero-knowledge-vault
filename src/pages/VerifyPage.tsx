@@ -233,16 +233,19 @@ export function VerifyPage() {
         }
         setRecord({ ...record, status: 'verified' });
 
-        await supabase.from('audit_events').insert({
-          evidence_id: record.evidence_id,
-          actor_id: session.user.id,
-          event_type: 'hash_verified',
-          event_details: {
+        const { error: auditErr } = await supabase.rpc('record_audit_event', {
+          p_evidence_id: record.evidence_id,
+          p_event_type: 'hash_verified',
+          p_event_details: {
             verified_by: session.user.email,
             local_file_checked: Boolean(localEncFile),
             encrypted_sha256: record.encrypted_sha256,
           },
+          p_actor_id: session.user.id,
         });
+        if (auditErr) {
+          notify('error', `Verified, but audit log failed: ${auditErr.message}`);
+        }
       }
       if (allPassed) {
         notify('success', 'All verification checks passed.');
