@@ -240,7 +240,13 @@ $('#theme').onclick=()=>{document.body.classList.toggle('dark');localStorage.set
   window.addEventListener("message", (event) => {
     if (event.origin !== window.location.origin) return;
     if (event.data && event.data.type === "ZKV_PREFS") {
-      applyPrefs(event.data.theme, event.data.lang);
+      const currentTheme = document.documentElement.getAttribute("data-theme") || "dark";
+      const currentLang = document.documentElement.getAttribute("lang") || "en";
+      const nextTheme = event.data.theme === "light" || event.data.theme === "dark" ? event.data.theme : currentTheme;
+      const nextLang = event.data.lang === "hi" || event.data.lang === "en" ? event.data.lang : currentLang;
+      localStorage.setItem("vault_theme", nextTheme);
+      localStorage.setItem("vault_lang", nextLang);
+      applyPrefs(nextTheme, nextLang);
     }
   });
 
