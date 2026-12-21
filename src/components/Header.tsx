@@ -98,7 +98,7 @@ export function Header() {
             <button
               onClick={toggleLang}
               className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-ink-700 bg-ink-800/70 text-xs font-medium text-ink-200 hover:border-accent-400 transition-colors"
-              title="Switch Language (English / Hindi)"
+              title={t("Switch Language (English / Hindi)", "\u092d\u093e\u0937\u093e \u092c\u0926\u0932\u0947\u0902 (\u0905\u0902\u0917\u094d\u0930\u0947\u091c\u0940 / \u0939\u093f\u0902\u0926\u0940)")}
             >
               <Languages className="w-3.5 h-3.5 text-accent-400" />
               <span>{lang === 'en' ? 'हिं' : 'EN'}</span>
@@ -108,7 +108,7 @@ export function Header() {
             <button
               onClick={toggleTheme}
               className="p-2 rounded-lg border border-ink-700 bg-ink-800/70 text-ink-200 hover:border-accent-400 transition-colors"
-              title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+              title={theme === 'dark' ? t('Switch to Light Mode', '\u0932\u093e\u0907\u091f \u092e\u094b\u0921 \u092e\u0947\u0902 \u092c\u0926\u0932\u0947\u0902') : t('Switch to Dark Mode', '\u0921\u093e\u0930\u094d\u0915 \u092e\u094b\u0921 \u092e\u0947\u0902 \u092c\u0926\u0932\u0947\u0902')}
               aria-label="Toggle theme"
             >
               {theme === 'dark' ? (
