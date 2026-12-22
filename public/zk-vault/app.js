@@ -265,6 +265,31 @@ $('#theme').onclick=()=>{document.body.classList.toggle('dark');localStorage.set
     en: { choose: 'Choose File', empty: 'No file chosen' },
     hi: { choose: 'फ़ाइल चुनें', empty: 'कोई फ़ाइल नहीं चुनी गई' },
   };
+  const getLang = () => {
+    const htmlLang = document.documentElement.getAttribute('lang');
+    if (htmlLang === 'hi' || htmlLang === 'en') return htmlLang;
+    try {
+      const prefs = JSON.parse(localStorage.getItem('ZKV_PREFS') || '{}');
+      if (prefs.lang === 'hi') return 'hi';
+    } catch {}
+    return localStorage.getItem('vault_lang') === 'hi' ? 'hi' : 'en';
+  };
+
+  const syncAll = () => {
+    const lang = getLang();
+    document.querySelectorAll('.zkv-file-picker').forEach((wrap) => {
+      const input = wrap.querySelector('input[type="file"]');
+      const btn = wrap.querySelector('.zkv-file-btn');
+      const status = wrap.querySelector('.zkv-file-status');
+      if (!input || !btn || !status) return;
+      btn.textContent = labels[lang].choose;
+      const filesList = input.files ? Array.from(input.files) : [];
+      status.textContent = filesList.length
+        ? (filesList.length > 1 ? `${filesList.length} files` : filesList[0].name)
+        : labels[lang].empty;
+    });
+  };
+
   document.querySelectorAll('input[type="file"]').forEach((input) => {
     if (input.dataset.zkvPickerBound) return;
     input.dataset.zkvPickerBound = '1';
@@ -275,20 +300,28 @@ $('#theme').onclick=()=>{document.body.classList.toggle('dark');localStorage.set
     btn.className = 'secondary zkv-file-btn';
     const status = document.createElement('span');
     status.className = 'zkv-file-status';
-    const sync = () => {
-      const lang = document.documentElement.getAttribute('lang') === 'hi' ? 'hi' : 'en';
-      btn.textContent = labels[lang].choose;
-      const f = input.files && input.files[0];
-      status.textContent = f ? f.name : labels[lang].empty;
-    };
-    btn.addEventListener('click', () => input.click());
-    input.addEventListener('change', sync);
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      input.click();
+    });
+    input.addEventListener('change', syncAll);
     input.parentNode.insertBefore(wrap, input);
     wrap.append(btn, status);
     input.classList.add('zkv-sr-file');
     wrap.appendChild(input);
-    const mo = new MutationObserver(sync);
-    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
-    sync();
   });
+
+  // Re-run whenever tabs are clicked, postMessage prefs arrive, or DOM mutates
+  document.querySelectorAll('[data-tab], .tab, button').forEach((el) => {
+    if (el.dataset.zkvTabSync) return;
+    el.dataset.zkvTabSync = '1';
+    el.addEventListener('click', () => setTimeout(syncAll, 0));
+  });
+  window.addEventListener('message', (ev) => {
+    if (ev.data && ev.data.type === 'ZKV_PREFS') setTimeout(syncAll, 0);
+  });
+  const mo = new MutationObserver(syncAll);
+  mo.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  syncAll();
 })();

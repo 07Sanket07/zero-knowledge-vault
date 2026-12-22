@@ -399,3 +399,6 @@ button.secondary:hover, .btn-secondary:hover, #clearBtn:hover {
 .zkv-file-picker{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap}
 .zkv-sr-file{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 .zkv-file-status{font-size:.9rem;opacity:.85}
+
+.dropzone .zkv-file-picker{margin-top:8px}
+.zkv-file-btn{cursor:pointer}
