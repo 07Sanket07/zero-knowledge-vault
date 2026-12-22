@@ -24,48 +24,48 @@ $('#theme').onclick=()=>{document.body.classList.toggle('dark');localStorage.set
 (function () {
   const HI_MAP = [
     ["Choose File", "फ़ाइल चुनें"],
-    ["No file chosen", "कोई फ़ाइल नहीं चुनी गई"],
-    ["Your password and file contents never leave this device. A unique random key encrypts each file, and that key is protected by your password or a recipient’s RSA public key.", "आपका पासवर्ड और फ़ाइल की सामग्री कभी भी इस डिवाइस से बाहर नहीं जाती। एक अनूठी रैंडम कुंजी प्रत्येक फ़ाइल को एन्क्रिप्ट करती है, और वह कुंजी आपके पासवर्ड या प्राप्तकर्ता की RSA पब्लिक कुंजी से सुरक्षित रहती है।"],
-    ["Your password and file contents never leave this device. A unique random key encrypts each file, and that key is protected by your password or a recipient's RSA public key.", "आपका पासवर्ड और फ़ाइल की सामग्री कभी भी इस डिवाइस से बाहर नहीं जाती। एक अनूठी रैंडम कुंजी प्रत्येक फ़ाइल को एन्क्रिप्ट करती है, और वह कुंजी आपके पासवर्ड या प्राप्तकर्ता की RSA पब्लिक कुंजी से सुरक्षित रहती है।"],
-    ["No. Upload only the downloaded .enc file; decrypt it locally when needed.", "नहीं। केवल डाउनलोड की गई .enc फ़ाइल अपलोड करें; ज़रूरत पड़ने पर इसे लोकली डिक्रिप्ट करें।"],
+    ["No file chosen", "कोोई फ़ाइल नहीं चुनी गई"],
+    ["Your password and file contents never leave this device. A unique random key encrypts each file, and that key is protected by your password or a recipient’s RSA public key.", "आपकोीा पासवर्ड और फ़ाइल कोी सामग्री कोभी भी इस डिवाइस से बाहर नहीं जातोी। एको अनूठी रैंडम कोुंजी प्रतो्याेको फ़ाइल कोो एन्को्रिप्ट कोरतोाी है, और वह कोुंजी आपकोीे पासवर्ड याा प्राप्तोकोर्तोा कोी RSA पब्लिको कोुंजी से सुरको्षितो रहोतोीी है।"],
+    ["Your password and file contents never leave this device. A unique random key encrypts each file, and that key is protected by your password or a recipient's RSA public key.", "आपकोीा पासवर्ड और फ़ाइल कोी सामग्री कोभी भी इस डिवाइस से बाहर नहीं जातोी। एको अनूठी रैंडम कोुंजी प्रतो्याेको फ़ाइल कोो एन्को्रिप्ट कोरतोाी है, और वह कोुंजी आपकोीे पासवर्ड याा प्राप्तोकोर्तोा कोी RSA पब्लिको कोुंजी से सुरको्षितो रहोतोीी है।"],
+    ["No. Upload only the downloaded .enc file; decrypt it locally when needed.", "नहीं। कोेवल डाउनलोड कोी गई .enc फ़ाइल अपलोड कोरें; ज़रूरतो पड़ने पर इसे लोकोली डिको्रिप्ट कोरें।"],
     // Longest full phrases FIRST
-    ["How it works: Your files are encrypted 100% in your browser using AES-256-GCM. The encrypted output can be safely uploaded to Google Drive, AWS, Azure, Dropbox, or any cloud service. No data is sent to our servers.", "यह कैसे काम करता है: आपकी फ़ाइलें AES-256-GCM का उपयोग करके आपके ब्राउज़र में 100% एन्क्रिप्ट होती हैं। एन्क्रिप्टेड आउटपुट को Google Drive, AWS, Azure, Dropbox या किसी भी क्लाउड सेवा पर सुरक्षित रूप से अपलोड किया जा सकता है। हमारे सर्वर पर कोई डेटा नहीं भेजा जाता है।"],
-    ["If you lose your password, your encrypted files cannot be recovered. This ensures true zero-knowledge privacy.", "यदि आप अपना पासवर्ड भूल जाते हैं, तो आपकी एन्क्रिप्टेड फ़ाइलें वापस नहीं लाई जा सकतीं। यह सच्ची ज़ीरो-नॉलेज गोपनीयता सुनिश्चित करता है।"],
-    ["AES-256-GCM • PBKDF2-HMAC-SHA256 (600,000 iterations) • 96-bit Random IV • SHA-256 Integrity", "AES-256-GCM • PBKDF2-HMAC-SHA256 (600,000 इटरेशन) • 96-बिट रैंडम IV • SHA-256 अखंडता"],
-    ["Remember this password! Without it, your files cannot be decrypted.", "इस पासवर्ड को याद रखें! इसके बिना आपकी फ़ाइलें डिक्रिप्ट नहीं की जा सकतीं।"],
-    ["Check the tamper-evident SHA-256 audit hash without exposing any data.", "कोई भी डेटा उजागर किए बिना छेड़छाड़-रोधी SHA-256 ऑडिट हैश जांचें।"],
-    ["Protected in your browser before a download begins.", "डाउनलोड शुरू होने से पहले आपके ब्राउज़र में सुरक्षित।"],
-    ["Supports any file type • Any size • Multiple files", "किसी भी फ़ाइल प्रकार का समर्थन • कोई भी आकार • एकाधिक फ़ाइलें"],
-    ["Drag & drop files here or click to browse", "फ़ाइलें यहाँ खींचकर छोड़ें या ब्राउज़ करने के लिए क्लिक करें"],
-    ["Enter a strong password (min 12 characters)", "एक मज़बूत पासवर्ड दर्ज करें (कम से कम 12 अक्षर)"],
-    ["Drop .enc file to verify integrity", "अखंडता सत्यापित करने के लिए .enc फ़ाइल यहाँ छोड़ें"],
-    ["How does zero-knowledge encryption work?", "ज़ीरो-नॉलेज एन्क्रिप्शन कैसे काम करता है?"],
-    ["Can my cloud provider read my files?", "क्या मेरा क्लाउड प्रदाता मेरी फ़ाइलें पढ़ सकता है?"],
-    ["One encrypted vault file", "एक एन्क्रिप्टेड वॉल्ट फ़ाइल"],
-    ["Verify encrypted file", "एन्क्रिप्टेड फ़ाइल सत्यापित करें"],
+    ["How it works: Your files are encrypted 100% in your browser using AES-256-GCM. The encrypted output can be safely uploaded to Google Drive, AWS, Azure, Dropbox, or any cloud service. No data is sent to our servers.", "याह कोैसे कोाम कोरतोाा है: आपकोीी फ़ाइलें AES-256-GCM कोा उपयाोग कोरकोे आपकोीे ब्राउज़र में 100% एन्को्रिप्ट होतोी हैं। एन्को्रिप्टेड आउटपुट कोो Google Drive, AWS, Azure, Dropbox याा कोिसी भी को्लाउड सेवा पर सुरको्षितो रूप से अपलोड कोियाा जा सकोतोा है। हमारे सर्वर पर कोोई डेटा नहीं भेजा जातोा है।"],
+    ["If you lose your password, your encrypted files cannot be recovered. This ensures true zero-knowledge privacy.", "यादिि आप अपनाा पासवर्ड भूल जातोे हैं, तोो आपकोीी एन्को्रिप्टेड फ़ाइलें वापस नहीं लाई जा सकोतोीं। याह सच्ची ज़ीरो-नॉलेज गोपनीयातोा सुनिश्चितो कोरतोाा है।"],
+    ["AES-256-GCM • PBKDF2-HMAC-SHA256 (600,000 iterations) • 96-bit Random IV • SHA-256 Integrity", "AES-256-GCM • PBKDF2-HMAC-SHA256 (600,000 इटरेशन) • 96-बिट रैंडम IV • SHA-256 अखंडतोा"],
+    ["Remember this password! Without it, your files cannot be decrypted.", "इस पासवर्ड कोो यााद रखें! इसकोे बिना आपकोीी फ़ाइलें डिको्रिप्ट नहीं कोी जा सकोतोीं।"],
+    ["Check the tamper-evident SHA-256 audit hash without exposing any data.", "कोोई भी डेटा उजागर कोिए बिना छेड़छाड़-रोधी SHA-256 ऑडिट हैश जांचें।"],
+    ["Protected in your browser before a download begins.", "डाउनलोड शुरू होने से पहले आपकोीे ब्राउज़र में सुरको्षितो।"],
+    ["Supports any file type • Any size • Multiple files", "कोिसी भी फ़ाइल प्रकोार कोा समर्थन • कोोई भी आकोार • एकोाधिको फ़ाइलें"],
+    ["Drag & drop files here or click to browse", "फ़ाइलें याहाँ खींचकोर छोड़ें याा ब्राउज़ कोरने कोे लिए को्लिको कोरें"],
+    ["Enter a strong password (min 12 characters)", "एको मज़बूतो पासवर्ड दर्ज कोरें (कोम से कोम 12 अको्षर)"],
+    ["Drop .enc file to verify integrity", "अखंडतोा सतो्याापितो कोरने कोे लिए .enc फ़ाइल याहाँ छोड़ें"],
+    ["How does zero-knowledge encryption work?", "ज़ीरो-नॉलेज एन्को्रिप्शन कोैसे कोाम कोरतोाा है?"],
+    ["Can my cloud provider read my files?", "को्यााा मेरीा को्लाउड प्रदातोा मेरीी फ़ाइलें पढ़ सकोतोा है?"],
+    ["One encrypted vault file", "एको एन्को्रिप्टेड वॉल्ट फ़ाइल"],
+    ["Verify encrypted file", "एन्को्रिप्टेड फ़ाइल सतो्याापितो कोरें"],
     ["Zero-Knowledge Vault", "ज़ीरो-नॉलेज वॉल्ट"],
-    ["Encryption password", "एन्क्रिप्शन पासवर्ड"],
-    ["Decryption password", "डिक्रिप्शन पासवर्ड"],
-    ["Server knows nothing", "सर्वर कुछ नहीं जानता"],
+    ["Encryption password", "एन्को्रिप्शन पासवर्ड"],
+    ["Decryption password", "डिको्रिप्शन पासवर्ड"],
+    ["Server knows nothing", "सर्वर कोुछ नहीं जानतोा"],
     ["Choose a password", "पासवर्ड चुनें"],
-    ["Client-Side Only", "केवल क्लाइंट-साइड"],
-    ["Encrypt locally", "लोकली एन्क्रिप्ट करें"],
-    ["Upload anywhere", "कहीं भी अपलोड करें"],
-    ["Verify integrity", "अखंडता सत्यापित करें"],
-    ["Encrypt files", "फ़ाइलें एन्क्रिप्ट करें"],
-    ["Decrypt files", "फ़ाइलें डिक्रिप्ट करें"],
-    ["Key Pair Mode", "की-पेयर मोड"],
-    ["Last activity:", "अंतिम गतिविधि:"],
-    ["Drop files here", "फ़ाइलें यहाँ छोड़ें"],
+    ["Client-Side Only", "कोेवल को्लाइंट-साइड"],
+    ["Encrypt locally", "लोकोली एन्को्रिप्ट कोरें"],
+    ["Upload anywhere", "कोहीं भी अपलोड कोरें"],
+    ["Verify integrity", "अखंडतोा सतो्याापितो कोरें"],
+    ["Encrypt files", "फ़ाइलें एन्को्रिप्ट कोरें"],
+    ["Decrypt files", "फ़ाइलें डिको्रिप्ट कोरें"],
+    ["Key Pair Mode", "कोी-पेयार मोड"],
+    ["Last activity:", "अंतोिम गतोिविधि:"],
+    ["Drop files here", "फ़ाइलें याहाँ छोड़ें"],
     ["Select file", "फ़ाइल चुनें"],
-    ["encryption", "एन्क्रिप्शन"],
-    ["encrypted", "एन्क्रिप्टेड"],
-    ["decryption", "डिक्रिप्शन"],
-    ["decrypted", "डिक्रिप्टेड"],
-    ["Support", "सहायता"],
-    ["Encrypt", "एन्क्रिप्ट"],
-    ["Decrypt", "डिक्रिप्ट"],
-    ["Verify", "सत्यापित करें"],
+    ["encryption", "एन्को्रिप्शन"],
+    ["encrypted", "एन्को्रिप्टेड"],
+    ["decryption", "डिको्रिप्शन"],
+    ["decrypted", "डिको्रिप्टेड"],
+    ["Support", "सहायातोा"],
+    ["Encrypt", "एन्को्रिप्ट"],
+    ["Decrypt", "डिको्रिप्ट"],
+    ["Verify", "सतो्याापितो कोरें"],
     ["Password", "पासवर्ड"],
     ["Download", "डाउनलोड"],
   ];
@@ -89,19 +89,19 @@ $('#theme').onclick=()=>{document.body.classList.toggle('dark');localStorage.set
     for (const [en, hi] of HI_PHRASE_OVERRIDES) {
       if (norm.toLowerCase() === en.toLowerCase()) return hi;
     }
-    if (/password.*encryption|पासवर्ड.*एन्क्रिप्शन|पसवर.*एन.*क.*रप/i.test(norm)) {
+    if (/password.*encryption|पासवर्ड.*एन्को्रिप्शन|पसवर.*एन.*को.*रप/i.test(norm)) {
       return "\u090f\u0928\u094d\u0915\u094d\u0930\u093f\u092a\u094d\u0936\u0928 \u0915\u0947 \u0932\u093f\u090f \u0909\u092a\u092f\u094b\u0917 \u0915\u093f\u092f\u093e \u0917\u092f\u093e \u092a\u093e\u0938\u0935\u0930\u094d\u0921 \u0926\u0930\u094d\u091c \u0915\u0930\u0947\u0902";
     }
-    if (/private key.*\.key|नज कुंज/i.test(norm)) {
+    if (/private key.*\.key|नज कोुंज/i.test(norm)) {
       return "\u0928\u093f\u091c\u0940 \u0915\u0941\u0902\u091c\u0940 (.key, \u0915\u0941\u0902\u091c\u0940-\u092f\u0941\u0917\u094d\u092e \u092b\u093c\u093e\u0907\u0932\u094b\u0902 \u0915\u0947 \u0932\u093f\u090f)";
     }
-    if (/drag.*drop.*\.enc|फ़इलें यहँ खंचें/i.test(norm)) {
+    if (/drag.*drop.*\.enc|फ़ाइलें याहाँ खंचें/i.test(norm)) {
       return ".enc \u092b\u093c\u093e\u0907\u0932\u0947\u0902 \u092f\u0939\u093e\u0901 \u0916\u0940\u0902\u091a\u0947\u0902 \u0914\u0930 \u091b\u094b\u0921\u093c\u0947\u0902";
     }
-    if (/multiple selection supported|एकधक चयन समर्थत/i.test(norm)) {
+    if (/multiple selection supported|एकोाधिको चयान समर्थतो/i.test(norm)) {
       return "\u0915\u0947\u0935\u0932 .enc \u092b\u093c\u093e\u0907\u0932\u0947\u0902 \u2022 \u090f\u0915\u093e\u0927\u093f\u0915 \u091a\u092f\u0928 \u0938\u092e\u0930\u094d\u0925\u093f\u0924";
     }
-    if (/^clear all$|^सभ सफ़ करें$/i.test(norm)) {
+    if (/^clear all$|^सभ सफ़ कोरें$/i.test(norm)) {
       return "\u0938\u092d\u0940 \u0938\u093e\u092b\u093c \u0915\u0930\u0947\u0902";
     }
 
@@ -237,6 +237,7 @@ $('#theme').onclick=()=>{document.body.classList.toggle('dark');localStorage.set
       el.setAttribute("placeholder", lang === "hi" ? translateString(base, "hi") : base);
     });
     applyDecryptHindiOverrides(lang);
+    if (typeof window.__zkvSyncFilePickers === 'function') window.__zkvSyncFilePickers();
   }
 
   window.addEventListener("message", (event) => {
@@ -263,7 +264,7 @@ $('#theme').onclick=()=>{document.body.classList.toggle('dark');localStorage.set
 (function bindLocalizedFilePickers(){
   const labels = {
     en: { choose: 'Choose File', empty: 'No file chosen' },
-    hi: { choose: 'फ़ाइल चुनें', empty: 'कोई फ़ाइल नहीं चुनी गई' },
+    hi: { choose: '\u092b\u093c\u093e\u0907\u0932 \u091a\u0941\u0928\u0947\u0902', empty: '\u0915\u094b\u0908 \u092b\u093c\u093e\u0907\u0932 \u0928\u0939\u0940\u0902 \u091a\u0941\u0928\u0940 \u0917\u0908' },
   };
   const getLang = () => {
     const htmlLang = document.documentElement.getAttribute('lang');
@@ -285,7 +286,7 @@ $('#theme').onclick=()=>{document.body.classList.toggle('dark');localStorage.set
       btn.textContent = labels[lang].choose;
       const filesList = input.files ? Array.from(input.files) : [];
       status.textContent = filesList.length
-        ? (filesList.length > 1 ? `${filesList.length} files` : filesList[0].name)
+        ? (filesList.length > 1 ? lang === 'hi' ? `${filesList.length} फ़ाइलें` : `${filesList.length} files` : filesList[0].name)
         : labels[lang].empty;
     });
   };
@@ -321,6 +322,7 @@ $('#theme').onclick=()=>{document.body.classList.toggle('dark');localStorage.set
   window.addEventListener('message', (ev) => {
     if (ev.data && ev.data.type === 'ZKV_PREFS') setTimeout(syncAll, 0);
   });
+  window.__zkvSyncFilePickers = syncAll;
   const mo = new MutationObserver(syncAll);
   mo.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   syncAll();
