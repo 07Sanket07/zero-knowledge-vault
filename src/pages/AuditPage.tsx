@@ -62,7 +62,7 @@ export function AuditPage() {
 
   return (
     <div className="animate-zk-fade-up max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <h1 className="text-2xl font-semibold text-ink-100 mb-1">{t("Audit trail", "ऑडिट ट्रेल")}</h1>
+      <h1 className="text-2xl font-semibold text-ink-100 mb-1">{t("Audit trail", "\u0911\u0921\u093f\u091f \u091f\u094d\u0930\u0947\u0932")}</h1>
       <p className="text-sm text-ink-500 mb-8">
         {lang === 'hi'
           ? '\u091c\u093f\u0928 \u0938\u093e\u0915\u094d\u0937\u094d\u092f\u094b\u0902 \u0915\u0947 \u0938\u094d\u0935\u093e\u092e\u0940 \u0906\u092a \u0939\u0948\u0902 \u092f\u093e \u091c\u093f\u0928\u0915\u0940 \u091c\u093e\u0901\u091a \u0915\u0947 \u0932\u093f\u090f \u0906\u092a \u0905\u0927\u093f\u0915\u0943\u0924 \u0939\u0948\u0902, \u0909\u0928\u0915\u0940 \u091a\u0947\u0928-\u0911\u095e-\u0915\u0938\u094d\u091f\u0921\u0940 \u0918\u091f\u0928\u093e\u090f\u0901\u0964 \u092a\u094d\u0930\u0924\u094d\u092f\u0947\u0915 \u0918\u091f\u0928\u093e \u092a\u093f\u091b\u0932\u0947 \u0938\u0947 \u0939\u0948\u0936 \u0926\u094d\u0935\u093e\u0930\u093e \u091c\u0941\u0921\u093c\u0940 \u0939\u0948\u0964'
@@ -73,8 +73,8 @@ export function AuditPage() {
 
       <div className="flex items-center gap-2 mb-6">
         {[
-          { key: 'all', label: t("All events", "सभी घटनाएँ") },
-          { key: 'evidence', label: t("Evidence only", "केवल साक्ष्य") },
+          { key: 'all', label: t("All events", "\u0938\u092d\u0940 \u0918\u091f\u0928\u093e\u090f\u0901") },
+          { key: 'evidence', label: t("Evidence only", "\u0915\u0947\u0935\u0932 \u0938\u093e\u0915\u094d\u0937\u094d\u092f") },
         ].map((tab) => (
           <button
             key={tab.key}

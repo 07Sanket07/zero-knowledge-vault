@@ -109,6 +109,20 @@ export function VaultToolPage() {
       window.location.origin
     );
   }, [theme, lang]);
+
+  useEffect(() => {
+    const onReady = (event: MessageEvent) => {
+      if (event.origin !== window.location.origin) return;
+      if (event.data?.type === 'ZKV_READY') {
+        iframeRef.current?.contentWindow?.postMessage(
+          { type: 'ZKV_PREFS', theme, lang },
+          window.location.origin
+        );
+      }
+    };
+    window.addEventListener('message', onReady);
+    return () => window.removeEventListener('message', onReady);
+  }, [theme, lang]);
   const [lastSaved, setLastSaved] = useState<string | null>(null);
   const [consentAuthorized, setConsentAuthorized] = useState<boolean>(true);
 
@@ -182,17 +196,17 @@ export function VaultToolPage() {
             <span className="text-xs text-ink-300 leading-relaxed">
               <strong className="text-amber-300 font-semibold flex items-center gap-1.5">
                 <ShieldCheck className="w-4 h-4 text-amber-400 inline" />
-                {t('BSA Section 63 Chain-of-Custody Metadata Capture', 'बीएसए धारा 63 चेन-ऑफ़-कस्टडी मेटाडेटा कैप्चर')}
+                {t('BSA Section 63 Chain-of-Custody Metadata Capture', '\u092c\u0940\u090f\u0938\u090f \u0927\u093e\u0930\u093e 63 \u091a\u0947\u0928-\u0911\u092b\u093c-\u0915\u0938\u094d\u091f\u0921\u0940 \u092e\u0947\u091f\u093e\u0921\u0947\u091f\u093e \u0915\u0948\u092a\u094d\u091a\u0930')}
               </strong>
-              {t('Attach client IP, GPS coordinates, and device timestamp to the forensic audit record when encrypting. Uncheck for local-only hash registration.', 'एन्क्रिप्ट करते समय क्लाइंट IP, GPS निर्देशांक और डिवाइस टाइमस्टैम्प को फ़ॉरेंसिक ऑडिट रिकॉर्ड में जोड़ें। केवल लोकल हैश पंजीकरण के लिए अनचेक करें।')}
+              {t('Attach client IP, GPS coordinates, and device timestamp to the forensic audit record when encrypting. Uncheck for local-only hash registration.', '\u090f\u0928\u094d\u0915\u094d\u0930\u093f\u092a\u094d\u091f \u0915\u0930\u0924\u0947 \u0938\u092e\u092f \u092b\u093c\u0949\u0930\u0947\u0902\u0938\u093f\u0915 \u0911\u0921\u093f\u091f \u0930\u093f\u0915\u0949\u0930\u094d\u0921 \u092e\u0947\u0902 \u0915\u094d\u0932\u093e\u0907\u0902\u091f IP, GPS \u0928\u093f\u0930\u094d\u0926\u0947\u0936\u093e\u0902\u0915 \u0914\u0930 \u0921\u093f\u0935\u093e\u0907\u0938 \u091f\u093e\u0907\u092e\u0938\u094d\u091f\u0948\u0902\u092a \u0938\u0902\u0932\u0917\u094d\u0928 \u0915\u0930\u0947\u0902\u0964 \u0915\u0947\u0935\u0932 \u0932\u094b\u0915\u0932 \u0939\u0948\u0936 \u092a\u0902\u091c\u0940\u0915\u0930\u0923 \u0915\u0947 \u0932\u093f\u090f \u0905\u0928\u091a\u0947\u0915 \u0915\u0930\u0947\u0902\u0964')}
             </span>
           </label>
           <div className="flex items-center gap-2 text-[11px] font-mono text-accent-300 flex-shrink-0">
             <span className="inline-flex items-center gap-1 px-2 py-1 rounded bg-ink-900/90 border border-accent-500/30">
-              <MapPin className="w-3 h-3" /> {consentAuthorized ? t('GPS ON', 'GPS चालू') : t('GPS OFF', 'GPS बंद')}
+              <MapPin className="w-3 h-3" /> {consentAuthorized ? t('GPS ON', 'GPS \u091a\u093e\u0932\u0942') : t('GPS OFF', 'GPS \u092c\u0902\u0926')}
             </span>
             <span className="inline-flex items-center gap-1 px-2 py-1 rounded bg-ink-900/90 border border-accent-500/30">
-              <Globe className="w-3 h-3" /> {consentAuthorized ? t('IP ON', 'IP चालू') : t('IP OFF', 'IP बंद')}
+              <Globe className="w-3 h-3" /> {consentAuthorized ? t('IP ON', 'IP \u091a\u093e\u0932\u0942') : t('IP OFF', 'IP \u092c\u0902\u0926')}
             </span>
           </div>
         </div>
@@ -209,7 +223,7 @@ export function VaultToolPage() {
       <iframe 
         ref={iframeRef}
         onLoad={() => iframeRef.current?.contentWindow?.postMessage({ type: 'ZKV_PREFS', theme, lang }, window.location.origin)}
-        src="/zk-vault/index.html?v=22"
+        src="/zk-vault/index.html?v=24"
         title="Zero-Knowledge Encrypt & Decrypt Vault"
         className="w-full border-0"
         style={{ height: "calc(100vh - 148px)", background: "transparent", border: "none" }}

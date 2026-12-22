@@ -146,21 +146,21 @@ function AssignedEvidence() {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
         <div>
           <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-accent-950/80 border border-accent-500/35 text-accent-300 text-xs font-mono mb-2">
-            <Eye className="w-3.5 h-3.5" /> {t("FORENSIC CLEARANCE:", "फ़ॉरेंसिक क्लियरेंस:")} {(role ?? (isAdmin ? 'admin' : 'guest')).toUpperCase()}
+            <Eye className="w-3.5 h-3.5" /> {t("FORENSIC CLEARANCE:", "\u092b\u093c\u0949\u0930\u0947\u0902\u0938\u093f\u0915 \u0915\u094d\u0932\u093f\u092f\u0930\u0947\u0902\u0938:")} {(role ?? (isAdmin ? 'admin' : 'guest')).toUpperCase()}
           </div>
-          <h1 className="text-2xl font-bold text-ink-50 tracking-tight">{t("Investigator Command Console", "जांचकर्ता कमांड कंसोल")}</h1>
+          <h1 className="text-2xl font-bold text-ink-50 tracking-tight">{t("Investigator Command Console", "\u091c\u093e\u0901\u091a\u0915\u0930\u094d\u0924\u093e \u0915\u092e\u093e\u0902\u0921 \u0915\u0902\u0938\u094b\u0932")}</h1>
           <p className="text-sm text-ink-400 mt-1">
-            {t("Exhibits explicitly assigned for chain-of-custody review. Every inspection is cryptographically logged.", "चेन-ऑफ़-कस्टडी समीक्षा के लिए विशेष रूप से सौंपे गए साक्ष्य। प्रत्येक निरीक्षण क्रिप्टोग्राफ़िक रूप से लॉग किया जाता है।")}
+            {t("Exhibits explicitly assigned for chain-of-custody review. Every inspection is cryptographically logged.", "\u091a\u0947\u0928-\u0911\u092b\u093c-\u0915\u0938\u094d\u091f\u0921\u0940 \u0938\u092e\u0940\u0915\u094d\u0937\u093e \u0915\u0947 \u0932\u093f\u090f \u0938\u094d\u092a\u0937\u094d\u091f \u0930\u0942\u092a \u0938\u0947 \u0938\u094c\u0902\u092a\u0947 \u0917\u090f \u0938\u093e\u0915\u094d\u0937\u094d\u092f\u0964 \u092a\u094d\u0930\u0924\u094d\u092f\u0947\u0915 \u091c\u093e\u0901\u091a \u0915\u094d\u0930\u093f\u092a\u094d\u091f\u094b\u0917\u094d\u0930\u093e\u092b\u093c\u093f\u0915 \u0930\u0942\u092a \u0938\u0947 \u0932\u0949\u0917 \u0915\u0940 \u091c\u093e\u0924\u0940 \u0939\u0948\u0964")}
           </p>
         </div>
 
         <div className="grid grid-cols-2 gap-3 sm:min-w-[240px]">
           <div className="card px-4 py-3">
-            <div className="text-[11px] font-mono uppercase tracking-wider text-ink-400">{t("Active Grants", "सक्रिय अनुदान")}</div>
+            <div className="text-[11px] font-mono uppercase tracking-wider text-ink-400">{t("Active Grants", "\u0938\u0915\u094d\u0930\u093f\u092f \u0905\u0928\u0941\u0926\u093e\u0928")}</div>
             <div className="text-xl font-bold font-mono text-accent-300 mt-0.5">{directAssignments.length}</div>
           </div>
           <div className="card px-4 py-3">
-            <div className="text-[11px] font-mono uppercase tracking-wider text-ink-400">{t("Scope Grants", "स्कोप अनुदान")}</div>
+            <div className="text-[11px] font-mono uppercase tracking-wider text-ink-400">{t("Scope Grants", "\u0938\u094d\u0915\u094b\u092a \u0905\u0928\u0941\u0926\u093e\u0928")}</div>
             <div className="text-xl font-bold font-mono text-primary-400 mt-0.5">{scopedOnly.length}</div>
           </div>
         </div>
@@ -170,11 +170,11 @@ function AssignedEvidence() {
         <form onSubmit={handleGrant} className="card p-5 border-l-4 border-l-cyan-500/70 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-cyan-500/15 mb-6">
           <div className="flex items-center gap-2 mb-4">
             <UserPlus className="w-4 h-4 text-accent-400" />
-            <span className="section-title">{t("Grant Investigator Access (Admin RPC)", "जांचकर्ता एक्सेस प्रदान करें (एडमिन RPC)")}</span>
+            <span className="section-title">{t("Grant Investigator Access (Admin RPC)", "\u091c\u093e\u0901\u091a\u0915\u0930\u094d\u0924\u093e \u090f\u0915\u094d\u0938\u0947\u0938 \u092a\u094d\u0930\u0926\u093e\u0928 \u0915\u0930\u0947\u0902 (\u090f\u0921\u092e\u093f\u0928 RPC)")}</span>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             <div>
-              <label className="label" htmlFor="inv-uuid">{t("Investigator User UUID", "जांचकर्ता उपयोगकर्ता UUID")}</label>
+              <label className="label" htmlFor="inv-uuid">{t("Investigator User UUID", "\u091c\u093e\u0901\u091a\u0915\u0930\u094d\u0924\u093e \u0909\u092a\u092f\u094b\u0917\u0915\u0930\u094d\u0924\u093e UUID")}</label>
               <input
                 id="inv-uuid"
                 type="text"
@@ -186,7 +186,7 @@ function AssignedEvidence() {
               />
             </div>
             <div>
-              <label className="label" htmlFor="inv-ev-id">{t("Evidence ID", "साक्ष्य ID")}</label>
+              <label className="label" htmlFor="inv-ev-id">{t("Evidence ID", "\u0938\u093e\u0915\u094d\u0937\u094d\u092f ID")}</label>
               {allRecords.length > 0 ? (
                 <select
                   id="inv-ev-id"
@@ -195,7 +195,7 @@ function AssignedEvidence() {
                   onChange={(e) => setTargetEvidenceId(e.target.value)}
                   required
                 >
-                  <option value="">{t("Select exhibit…", "साक्ष्य चुनें…")}</option>
+                  <option value="">{t("Select exhibit…", "\u0938\u093e\u0915\u094d\u0937\u094d\u092f \u091a\u0941\u0928\u0947\u0902…")}</option>
                   {allRecords.map((r) => (
                     <option key={r.id} value={r.evidence_id}>
                       {r.evidence_id} — {r.original_filename}
@@ -216,7 +216,7 @@ function AssignedEvidence() {
             </div>
             <div className="flex items-end">
               <button type="submit" disabled={granting} className="btn-primary w-full">
-                {granting ? t("Assigning…", "सौंपा जा रहा है…") : t("Assign Exhibit", "साक्ष्य सौंपें")}
+                {granting ? t("Assigning…", "\u0938\u094c\u0902\u092a\u093e \u091c\u093e \u0930\u0939\u093e \u0939\u0948…") : t("Assign Exhibit", "\u0938\u093e\u0915\u094d\u0937\u094d\u092f \u0938\u094c\u0902\u092a\u0947\u0902")}
               </button>
             </div>
           </div>
@@ -238,9 +238,9 @@ function AssignedEvidence() {
           <div className="card overflow-hidden">
             <div className="px-5 py-3.5 bg-slate-100/80 dark:bg-slate-900/[0.03] dark:bg-white/[0.03] border-b border-slate-200/80 dark:border-white/10 flex items-center justify-between">
               <span className="section-title flex items-center gap-2">
-                <Lock className="w-3.5 h-3.5 text-accent-400" /> {t("Assigned Evidence Docket", "सौंपी गई साक्ष्य सूची")}
+                <Lock className="w-3.5 h-3.5 text-accent-400" /> {t("Assigned Evidence Docket", "\u0938\u094c\u0902\u092a\u0940 \u0917\u0908 \u0938\u093e\u0915\u094d\u0937\u094d\u092f \u0938\u0942\u091a\u0940")}
               </span>
-              <span className="text-xs font-mono text-ink-400">{directAssignments.length} {t("active", "सक्रिय")}</span>
+              <span className="text-xs font-mono text-ink-400">{directAssignments.length} {t("active", "\u0938\u0915\u094d\u0930\u093f\u092f")}</span>
             </div>
             <div className="divide-y divide-accent-500/15">
               {directAssignments.map((a) => {
@@ -283,10 +283,10 @@ function AssignedEvidence() {
                       <button
                         type="button"
                         onClick={() => handleRevoke(a.id)}
-                        title={t("Revoke assignment", "असाइनमेंट रद्द करें")}
+                        title={t("Revoke assignment", "\u0905\u0938\u093e\u0907\u0928\u092e\u0947\u0902\u091f \u0930\u0926\u094d\u0926 \u0915\u0930\u0947\u0902")}
                         className="btn-danger px-2.5 py-1.5 text-xs flex-shrink-0"
                       >
-                        <XCircle className="w-3.5 h-3.5" /> {t("Revoke", "रद्द करें")}
+                        <XCircle className="w-3.5 h-3.5" /> {t("Revoke", "\u0930\u0926\u094d\u0926 \u0915\u0930\u0947\u0902")}
                       </button>
                     )}
                   </div>

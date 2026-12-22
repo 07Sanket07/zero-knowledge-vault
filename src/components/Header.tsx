@@ -35,16 +35,16 @@ export function Header() {
 
   const NAV_ITEMS: NavItem[] = isAdmin
     ? [
-        { label: t('Admin Dashboard', 'एडमिन डैशबोर्ड'), route: { name: 'dashboard' }, icon: LayoutDashboard },
-        { label: t('Investigator', 'जांचकर्ता'), route: { name: 'investigator' }, icon: Search },
-        { label: t('Audit Trail', 'ऑडिट ट्रेल'), route: { name: 'audit' }, icon: FileClock },
+        { label: t('Admin Dashboard', '\u090f\u0921\u092e\u093f\u0928 \u0921\u0948\u0936\u092c\u094b\u0930\u094d\u0921'), route: { name: 'dashboard' }, icon: LayoutDashboard },
+        { label: t('Investigator', '\u091c\u093e\u0901\u091a\u0915\u0930\u094d\u0924\u093e'), route: { name: 'investigator' }, icon: Search },
+        { label: t('Audit Trail', '\u0911\u0921\u093f\u091f \u091f\u094d\u0930\u0947\u0932'), route: { name: 'audit' }, icon: FileClock },
       ]
     : isInvestigator
     ? [
-        { label: t('Investigator', 'जांचकर्ता'), route: { name: 'investigator' }, icon: Search },
-        { label: t('Audit Trail', 'ऑडिट ट्रेल'), route: { name: 'audit' }, icon: FileClock },
+        { label: t('Investigator', '\u091c\u093e\u0901\u091a\u0915\u0930\u094d\u0924\u093e'), route: { name: 'investigator' }, icon: Search },
+        { label: t('Audit Trail', '\u0911\u0921\u093f\u091f \u091f\u094d\u0930\u0947\u0932'), route: { name: 'audit' }, icon: FileClock },
       ]
-    : [{ label: t('Encrypt & Decrypt', 'एन्क्रिप्ट और डिक्रिप्ट'), route: { name: 'upload' }, icon: Upload }];
+    : [{ label: t('Encrypt & Decrypt', '\u090f\u0928\u094d\u0915\u094d\u0930\u093f\u092a\u094d\u091f \u0914\u0930 \u0921\u093f\u0915\u094d\u0930\u093f\u092a\u094d\u091f'), route: { name: 'upload' }, icon: Upload }];
 
   const [menuOpen, setMenuOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
@@ -69,10 +69,10 @@ export function Header() {
             </div>
             <div className="hidden sm:block text-left">
               <div className="text-sm font-semibold text-ink-100 leading-tight">
-                {t('Forensic Vault', 'फॉरेंसिक वॉल्ट')}
+                {t('Forensic Vault', '\u092b\u093c\u0949\u0930\u0947\u0902\u0938\u093f\u0915 \u0935\u0949\u0932\u094d\u091f')}
               </div>
               <div className="text-[10px] font-mono uppercase tracking-wider text-ink-500 leading-tight">
-                {t('Zero-Knowledge', 'ज़ीरो-नॉलेज')}
+                {t('Zero-Knowledge', '\u091c\u093c\u0940\u0930\u094b-\u0928\u0949\u0932\u0947\u091c')}
               </div>
             </div>
           </button>
@@ -101,7 +101,7 @@ export function Header() {
               title={t("Switch Language (English / Hindi)", "\u092d\u093e\u0937\u093e \u092c\u0926\u0932\u0947\u0902 (\u0905\u0902\u0917\u094d\u0930\u0947\u091c\u0940 / \u0939\u093f\u0902\u0926\u0940)")}
             >
               <Languages className="w-3.5 h-3.5 text-accent-400" />
-              <span>{lang === 'en' ? 'हिं' : 'EN'}</span>
+              <span>{lang === 'en' ? '\u0939\u093f\u0902' : 'EN'}</span>
             </button>
 
             {/* Theme Toggle */}
@@ -140,7 +140,7 @@ export function Header() {
                   <div className="fixed inset-0 z-10" onClick={() => setProfileOpen(false)} />
                   <div className="absolute right-0 mt-2 w-56 rounded-lg border border-ink-800 bg-ink-900 shadow-xl z-20 overflow-hidden">
                     <div className="px-3 py-2 border-b border-ink-800">
-                      <div className="text-xs text-ink-500">{t('Role', 'भूमिका')}</div>
+                      <div className="text-xs text-ink-500">{t('Role', '\u092d\u0942\u092e\u093f\u0915\u093e')}</div>
                       <div className="mt-1">
                         <Badge variant={role === 'investigator' || role === 'admin' ? 'info' : 'neutral'}>
                           {role ?? 'unknown'}
@@ -154,13 +154,13 @@ export function Header() {
                       }}
                       className="w-full flex items-center gap-2 px-3 py-2.5 text-sm text-ink-300 hover:bg-ink-800 hover:text-ink-100 transition-colors"
                     >
-                      <User className="w-4 h-4" /> {t('Profile', 'प्रोफ़ाइल')}
+                      <User className="w-4 h-4" /> {t('Profile', '\u092a\u094d\u0930\u094b\u092b\u093c\u093e\u0907\u0932')}
                     </button>
                     <button
                       onClick={handleSignOut}
                       className="w-full flex items-center gap-2 px-3 py-2.5 text-sm text-danger-300 hover:bg-danger-950/40 transition-colors"
                     >
-                      <LogOut className="w-4 h-4" /> {t('Sign out', 'साइन आउट')}
+                      <LogOut className="w-4 h-4" /> {t('Sign out', '\u0938\u093e\u0907\u0928 \u0906\u0909\u091f')}
                     </button>
                   </div>
                 </>
@@ -201,7 +201,7 @@ export function Header() {
                 className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg border border-ink-700 bg-ink-800/70 text-xs font-medium text-ink-200"
               >
                 <Languages className="w-3.5 h-3.5" />
-                {lang === 'en' ? 'हिंदी में बदलें' : 'Switch to English'}
+                {lang === 'en' ? '\u0939\u093f\u0928\u094d\u0926\u0940 \u092e\u0947\u0902 \u092c\u0926\u0932\u0947\u0902' : 'Switch to English'}
               </button>
               <button
                 onClick={toggleTheme}
@@ -221,7 +221,7 @@ export function Header() {
               onClick={handleSignOut}
               className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-danger-300 hover:bg-danger-950/40"
             >
-              <LogOut className="w-4 h-4" /> {t('Sign out', 'साइन आउट')}
+              <LogOut className="w-4 h-4" /> {t('Sign out', '\u0938\u093e\u0907\u0928 \u0906\u0909\u091f')}
             </button>
           </div>
         )}

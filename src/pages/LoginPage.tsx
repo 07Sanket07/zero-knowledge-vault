@@ -39,7 +39,7 @@ export function LoginPage() {
           title={lang === 'hi' ? '\u092d\u093e\u0937\u093e \u092c\u0926\u0932\u0947\u0902 (\u0905\u0902\u0917\u094d\u0930\u0947\u091c\u0940 / \u0939\u093f\u0902\u0926\u0940)' : 'Switch Language (English / Hindi)'}
         >
           <Languages className="w-3.5 h-3.5 text-accent-400" />
-          <span>{lang === "en" ? "हिं" : "EN"}</span>
+          <span>{lang === "en" ? "\u0939\u093f\u0902" : "EN"}</span>
         </button>
         <button
           type="button"

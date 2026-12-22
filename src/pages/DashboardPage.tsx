@@ -68,23 +68,23 @@ export function DashboardPage() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       <div className="mb-8">
-        <h1 className="text-2xl font-semibold text-ink-100">{t("Admin Evidence Dashboard", "एडमिन साक्ष्य डैशबोर्ड")}</h1>
+        <h1 className="text-2xl font-semibold text-ink-100">{t("Admin Evidence Dashboard", "\u090f\u0921\u092e\u093f\u0928 \u0938\u093e\u0915\u094d\u0937\u094d\u092f \u0921\u0948\u0936\u092c\u094b\u0930\u094d\u0921")}</h1>
         <p className="text-sm text-ink-500 mt-1">
-          {t("All encrypted file metadata submitted by normal users. Zero-knowledge: passwords and raw files are never stored.", "सामान्य उपयोगकर्ताओं द्वारा सबमिट किया गया सभी एन्क्रिप्टेड फ़ाइल मेटाडेटा। ज़ीरो-नॉलेज: पासवर्ड और मूल फ़ाइलें कभी संग्रहीत नहीं की जातीं।")}
+          {t("All encrypted file metadata submitted by normal users. Zero-knowledge: passwords and raw files are never stored.", "\u0938\u093e\u092e\u093e\u0928\u094d\u092f \u0909\u092a\u092f\u094b\u0917\u0915\u0930\u094d\u0924\u093e\u094b\u0902 \u0926\u094d\u0935\u093e\u0930\u093e \u0938\u092c\u092e\u093f\u091f \u0915\u093f\u090f \u0917\u090f \u0938\u092d\u0940 \u090f\u0928\u094d\u0915\u094d\u0930\u093f\u092a\u094d\u091f\u0947\u0921 \u092b\u093c\u093e\u0907\u0932 \u092e\u0947\u091f\u093e\u0921\u0947\u091f\u093e\u0964 \u091c\u093c\u0940\u0930\u094b-\u0928\u0949\u0932\u0947\u091c: \u092a\u093e\u0938\u0935\u0930\u094d\u0921 \u0914\u0930 \u092e\u0942\u0932 \u092b\u093c\u093e\u0907\u0932\u0947\u0902 \u0915\u092d\u0940 \u0938\u0902\u0917\u094d\u0930\u0939\u0940\u0924 \u0928\u0939\u0940\u0902 \u0915\u0940 \u091c\u093e\u0924\u0940\u0902\u0964")}
         </p>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
-        <StatCard icon={FileLock2} label={t("Total records", "कुल रिकॉर्ड")} value={records.length} />
+        <StatCard icon={FileLock2} label={t("Total records", "\u0915\u0941\u0932 \u0930\u093f\u0915\u0949\u0930\u094d\u0921")} value={records.length} />
         <StatCard
           icon={CheckCircle2}
-          label={t("Verified", "सत्यापित")}
+          label={t("Verified", "\u0938\u0924\u094d\u092f\u093e\u092a\u093f\u0924")}
           value={records.filter((r) => r.status === 'verified').length}
           accentClass="text-emerald-400 bg-emerald-500/10 border-emerald-500/30"
         />
         <StatCard
           icon={Hash}
-          label={t("Encrypted / Pending", "एन्क्रिप्टेड / लंबित")}
+          label={t("Encrypted / Pending", "\u090f\u0928\u094d\u0915\u094d\u0930\u093f\u092a\u094d\u091f\u0947\u0921 / \u0932\u0902\u092c\u093f\u0924")}
           value={records.filter((r) => r.status !== 'verified').length}
           accentClass="text-amber-400 bg-amber-500/10 border-amber-500/30"
         />
@@ -130,7 +130,7 @@ export function DashboardPage() {
                         {r.original_filename || 'untitled'}
                       </span>
                       {isVerified && (
-                        <BadgeCheck className="w-4 h-4 text-emerald-400 flex-shrink-0" aria-label={t("Verified", "सत्यापित")} />
+                        <BadgeCheck className="w-4 h-4 text-emerald-400 flex-shrink-0" aria-label={t("Verified", "\u0938\u0924\u094d\u092f\u093e\u092a\u093f\u0924")} />
                       )}
                       <StatusBadge status={r.status} />
                       <span className="text-[11px] text-ink-400 font-mono">
