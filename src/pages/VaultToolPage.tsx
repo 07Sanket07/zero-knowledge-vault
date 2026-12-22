@@ -223,7 +223,7 @@ export function VaultToolPage() {
       <iframe 
         ref={iframeRef}
         onLoad={() => iframeRef.current?.contentWindow?.postMessage({ type: 'ZKV_PREFS', theme, lang }, window.location.origin)}
-        src="/zk-vault/index.html?v=24"
+        src="/zk-vault/index.html?v=25"
         title="Zero-Knowledge Encrypt & Decrypt Vault"
         className="w-full border-0"
         style={{ height: "calc(100vh - 148px)", background: "transparent", border: "none" }}
