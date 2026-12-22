@@ -141,7 +141,7 @@ $('#theme').onclick=()=>{document.body.classList.toggle('dark');localStorage.set
     syncClearButtons(lang);
     const dec = document.querySelector("#decrypt");
     if (!dec) return;
-    const isHi = lang === "hi";
+    const isHi = typeof lang === "string" && lang.toLowerCase().startsWith("hi");
 
     const pass = dec.querySelector("#dec-password");
     if (pass) {
