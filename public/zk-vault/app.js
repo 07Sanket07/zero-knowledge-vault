@@ -127,7 +127,7 @@ $('#theme').onclick=()=>{document.body.classList.toggle('dark');localStorage.set
   };
 
   function syncClearButtons(lang) {
-    const isHi = lang === "hi";
+    const isHi = typeof lang === "string" && lang.toLowerCase().startsWith("hi");
     document
       .querySelectorAll("button.clear, [data-target='enc'].clear, [data-target='dec'].clear")
       .forEach((btn) => {
@@ -238,6 +238,8 @@ $('#theme').onclick=()=>{document.body.classList.toggle('dark');localStorage.set
     });
     applyDecryptHindiOverrides(lang);
     if (typeof window.__zkvSyncFilePickers === 'function') window.__zkvSyncFilePickers();
+      applyDecryptHindiOverrides(lang);
+    applyDecryptHindiOverrides(lang);
   }
 
   window.addEventListener("message", (event) => {
@@ -246,7 +248,8 @@ $('#theme').onclick=()=>{document.body.classList.toggle('dark');localStorage.set
       const currentTheme = document.documentElement.getAttribute("data-theme") || "dark";
       const currentLang = document.documentElement.getAttribute("lang") || "en";
       const nextTheme = event.data.theme === "light" || event.data.theme === "dark" ? event.data.theme : currentTheme;
-      const nextLang = event.data.lang === "hi" || event.data.lang === "en" ? event.data.lang : currentLang;
+      const rawLang = typeof event.data.lang === "string" ? event.data.lang.toLowerCase() : "";
+      const nextLang = rawLang.startsWith("hi") ? "hi" : rawLang.startsWith("en") ? "en" : currentLang;
       localStorage.setItem("vault_theme", nextTheme);
       localStorage.setItem("vault_lang", nextLang);
       applyPrefs(nextTheme, nextLang);
