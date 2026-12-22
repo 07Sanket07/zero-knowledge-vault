@@ -266,14 +266,15 @@ $('#theme').onclick=()=>{document.body.classList.toggle('dark');localStorage.set
     en: { choose: 'Choose File', empty: 'No file chosen' },
     hi: { choose: '\u092b\u093c\u093e\u0907\u0932 \u091a\u0941\u0928\u0947\u0902', empty: '\u0915\u094b\u0908 \u092b\u093c\u093e\u0907\u0932 \u0928\u0939\u0940\u0902 \u091a\u0941\u0928\u0940 \u0917\u0908' },
   };
+  const normLang = (v) => (typeof v === 'string' && v.toLowerCase().startsWith('hi') ? 'hi' : 'en');
   const getLang = () => {
     const htmlLang = document.documentElement.getAttribute('lang');
-    if (htmlLang === 'hi' || htmlLang === 'en') return htmlLang;
+    if (htmlLang) return normLang(htmlLang);
     try {
       const prefs = JSON.parse(localStorage.getItem('ZKV_PREFS') || '{}');
-      if (prefs.lang === 'hi') return 'hi';
+      if (prefs.lang) return normLang(prefs.lang);
     } catch {}
-    return localStorage.getItem('vault_lang') === 'hi' ? 'hi' : 'en';
+    return normLang(localStorage.getItem('vault_lang'));
   };
 
   const syncAll = () => {
@@ -286,7 +287,7 @@ $('#theme').onclick=()=>{document.body.classList.toggle('dark');localStorage.set
       btn.textContent = labels[lang].choose;
       const filesList = input.files ? Array.from(input.files) : [];
       status.textContent = filesList.length
-        ? (filesList.length > 1 ? lang === 'hi' ? `${filesList.length} फ़ाइलें` : `${filesList.length} files` : filesList[0].name)
+        ? (filesList.length > 1 ? lang === 'hi' ? `${filesList.length} \u092b\u093c\u093e\u0907\u0932\u0947\u0902` : `${filesList.length} files` : filesList[0].name)
         : labels[lang].empty;
     });
   };
@@ -323,7 +324,40 @@ $('#theme').onclick=()=>{document.body.classList.toggle('dark');localStorage.set
     if (ev.data && ev.data.type === 'ZKV_PREFS') setTimeout(syncAll, 0);
   });
   window.__zkvSyncFilePickers = syncAll;
-  const mo = new MutationObserver(syncAll);
+  const bindAllInputs = () => {
+    document.querySelectorAll('input[type="file"]').forEach((input) => {
+      if (input.dataset.zkvPickerBound) return;
+      input.dataset.zkvPickerBound = '1';
+      const wrap = document.createElement('span');
+      wrap.className = 'zkv-file-picker';
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'secondary zkv-file-btn';
+      const status = document.createElement('span');
+      status.className = 'zkv-file-status';
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        input.click();
+      });
+      input.addEventListener('change', syncAll);
+      input.parentNode.insertBefore(wrap, input);
+      wrap.append(btn, status);
+      input.classList.add('zkv-sr-file');
+      wrap.appendChild(input);
+    });
+  };
+  window.addEventListener('storage', (ev) => {
+    if (!ev.key || ['vault_lang', 'ZKV_PREFS'].includes(ev.key)) setTimeout(syncAll, 0);
+  });
+  const mo = new MutationObserver(() => {
+    bindAllInputs();
+    syncAll();
+  });
   mo.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  if (document.body) {
+    mo.observe(document.body, { childList: true, subtree: true });
+  }
+  bindAllInputs();
   syncAll();
 })();
