@@ -350,14 +350,30 @@ $('#theme').onclick=()=>{document.body.classList.toggle('dark');localStorage.set
   window.addEventListener('storage', (ev) => {
     if (!ev.key || ['vault_lang', 'ZKV_PREFS'].includes(ev.key)) setTimeout(syncAll, 0);
   });
-  const mo = new MutationObserver(() => {
-    bindAllInputs();
-    syncAll();
+  let zkvSyncQueued = false;
+  const scheduleSync = () => {
+    if (zkvSyncQueued) return;
+    zkvSyncQueued = true;
+    requestAnimationFrame(() => {
+      zkvSyncQueued = false;
+      mo.disconnect();
+      try {
+        bindAllInputs();
+        syncAll();
+      } finally {
+        observeLang();
+      }
+    });
+  };
+  const mo = new MutationObserver(scheduleSync);
+  const observeLang = () => {
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  };
+  observeLang();
+  window.addEventListener('hashchange', scheduleSync);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) scheduleSync();
   });
-  mo.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
-  if (document.body) {
-    mo.observe(document.body, { childList: true, subtree: true });
-  }
   bindAllInputs();
   syncAll();
 })();
