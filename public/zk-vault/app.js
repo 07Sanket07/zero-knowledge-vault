@@ -76,7 +76,7 @@ $('#theme').onclick=()=>{document.body.classList.toggle('dark');localStorage.set
   const origPlaceholder = new WeakMap();
 
   function translateString(str, lang) {
-    if (lang !== "hi") return str;
+    if (typeof lang !== "string" || !lang.toLowerCase().startsWith("hi")) return str;
     let out = str;
     const HI_PHRASE_OVERRIDES = [
       ["Enter the password used for encryption", "\u090f\u0928\u094d\u0915\u094d\u0930\u093f\u092a\u094d\u0936\u0928 \u0915\u0947 \u0932\u093f\u090f \u0909\u092a\u092f\u094b\u0917 \u0915\u093f\u092f\u093e \u0917\u092f\u093e \u092a\u093e\u0938\u0935\u0930\u094d\u0921 \u0926\u0930\u094d\u091c \u0915\u0930\u0947\u0902"],
