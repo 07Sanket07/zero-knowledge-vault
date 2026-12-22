@@ -23,8 +23,8 @@ $('#theme').onclick=()=>{document.body.classList.toggle('dark');localStorage.set
 // === Sync Theme & Language from Parent Forensic Vault Header ===
 (function () {
   const HI_MAP = [
-    ["Choose File", "फ़ाइल चुनें"],
-    ["No file chosen", "कोोई फ़ाइल नहीं चुनी गई"],
+    ["Choose File", "\u092b\u093c\u093e\u0907\u0932 \u091a\u0941\u0928\u0947\u0902"],
+    ["No file chosen", "\u0915\u094b\u0908 \u092b\u093c\u093e\u0907\u0932 \u0928\u0939\u0940\u0902 \u091a\u0941\u0928\u0940 \u0917\u0908"],
     ["Your password and file contents never leave this device. A unique random key encrypts each file, and that key is protected by your password or a recipient’s RSA public key.", "आपकोीा पासवर्ड और फ़ाइल कोी सामग्री कोभी भी इस डिवाइस से बाहर नहीं जातोी। एको अनूठी रैंडम कोुंजी प्रतो्याेको फ़ाइल कोो एन्को्रिप्ट कोरतोाी है, और वह कोुंजी आपकोीे पासवर्ड याा प्राप्तोकोर्तोा कोी RSA पब्लिको कोुंजी से सुरको्षितो रहोतोीी है।"],
     ["Your password and file contents never leave this device. A unique random key encrypts each file, and that key is protected by your password or a recipient's RSA public key.", "आपकोीा पासवर्ड और फ़ाइल कोी सामग्री कोभी भी इस डिवाइस से बाहर नहीं जातोी। एको अनूठी रैंडम कोुंजी प्रतो्याेको फ़ाइल कोो एन्को्रिप्ट कोरतोाी है, और वह कोुंजी आपकोीे पासवर्ड याा प्राप्तोकोर्तोा कोी RSA पब्लिको कोुंजी से सुरको्षितो रहोतोीी है।"],
     ["No. Upload only the downloaded .enc file; decrypt it locally when needed.", "नहीं। कोेवल डाउनलोड कोी गई .enc फ़ाइल अपलोड कोरें; ज़रूरतो पड़ने पर इसे लोकोली डिको्रिप्ट कोरें।"],
