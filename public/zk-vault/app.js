@@ -220,7 +220,7 @@ $('#theme').onclick=()=>{document.body.classList.toggle('dark');localStorage.set
       document.body.classList.add("dark");
     }
     localStorage.setItem("zkv-dark", theme === "dark" ? "true" : "false");
-    document.documentElement.setAttribute("lang", lang === "hi" ? "hi" : "en");
+    document.documentElement.setAttribute("lang", (typeof lang === "string" && lang.toLowerCase().startsWith("hi")) ? "hi" : "en");
 
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     let n;
@@ -228,13 +228,13 @@ $('#theme').onclick=()=>{document.body.classList.toggle('dark');localStorage.set
       if (!n.nodeValue || !n.nodeValue.trim()) continue;
       if (!origText.has(n)) origText.set(n, n.nodeValue);
       const base = origText.get(n);
-      n.nodeValue = lang === "hi" ? translateString(base, "hi") : base;
+      n.nodeValue = (typeof lang === "string" && lang.toLowerCase().startsWith("hi")) ? translateString(base, "hi") : base;
     }
 
     document.querySelectorAll("input[placeholder], textarea[placeholder]").forEach((el) => {
       if (!origPlaceholder.has(el)) origPlaceholder.set(el, el.getAttribute("placeholder") || "");
       const base = origPlaceholder.get(el);
-      el.setAttribute("placeholder", lang === "hi" ? translateString(base, "hi") : base);
+      el.setAttribute("placeholder", (typeof lang === "string" && lang.toLowerCase().startsWith("hi")) ? translateString(base, "hi") : base);
     });
     applyDecryptHindiOverrides(lang);
     if (typeof window.__zkvSyncFilePickers === 'function') window.__zkvSyncFilePickers();
